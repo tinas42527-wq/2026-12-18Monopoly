@@ -1,0 +1,1296 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>台灣手語互動式大富翁 - 雲端共用後台大字體版</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+  
+  <!-- 共用 Firebase Realtime Database 設定 -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getDatabase, ref, set, get } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+    const firebaseConfig = {
+      databaseURL: "https://word-420e5-default-rtdb.asia-southeast1.firebasedatabase.app/"
+    };
+    const app = initializeApp(firebaseConfig);
+    const db = getDatabase(app);
+
+    window._fbDb = db;
+    window._fbRef = ref;
+    window._fbSet = set;
+    window._fbGet = get;
+    window._fbReady = true;
+    document.dispatchEvent(new Event('firebaseReady'));
+  </script>
+
+  <style>
+    * { box-sizing: border-box; user-select: none; }
+    body {
+      font-family: 'Noto Sans TC', 'Nunito', sans-serif;
+      background: linear-gradient(135deg, #fdf6ec 0%, #f5ebe0 50%, #e6f2ea 100%);
+      color: #4a3f35;
+      min-height: 100vh;
+      overflow-x: hidden;
+      margin: 0;
+    }
+
+    /* ===== 大富翁遊戲樣式（支援動態調整棋盤大小） ===== */
+    .board-grid {
+      display: grid; gap: 7px; width: 100%; max-width: 900px;
+      aspect-ratio: 1 / 1; margin: 0 auto; position: relative;
+      transition: max-width 0.18s ease;
+    }
+    .board-center {
+      background: rgba(255, 253, 249, 0.96); border-radius: 24px;
+      border: 3px solid #e3d5ca;
+      box-shadow: inset 0 4px 16px rgba(139, 115, 85, 0.08), 0 8px 24px rgba(139, 115, 85, 0.08);
+      overflow: hidden;
+    }
+    .tile {
+      position: relative; background: #fffdf9; border-radius: 14px;
+      border: 2px solid #e3d5ca; box-shadow: 0 3px 0 #d5c3b3;
+      display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+      padding: 5px 3px; text-align: center;
+      transition: transform 0.16s ease, box-shadow 0.16s ease; overflow: hidden;
+    }
+    .tile:hover { transform: translateY(-2px); box-shadow: 0 5px 0 #d5c3b3; }
+    .tile-color-bar { width: 100%; height: 9px; position: absolute; top: 0; left: 0; }
+    .owner-dot {
+      position: absolute; top: 11px; right: 3px; width: 18px; height: 18px;
+      border-radius: 9999px; border: 2px solid #fff; font-size: 11px;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+    }
+    .token {
+      position: absolute; width: 32px; height: 32px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center; font-size: 18px;
+      border: 2.5px solid #fff; box-shadow: 0 3px 8px rgba(0, 0, 0, 0.28);
+      transition: all 0.26s cubic-bezier(0.34, 1.56, 0.64, 1);
+      z-index: 25; pointer-events: none;
+    }
+    .token-hop { animation: hop 0.26s ease; }
+    @keyframes hop {
+      0% { transform: scale(1) translateY(0); }
+      50% { transform: scale(1.28) translateY(-10px); }
+      100% { transform: scale(1) translateY(0); }
+    }
+    .dice-box {
+      width: 68px; height: 68px; background: #ffffff; border-radius: 18px;
+      border: 3px solid #d5c3b3; box-shadow: 0 5px 0 #d5c3b3, 0 8px 18px rgba(0,0,0,0.08);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 40px; color: #4a3f35;
+    }
+    .dice-rolling { animation: rollDice 0.55s ease-in-out infinite; }
+    @keyframes rollDice {
+      0% { transform: rotate(0deg) scale(1); }
+      25% { transform: rotate(22deg) scale(1.1); }
+      50% { transform: rotate(-18deg) scale(0.95); }
+      75% { transform: rotate(15deg) scale(1.08); }
+      100% { transform: rotate(0deg) scale(1); }
+    }
+    .float-text {
+      position: fixed; font-weight: 900; font-size: 24px; pointer-events: none;
+      z-index: 100; text-shadow: 0 2px 4px rgba(255,255,255,0.95);
+      animation: floatUp 1.3s ease-out forwards;
+    }
+    @keyframes floatUp {
+      0% { opacity: 1; transform: translate(-50%, 0) scale(0.9); }
+      30% { opacity: 1; transform: translate(-50%, -18px) scale(1.15); }
+      100% { opacity: 0; transform: translate(-50%, -56px) scale(1); }
+    }
+    .btn-3d { transition: transform 0.1s ease, box-shadow 0.1s ease; }
+    .btn-3d:active:not(:disabled) { transform: translateY(3px); }
+    @media (max-width: 640px) {
+      .board-grid { gap: 3px; }
+      .tile { border-radius: 8px; padding: 2px 1px; }
+      .tile-color-bar { height: 6px; }
+      .board-center { border-radius: 14px; }
+      .dice-box { width: 48px; height: 48px; font-size: 28px; border-radius: 12px; }
+      .token { width: 20px; height: 20px; font-size: 11px; }
+      .owner-dot { width: 12px; height: 12px; top: 7px; right: 2px; font-size: 8px; }
+    }
+
+    /* ===== 獨立後端管理系統 CSS ===== */
+    #admin-page {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: #0a0828;
+      color: #fff;
+      padding: 20px;
+      flex-direction: column;
+      overflow-y: auto;
+      font-family: 'Nunito', "Noto Sans TC", sans-serif;
+    }
+    #admin-page.active { display: flex; }
+    .admin-header{display:flex;align-items:center;border-bottom:2px solid rgba(255,215,0,0.3);padding-bottom:15px;margin-bottom:20px;flex-wrap:wrap;gap:15px;justify-content:space-between}
+    .admin-title{font-size:26px;font-weight:900;color:#FFD700}
+    .admin-grid{display:grid;grid-template-columns:340px 1fr;gap:20px;align-items:start}
+    @media(max-width:900px){.admin-grid{grid-template-columns:1fr}}
+    .admin-box{background:rgba(255,255,255,0.04);border:1px solid rgba(255,215,0,0.15);border-radius:12px;padding:16px;margin-bottom:15px}
+    .admin-box h3{font-size:18px;color:#FFD700;margin-bottom:12px;border-bottom:1px dashed rgba(255,215,0,0.2);padding-bottom:6px;font-weight:700}
+    .form-group{margin-bottom:12px}
+    .form-group label{display:block;font-size:14px;color:#aaa;margin-bottom:4px}
+    .inline-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .adm-select-input{width:100%;background:#1a1640;color:#fff;border:1px solid rgba(255,215,0,0.35);padding:8px;border-radius:6px;font-size:15px}
+    .form-group input[type=text], .form-group input[type=number] {
+      width: 100%; background: #1a1640; color: #fff; border: 1px solid rgba(255,215,0,0.35); padding: 8px 10px; border-radius: 6px; font-family: inherit; font-size: 15px; user-select: text;
+    }
+    .form-group input::placeholder { color: rgba(255,255,255,0.45); }
+    .abtn{padding:8px 16px;font-size:14px;font-weight:700;border-radius:6px;cursor:pointer;border:none;font-family:'Nunito',"Noto Sans TC",sans-serif;transition:background .15s}
+    .abtn-primary{background:#FFD700;color:#0f0f29}
+    .abtn-primary:hover{background:#ffea6c}
+    .abtn-danger{background:#FF6B6B;color:#fff}
+    .abtn-danger:hover{background:#ff8787}
+    .abtn-edit{background:#5B9FFF;color:#fff;margin-right:4px}
+    .abtn-edit:hover{background:#7cb3ff}
+    .abtn-close{background:rgba(255,255,255,0.1);color:#fff;border:1px solid rgba(255,255,255,0.2);font-size:15px;padding:8px 16px}
+    .abtn-close:hover{background:rgba(255,255,255,0.2)}
+    .admin-cat-manage-list{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+    .admin-cat-tag{background:rgba(255,215,0,0.08);border:1px solid rgba(255,215,0,0.25);color:#FFD700;font-size:13px;padding:3px 8px;border-radius:4px;display:inline-flex;align-items:center;gap:6px}
+    .admin-cat-del-btn{background:none;border:none;color:#FF6B6B;cursor:pointer;font-weight:900;font-size:12px}
+    .category-container-list{display:grid;grid-template-columns:1fr;gap:15px}
+    @media(min-width:1200px){.category-container-list{grid-template-columns:1fr 1fr}}
+    .category-card-box{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);border-radius:10px;padding:12px;box-shadow:0 4px 12px rgba(0,0,0,0.15)}
+    .category-card-header{display:flex;margin-bottom:8px;border-bottom:1px solid rgba(255,255,255,0.06);padding-bottom:6px;justify-content:space-between;align-items:center;cursor:pointer;user-select:none}
+    .category-card-title{font-size:16px;font-weight:900;color:#FFD700}
+    .category-card-badge{font-size:13px;background:rgba(255,255,255,0.08);padding:2px 8px;border-radius:10px;color:#ccc}
+    .category-card-header:hover .category-card-title{color:#ffe66d}
+    .cat-arrow{display:inline-block;width:14px;font-size:12px;color:#FFD700;transition:transform .2s;margin-right:4px}
+    .category-card-box.collapsed .cat-arrow{transform:rotate(-90deg)}
+    .category-card-box.collapsed .category-card-header{margin-bottom:0;border-bottom:none;padding-bottom:0}
+    .category-card-box.collapsed .category-card-body{display:none}
+    .overview-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+    .overview-title{cursor:pointer;user-select:none;margin:0;font-weight:700}
+    .overview-tools{display:flex;gap:6px}
+    .overview-tools .abtn{font-size:13px;padding:6px 12px}
+    .word-table{width:100%;border-collapse:collapse;text-align:left}
+    .word-table th{font-size:13px;color:#aaa;padding:8px 4px;border-bottom:1px solid rgba(255,255,255,0.1)}
+    .word-table td{font-size:15px;padding:8px 4px;border-bottom:1px solid rgba(255,255,255,0.04);vertical-align:middle}
+    #batch-toolbar {
+      position: fixed; bottom: 20px; right: 20px; left: 380px;
+      background: #110e3d; border: 2px solid #FFD700; box-shadow: 0 4px 25px rgba(0,0,0,0.7);
+      border-radius: 12px; padding: 14px 24px; display: none; align-items: center;
+      justify-content: space-between; z-index: 250; animation: slideUp 0.25s ease-out;
+    }
+    @media(max-width:900px){ #batch-toolbar { left: 20px; flex-wrap: wrap; gap: 10px; } }
+    .batch-info { font-size: 16px; color: #fff; font-weight: 700; }
+    .batch-info span { color: #FFD700; font-size: 20px; margin: 0 4px; }
+    .batch-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    @keyframes slideUp { from { transform: translateY(40px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+    input[type=checkbox].adm-box-cb { width: 18px; height: 18px; accent-color: #FFD700; cursor: pointer; vertical-align: middle; }
+  </style>
+</head>
+<body class="flex flex-col min-h-screen">
+
+  <!-- 雲端同步狀態指示器 -->
+  <div id="sync-indicator" style="position:fixed;bottom:10px;left:10px;z-index:9999;font-size:13px;font-family:Nunito,sans-serif;font-weight:700;padding:5px 12px;border-radius:20px;transition:all .3s;pointer-events:none;background:rgba(91,159,255,0.2);color:#5B9FFF;border:1px solid rgba(91,159,255,0.4);">
+    ☁️ 連線中...
+  </div>
+
+  <!-- ==================== 開局設定畫面 ==================== -->
+  <div id="start-screen" class="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-[#fdf6ec]/96 backdrop-blur-sm overflow-y-auto">
+    <div class="bg-[#fffdf9] border-4 border-[#e3d5ca] rounded-3xl shadow-2xl max-w-2xl w-full p-6 sm:p-8 my-auto max-h-[94vh] overflow-y-auto">
+      <div class="text-center mb-6">
+        <div class="inline-flex items-center gap-1.5 bg-[#fef3c7] text-[#b45309] px-4 py-1.5 rounded-full text-sm font-bold mb-2">
+          <span>🤟</span> 台灣手語 × 雲端共用詞彙庫
+        </div>
+        <h1 class="text-3xl sm:text-4xl font-black text-[#4a3f35] tracking-tight">台灣手語互動式大富翁</h1>
+        <p class="text-sm sm:text-base text-[#7c6a58] mt-1.5">與「手語翻牌遊戲」完全共用同一個 Firebase 後端詞彙資料庫！</p>
+      </div>
+
+      <div class="bg-[#f5ebe0]/60 rounded-2xl p-4 sm:p-5 border border-[#e3d5ca] mb-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div class="font-black text-base text-[#4a3f35] flex items-center gap-1.5"><span>👥</span> 比賽人數與角色</div>
+          <div class="flex gap-2">
+            <button onclick="setPlayerCount(1)" id="pc-btn-1" class="pc-btn btn-3d px-3.5 py-1.5 rounded-xl text-sm font-bold border-2 cursor-pointer">1人</button>
+            <button onclick="setPlayerCount(2)" id="pc-btn-2" class="pc-btn btn-3d px-3.5 py-1.5 rounded-xl text-sm font-bold border-2 cursor-pointer">2人</button>
+            <button onclick="setPlayerCount(3)" id="pc-btn-3" class="pc-btn btn-3d px-3.5 py-1.5 rounded-xl text-sm font-bold border-2 cursor-pointer">3人</button>
+            <button onclick="setPlayerCount(4)" id="pc-btn-4" class="pc-btn btn-3d px-3.5 py-1.5 rounded-xl text-sm font-bold border-2 cursor-pointer">4人</button>
+          </div>
+        </div>
+        <div id="one-player-hint" class="hidden text-xs sm:text-sm bg-[#fef3c7] text-[#92400e] px-3 py-2 rounded-xl mb-3 font-bold">
+          💡 單人模式已自動搭配 1 位電腦 AI 對手，讓比賽更有趣！
+        </div>
+        <div id="player-config-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6">
+        <div class="bg-[#f5ebe0]/60 rounded-2xl p-4 border border-[#e3d5ca]">
+          <div class="font-black text-base text-[#4a3f35] mb-2">📚 詞彙數量 (棋盤格數)</div>
+          <div class="grid grid-cols-3 sm:grid-cols-5 gap-2">
+            <button onclick="setVocabTarget(8)" id="vt-btn-8" class="vt-btn btn-3d py-2.5 px-1 rounded-xl text-xs font-bold border-2 cursor-pointer text-center">8詞<br><span class="text-[10px] font-normal">12格快玩</span></button>
+            <button onclick="setVocabTarget(12)" id="vt-btn-12" class="vt-btn btn-3d py-2.5 px-1 rounded-xl text-xs font-bold border-2 cursor-pointer text-center">12詞<br><span class="text-[10px] font-normal">16格標準</span></button>
+            <button onclick="setVocabTarget(16)" id="vt-btn-16" class="vt-btn btn-3d py-2.5 px-1 rounded-xl text-xs font-bold border-2 cursor-pointer text-center">16詞<br><span class="text-[10px] font-normal">20格完整</span></button>
+            <button onclick="setVocabTarget(20)" id="vt-btn-20" class="vt-btn btn-3d py-2.5 px-1 rounded-xl text-xs font-bold border-2 cursor-pointer text-center">20詞<br><span class="text-[10px] font-normal">24格進階</span></button>
+            <button onclick="setVocabTarget(24)" id="vt-btn-24" class="vt-btn btn-3d py-2.5 px-1 rounded-xl text-xs font-bold border-2 cursor-pointer text-center">24詞<br><span class="text-[10px] font-normal">28格挑戰</span></button>
+          </div>
+          <div class="mt-3 flex items-center justify-between text-xs sm:text-sm text-[#7c6a58]">
+            <span>可用詞彙：<strong id="enabled-vocab-count" class="text-[#52796f] text-base">0</strong> 個</span>
+            <button onclick="openAdminPage()" class="text-[#e05a58] font-bold underline cursor-pointer hover:text-[#c94a48]">⚙️ 開啟管理後台</button>
+          </div>
+        </div>
+
+        <div class="bg-[#f5ebe0]/60 rounded-2xl p-4 border border-[#e3d5ca]">
+          <div class="font-black text-base text-[#4a3f35] mb-2">⏱ 比賽回合數</div>
+          <div class="grid grid-cols-3 gap-2">
+            <button onclick="setMaxRounds(10)" id="mr-btn-10" class="mr-btn btn-3d py-3 rounded-xl text-sm font-bold border-2 cursor-pointer">10 回合</button>
+            <button onclick="setMaxRounds(15)" id="mr-btn-15" class="mr-btn btn-3d py-3 rounded-xl text-sm font-bold border-2 cursor-pointer">15 回合</button>
+            <button onclick="setMaxRounds(20)" id="mr-btn-20" class="mr-btn btn-3d py-3 rounded-xl text-sm font-bold border-2 cursor-pointer">20 回合</button>
+          </div>
+          <div class="mt-3 text-xs sm:text-sm text-[#7c6a58]">達指定回合或有人破產即結算總資產。</div>
+        </div>
+      </div>
+
+      <div class="flex flex-col sm:flex-row gap-3">
+        <button onclick="openAdminPage()"
+          class="btn-3d sm:w-auto px-5 py-4 rounded-2xl bg-[#1a1640] border-2 border-[#FFD700] text-[#FFD700] font-black text-base shadow-[0_4px_0_#0a0828] cursor-pointer">
+          ⚙️ 詞彙資料庫管理後台
+        </button>
+        <button onclick="startGame()"
+          class="btn-3d flex-1 py-4 rounded-2xl bg-gradient-to-r from-[#84a98c] to-[#52796f] text-white font-black text-xl shadow-[0_5px_0_#354f52] hover:brightness-105 cursor-pointer">
+          開始遊戲 🚀
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 頂部導覽列（含棋盤大小縮放控制） ==================== -->
+  <header id="game-header" class="w-full max-w-[900px] mx-auto px-3 pt-2.5 pb-1.5 flex flex-wrap items-center justify-between gap-2 transition-all">
+    <div class="flex items-center gap-2.5">
+      <div class="w-10 h-10 rounded-xl bg-[#84a98c] text-white flex items-center justify-center text-2xl shadow-sm">🤟</div>
+      <div>
+        <h1 class="text-base sm:text-lg font-black text-[#4a3f35] leading-tight">手語大富翁</h1>
+        <div class="text-xs sm:text-sm font-bold text-[#8c7a6b]">
+          第 <span id="round-display" class="text-[#e05a58]">1</span> / <span id="max-rounds-display">15</span> 回合
+          <span class="mx-1">·</span>
+          <span id="board-size-badge" class="text-[#52796f]">16格</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-2">
+      <!-- 棋盤顯示大小即時縮放控制 -->
+      <div class="flex items-center bg-white border-2 border-[#e3d5ca] rounded-xl shadow-[0_3px_0_#d5c3b3] overflow-hidden" title="調整棋盤大小">
+        <button onclick="changeBoardSize(-80)" class="px-2.5 py-1.5 text-sm font-black text-[#6b5b4d] hover:bg-[#f5ebe0] cursor-pointer" title="縮小棋盤">−</button>
+        <button onclick="resetBoardSize()" id="board-size-label" class="px-2 py-1.5 text-xs font-black text-[#52796f] hover:bg-[#f5ebe0] cursor-pointer min-w-[54px] text-center" title="重設為預設大小">900px</button>
+        <button onclick="changeBoardSize(80)" class="px-2.5 py-1.5 text-sm font-black text-[#6b5b4d] hover:bg-[#f5ebe0] cursor-pointer" title="放大棋盤">＋</button>
+      </div>
+
+      <button onclick="openAdminPage()" class="btn-3d px-3 py-2 rounded-xl bg-[#1a1640] border-2 border-[#FFD700] text-[#FFD700] font-bold text-xs sm:text-sm shadow-[0_3px_0_#0a0828] cursor-pointer">⚙️ 後端詞彙庫</button>
+      <button onclick="openGlossary()" class="btn-3d px-3 py-2 rounded-xl bg-[#fef3c7] border-2 border-[#fcd34d] text-[#92400e] font-bold text-xs sm:text-sm shadow-[0_3px_0_#f59e0b] cursor-pointer">📖 圖鑑</button>
+      <button id="sound-toggle-btn" onclick="toggleSound()" class="btn-3d px-3 py-2 rounded-xl bg-white border-2 border-[#e3d5ca] text-[#6b5b4d] font-bold text-sm shadow-[0_3px_0_#d5c3b3] cursor-pointer">🔊</button>
+      <button onclick="location.reload()" class="btn-3d px-3 py-2 rounded-xl bg-white border-2 border-[#e3d5ca] text-[#6b5b4d] font-bold text-sm shadow-[0_3px_0_#d5c3b3] cursor-pointer">🔄</button>
+    </div>
+  </header>
+
+  <!-- ==================== 遊戲主區域 ==================== -->
+  <main class="flex-1 flex flex-col items-center justify-center p-2 sm:p-3">
+    <div id="board" class="board-grid">
+      <div id="board-center" class="board-center flex flex-col justify-between p-2.5 sm:p-4">
+        <div id="players-hud" class="grid grid-cols-2 gap-2"></div>
+        <div class="flex flex-col items-center justify-center my-1.5 gap-2">
+          <div id="turn-prompt" class="text-xs sm:text-base font-black text-[#6b5b4d] bg-[#f5ebe0] px-4 py-1.5 rounded-full">準備開始</div>
+          <div class="flex items-center gap-3 sm:gap-5">
+            <div id="dice-el" class="dice-box">🎲</div>
+            <button id="roll-btn" onclick="handleRollClick()"
+              class="btn-3d px-5 sm:px-7 py-3 sm:py-3.5 rounded-2xl bg-gradient-to-b from-[#f4a261] to-[#e76f51] text-white font-black text-base sm:text-xl shadow-[0_4px_0_#c85234] hover:brightness-105 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed">
+              擲骰子！
+            </button>
+          </div>
+        </div>
+        <div class="bg-[#f5ebe0]/70 rounded-xl p-2 sm:p-2.5 border border-[#e3d5ca] flex flex-col max-h-[84px] sm:max-h-[115px] overflow-hidden">
+          <div class="text-xs font-bold text-[#8c7a6b] mb-0.5">📋 遊戲動態</div>
+          <div id="game-log" class="text-xs sm:text-sm text-[#4a3f35] overflow-y-auto space-y-1 pr-1 leading-snug">
+            <div>歡迎來到台灣手語大富翁！</div>
+          </div>
+        </div>
+      </div>
+      <div id="tokens-layer"></div>
+    </div>
+  </main>
+
+  <!-- ==================== 通用互動 Modal ==================== -->
+  <div id="action-modal" class="fixed inset-0 z-40 hidden items-center justify-center p-4 bg-[#4a3f35]/50 backdrop-blur-xs">
+    <div id="action-modal-card" class="bg-[#fffdf9] border-4 border-[#e3d5ca] rounded-3xl shadow-2xl max-w-lg w-full p-6 sm:p-7 max-h-[90vh] overflow-y-auto"></div>
+  </div>
+
+  <!-- ==================== 手語圖鑑 Modal ==================== -->
+  <div id="glossary-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-[#4a3f35]/55 backdrop-blur-xs">
+    <div class="bg-[#fffdf9] border-4 border-[#e3d5ca] rounded-3xl shadow-2xl max-w-2xl w-full p-6 max-h-[88vh] flex flex-col">
+      <div class="flex items-center justify-between border-b-2 border-[#f5ebe0] pb-3 mb-4">
+        <div class="flex items-center gap-2.5">
+          <span class="text-3xl">📖</span>
+          <div>
+            <h2 class="text-xl sm:text-2xl font-black text-[#4a3f35]">本局手語圖鑑</h2>
+            <p class="text-sm text-[#8c7a6b]">點擊棋盤地產格也可快速預覽</p>
+          </div>
+        </div>
+        <button onclick="closeGlossary()" class="w-10 h-10 rounded-full bg-[#f5ebe0] hover:bg-[#e3d5ca] text-[#4a3f35] font-black text-lg cursor-pointer">✕</button>
+      </div>
+      <div id="glossary-content" class="grid grid-cols-1 sm:grid-cols-2 gap-3 overflow-y-auto pr-1"></div>
+    </div>
+  </div>
+
+  <!-- ==================== 結算排行榜 Modal ==================== -->
+  <div id="gameover-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-[#4a3f35]/60 backdrop-blur-sm">
+    <div class="bg-[#fffdf9] border-4 border-[#fcd34d] rounded-3xl shadow-2xl max-w-lg w-full p-6 sm:p-8 text-center">
+      <div class="text-6xl mb-2">🏆</div>
+      <h2 id="winner-title" class="text-3xl sm:text-4xl font-black text-[#4a3f35] mb-1">遊戲結束！</h2>
+      <p id="winner-subtitle" class="text-base text-[#7c6a58] mb-5"></p>
+      <div id="scoreboard" class="space-y-2.5 mb-6 text-left"></div>
+      <button onclick="location.reload()" class="btn-3d w-full py-4 rounded-2xl bg-gradient-to-r from-[#84a98c] to-[#52796f] text-white font-black text-xl shadow-[0_4px_0_#354f52] cursor-pointer">再玩一次 🔄</button>
+    </div>
+  </div>
+
+  <!-- ==================== 獨立後端詞彙資料庫管理系統 ==================== -->
+  <div id="admin-page">
+    <div class="admin-header">
+      <div class="admin-title">⚙️ 獨立後端詞彙資料庫管理系統</div>
+      <div style="font-size:18px; color:#dddddd; font-weight:700;">目前詞彙總數：<span id="total-words-count" style="color:#FFD700; font-size:24px;">0</span></div>
+      <button class="abtn abtn-close" onclick="closeAdminPage()">❌ 關閉後端並返回遊戲</button>
+    </div>
+    <div id="enabled-status-bar" style="display:none; align-items:center; flex-wrap:wrap; gap:8px; background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.1); border-radius:8px; padding:10px 16px; margin-bottom:16px; font-size:14px;"></div>
+    
+    <div class="admin-grid">
+      <div class="admin-left-panels">
+        <div class="admin-box">
+          <h3>📁 詞彙類別增減管理</h3>
+          <div class="form-group" style="display:flex; gap:6px; margin-bottom:10px;">
+            <input type="text" id="new-cat-input" placeholder="輸入要新增的類別名稱">
+            <button class="abtn abtn-primary" onclick="addCategory()" style="padding:0 16px; flex-shrink:0;">新增</button>
+          </div>
+          <div class="form-group">
+            <label>目前已有類別清單 (點擊 ✖ 可刪除類別)：</label>
+            <div class="admin-cat-manage-list" id="admin-cat-list"></div>
+          </div>
+        </div>
+
+        <div class="admin-box">
+          <h3 id="form-title">➕ 新增 / 修改詞彙</h3>
+          <input type="hidden" id="edit-idx" value="-1">
+          <div class="form-group">
+            <label>詞彙名稱</label>
+            <input type="text" id="adm-word" placeholder="例如：謝謝">
+          </div>
+          <div class="form-group inline-grid">
+            <div>
+              <label>表情圖示 (Emoji)</label>
+              <input type="text" id="adm-emoji" placeholder="🙏">
+            </div>
+            <div>
+              <label>得分點數</label>
+              <input type="number" id="adm-points" value="5" min="1">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>選擇詞彙類別</label>
+            <select id="adm-cat" class="adm-select-input"></select>
+          </div>
+          <div style="margin-top:20px; display:flex; gap:10px;">
+            <button class="abtn abtn-primary" id="save-btn" onclick="saveWord()" style="flex:1; padding:12px;">儲存變更</button>
+            <button class="abtn" id="cancel-btn" onclick="resetAdminForm()" style="display:none; background:rgba(255,255,255,0.15); color:#fff;">取消編輯</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="admin-box" style="background:transparent; border:none; padding:0;">
+        <div class="overview-head">
+          <h3 class="overview-title" id="overview-title" onclick="toggleOverview()" style="border-bottom:none; font-size:22px; color:#ffffff;">
+            <span class="cat-arrow" id="overview-arrow" style="font-size:15px;">▼</span>📋 詞彙分類總覽
+          </h3>
+          <div class="overview-tools" id="overview-tools">
+            <button class="abtn abtn-close" onclick="setAllCategories(false)">全部展開</button>
+            <button class="abtn abtn-close" onclick="setAllCategories(true)">全部收合</button>
+          </div>
+        </div>
+        <div class="category-container-list" id="category-box-list"></div>
+      </div>
+    </div>
+
+    <div id="batch-toolbar">
+      <div class="batch-info">已選取 <span id="batch-count">0</span> 個詞彙</div>
+      <div class="batch-actions">
+        <span style="font-size: 14px; color: #aaa;">批量搬移至：</span>
+        <select id="batch-move-cat" class="adm-select-input" style="width: 150px; margin-bottom: 0; padding: 5px 8px;"></select>
+        <button class="abtn abtn-edit" onclick="batchMoveCategory()" style="margin-right: 12px;">執行搬移</button>
+        <button class="abtn" style="background:#4CAF50;color:#fff;" onclick="applySelectedToGame()">✅ 套用選取詞彙進入遊戲</button>
+        <button class="abtn abtn-danger" onclick="batchDeleteWords()">🗑️ 批量刪除選取項</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const $ = id => document.getElementById(id);
+
+    /* ==================== 0. 棋盤大小動態調整功能 ==================== */
+    const DEFAULT_BOARD_SIZE = 900;
+    const MIN_BOARD_SIZE = 550;
+    const MAX_BOARD_SIZE = 1200;
+    let boardMaxSize = Number(localStorage.getItem('sf_board_size')) || DEFAULT_BOARD_SIZE;
+
+    function applyBoardSize() {
+      boardMaxSize = Math.max(MIN_BOARD_SIZE, Math.min(MAX_BOARD_SIZE, boardMaxSize));
+      const board = $('board');
+      const header = $('game-header');
+      const label = $('board-size-label');
+      if (board) board.style.maxWidth = `${boardMaxSize}px`;
+      if (header) header.style.maxWidth = `${boardMaxSize}px`;
+      if (label) label.textContent = `${boardMaxSize}px`;
+      localStorage.setItem('sf_board_size', String(boardMaxSize));
+      setTimeout(() => updateTokens(false), 190);
+    }
+    function changeBoardSize(delta) {
+      boardMaxSize += delta;
+      applyBoardSize();
+    }
+    function resetBoardSize() {
+      boardMaxSize = DEFAULT_BOARD_SIZE;
+      applyBoardSize();
+    }
+
+    /* ==================== 1. 共用資料結構與 Firebase 同步 ==================== */
+    const DEFAULT_WORDS = [
+      {word:'蘋果',emoji:'🍎',category:'食物',points:10},
+      {word:'香蕉',emoji:'🍌',category:'食物',points:10},
+      {word:'水',emoji:'💧',category:'食物',points:10},
+      {word:'你好',emoji:'👋',category:'問候',points:15},
+      {word:'謝謝',emoji:'🙏',category:'問候',points:15},
+      {word:'再見',emoji:'✌️',category:'問候',points:15},
+      {word:'對不起',emoji:'🙇',category:'問候',points:18},
+      {word:'愛',emoji:'❤️',category:'情感',points:20},
+      {word:'快樂',emoji:'😊',category:'情感',points:18},
+      {word:'悲傷',emoji:'😢',category:'情感',points:18},
+      {word:'太陽',emoji:'☀️',category:'自然',points:10},
+      {word:'月亮',emoji:'🌙',category:'自然',points:10},
+      {word:'花',emoji:'🌸',category:'自然',points:10},
+      {word:'貓',emoji:'🐱',category:'動物',points:12},
+      {word:'狗',emoji:'🐶',category:'動物',points:12},
+      {word:'飛機',emoji:'✈️',category:'交通',points:15}
+    ];
+    const DEFAULT_CATEGORIES = ['食物', '問候', '情感', '自然', '動物', '學習', '日常', '動作', '藝術', '社交', '數字', '交通', '未分類'];
+
+    let ALL_WORDS = JSON.parse(localStorage.getItem('sf_words')) || DEFAULT_WORDS;
+    let SYSTEM_CATEGORIES = JSON.parse(localStorage.getItem('sf_categories')) || DEFAULT_CATEGORIES;
+    let stats = JSON.parse(localStorage.getItem('sf_stats')) || { games:0, hi:0, hits:0, esc:0 };
+    let selectedWordIndexes = new Set();
+    let enabledWordIndexes = JSON.parse(localStorage.getItem('sf_enabled_indexes')) || null;
+
+    let collapsedCats = new Set();
+    let overviewCollapsed = false;
+    try {
+      collapsedCats = new Set(JSON.parse(localStorage.getItem('adm_collapsed_cats') || '[]'));
+      overviewCollapsed = localStorage.getItem('adm_overview_collapsed') === '1';
+    } catch(e) {}
+
+    function setSyncStatus(status) {
+      const el = $('sync-indicator');
+      if (!el) return;
+      if (status === 'saving') {
+        el.textContent = '☁️ 同步中...';
+        el.style.background = 'rgba(255,215,0,0.15)'; el.style.color = '#FFD700'; el.style.border = '1px solid rgba(255,215,0,0.3)';
+      } else if (status === 'saved') {
+        el.textContent = '✅ 雲端已同步';
+        el.style.background = 'rgba(76,175,80,0.15)'; el.style.color = '#4CAF50'; el.style.border = '1px solid rgba(76,175,80,0.3)';
+        setTimeout(() => setSyncStatus('idle'), 2500);
+      } else if (status === 'error') {
+        el.textContent = '⚠️ 雲端同步失敗（已存本地）';
+        el.style.background = 'rgba(255,107,107,0.15)'; el.style.color = '#FF6B6B'; el.style.border = '1px solid rgba(255,107,107,0.3)';
+      } else {
+        el.textContent = '☁️ 雲端已連線';
+        el.style.background = 'rgba(76,175,80,0.08)'; el.style.color = '#4CAF50'; el.style.border = '1px solid rgba(76,175,80,0.2)';
+      }
+    }
+
+    function saveToLocalStorage() {
+      localStorage.setItem('sf_words', JSON.stringify(ALL_WORDS));
+      localStorage.setItem('sf_categories', JSON.stringify(SYSTEM_CATEGORIES));
+      localStorage.setItem('sf_stats', JSON.stringify(stats));
+      if (enabledWordIndexes !== null) localStorage.setItem('sf_enabled_indexes', JSON.stringify(enabledWordIndexes));
+      else localStorage.removeItem('sf_enabled_indexes');
+      localStorage.setItem('sf_last_updated', String(Date.now()));
+      updateEnabledVocabCount();
+      saveToFirebase();
+    }
+
+    async function saveToFirebase() {
+      if (!window._fbReady) return;
+      setSyncStatus('saving');
+      try {
+        const now = Number(localStorage.getItem('sf_last_updated') || Date.now());
+        const payload = {
+          words: ALL_WORDS,
+          categories: SYSTEM_CATEGORIES,
+          stats: stats,
+          enabledIndexes: enabledWordIndexes !== null ? enabledWordIndexes : null,
+          lastUpdated: now
+        };
+        await window._fbSet(window._fbRef(window._fbDb, 'gameData'), payload);
+        setSyncStatus('saved');
+      } catch (e) {
+        console.warn('Firebase 同步失敗：', e);
+        setSyncStatus('error');
+      }
+    }
+
+    async function loadFromFirebase() {
+      if (!window._fbReady) return;
+      try {
+        const snapshot = await window._fbGet(window._fbRef(window._fbDb, 'gameData'));
+        if (snapshot.exists()) {
+          const data = snapshot.val();
+          const localTime = Number(localStorage.getItem('sf_last_updated') || 0);
+          const remoteTime = Number(data.lastUpdated || 0);
+
+          if (localTime > remoteTime) {
+            await saveToFirebase();
+            return;
+          }
+
+          if (Array.isArray(data.words) && data.words.length > 0) {
+            ALL_WORDS = data.words;
+            localStorage.setItem('sf_words', JSON.stringify(ALL_WORDS));
+          }
+          if (Array.isArray(data.categories) && data.categories.length > 0) {
+            SYSTEM_CATEGORIES = data.categories;
+            localStorage.setItem('sf_categories', JSON.stringify(SYSTEM_CATEGORIES));
+          }
+          if (data.stats) {
+            stats = data.stats;
+            localStorage.setItem('sf_stats', JSON.stringify(stats));
+          }
+          enabledWordIndexes = Array.isArray(data.enabledIndexes) ? data.enabledIndexes : null;
+          if (enabledWordIndexes !== null) localStorage.setItem('sf_enabled_indexes', JSON.stringify(enabledWordIndexes));
+          else localStorage.removeItem('sf_enabled_indexes');
+          localStorage.setItem('sf_last_updated', String(remoteTime));
+
+          updateEnabledVocabCount();
+          if ($('admin-page').classList.contains('active')) renderAdminTable();
+          setSyncStatus('idle');
+          addLog('☁️ 已從雲端同步最新詞彙資料庫');
+        } else {
+          await saveToFirebase();
+        }
+      } catch (e) {
+        console.warn('Firebase 讀取失敗：', e);
+        setSyncStatus('error');
+      }
+    }
+
+    if (window._fbReady) loadFromFirebase();
+    else document.addEventListener('firebaseReady', loadFromFirebase);
+
+    /* ==================== 後端管理系統操作函式 ==================== */
+    function openAdminPage() {
+      $('admin-page').classList.add('active');
+      selectedWordIndexes.clear();
+      renderAdminTable();
+    }
+    function closeAdminPage() {
+      $('admin-page').classList.remove('active');
+      updateEnabledVocabCount();
+    }
+
+    function addCategory() {
+      const input = $('new-cat-input');
+      const catName = input.value.trim();
+      if(!catName) { alert('請輸入類別名稱！'); return; }
+      if(SYSTEM_CATEGORIES.includes(catName)) { alert('此類別已存在！'); return; }
+      SYSTEM_CATEGORIES.push(catName);
+      input.value = '';
+      saveToLocalStorage();
+      renderAdminTable();
+    }
+
+    function deleteCategory(catName) {
+      if(catName === '未分類') { alert('「未分類」為系統核心預留空間，不可刪除！'); return; }
+      const linkedWords = ALL_WORDS.filter(w => w.category === catName);
+      let confirmMsg = `確定要刪除「${catName}」類別嗎？`;
+      if(linkedWords.length > 0) {
+        confirmMsg = `「${catName}」類別內目前包含 ${linkedWords.length} 個單字，若刪除該類別，這些單字將會自動被歸類到【未分類】中。\n\n確認移除此類別嗎？`;
+      }
+      if(confirm(confirmMsg)) {
+        ALL_WORDS.forEach(w => { if(w.category === catName) w.category = '未分類'; });
+        SYSTEM_CATEGORIES = SYSTEM_CATEGORIES.filter(c => c !== catName);
+        selectedWordIndexes.clear();
+        saveToLocalStorage();
+        renderAdminTable();
+      }
+    }
+
+    function saveCollapseState() {
+      try {
+        localStorage.setItem('adm_collapsed_cats', JSON.stringify([...collapsedCats]));
+        localStorage.setItem('adm_overview_collapsed', overviewCollapsed ? '1' : '0');
+      } catch(e) {}
+    }
+    function applyOverviewState() {
+      const list = $('category-box-list'), arrow = $('overview-arrow'), tools = $('overview-tools');
+      if (list) list.style.display = overviewCollapsed ? 'none' : '';
+      if (tools) tools.style.display = overviewCollapsed ? 'none' : '';
+      if (arrow) arrow.style.transform = overviewCollapsed ? 'rotate(-90deg)' : '';
+    }
+    function toggleOverview() { overviewCollapsed = !overviewCollapsed; applyOverviewState(); saveCollapseState(); }
+    function toggleCategoryCard(catName) {
+      if (collapsedCats.has(catName)) collapsedCats.delete(catName);
+      else collapsedCats.add(catName);
+      saveCollapseState(); renderAdminTable();
+    }
+    function setAllCategories(collapse) {
+      collapsedCats = collapse ? new Set(SYSTEM_CATEGORIES) : new Set();
+      saveCollapseState(); renderAdminTable();
+    }
+
+    function renderAdminTable() {
+      const containerList = $('category-box-list');
+      const totalCountEl = $('total-words-count');
+      const selectDropdown = $('adm-cat');
+      const batchSelectDropdown = $('batch-move-cat');
+      const catListWrap = $('admin-cat-list');
+      if(!containerList) return;
+
+      containerList.innerHTML = '';
+      totalCountEl.textContent = ALL_WORDS.length;
+      catListWrap.innerHTML = SYSTEM_CATEGORIES.map(c => `
+        <span class="admin-cat-tag">${c}${c !== '未分類' ? `<button class="admin-cat-del-btn" onclick="deleteCategory('${c}')" title="刪除此類別">✖</button>` : ''}</span>
+      `).join('');
+
+      const prevSelected = selectDropdown.value;
+      selectDropdown.innerHTML = SYSTEM_CATEGORIES.map(c => `<option value="${c}">${c}</option>`).join('');
+      if (SYSTEM_CATEGORIES.includes(prevSelected)) selectDropdown.value = prevSelected;
+      batchSelectDropdown.innerHTML = SYSTEM_CATEGORIES.map(c => `<option value="${c}">${c}</option>`).join('');
+
+      SYSTEM_CATEGORIES.forEach(catName => {
+        const catWords = ALL_WORDS.map((w, idx) => ({ ...w, originalIndex: idx })).filter(w => w.category === catName);
+        if(catWords.length === 0 && catName === '未分類') return;
+        const isAllGroupChecked = catWords.length > 0 && catWords.every(item => selectedWordIndexes.has(item.originalIndex));
+
+        const card = document.createElement('div');
+        card.className = 'category-card-box' + (collapsedCats.has(catName) ? ' collapsed' : '');
+        card.innerHTML = `
+          <div class="category-card-header" title="點擊展開／收合">
+            <div class="category-card-title"><span class="cat-arrow">▼</span>📁 類別：${catName}</div>
+            <div class="category-card-badge">共 ${catWords.length} 個單字</div>
+          </div>
+          <div class="category-card-body">
+            <table class="word-table">
+              <thead>
+                <tr>
+                  <th style="width: 35px; text-align: center;"><input type="checkbox" class="adm-box-cb" ${isAllGroupChecked ? 'checked' : ''} onclick="toggleSelectGroup('${catName}', this.checked)"></th>
+                  <th style="width: 55px">圖示</th>
+                  <th>詞彙名稱</th>
+                  <th style="width: 80px">分數</th>
+                  <th style="width: 140px; text-align: center">操作</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+            ${catWords.length === 0 ? `<div style="color:#888; font-size:13px; padding:10px; text-align:center;">此類別內目前尚無詞彙單字</div>` : ''}
+          </div>
+        `;
+        card.querySelector('.category-card-header').addEventListener('click', () => toggleCategoryCard(catName));
+        const tbody = card.querySelector('tbody');
+        catWords.forEach(item => {
+          const isChecked = selectedWordIndexes.has(item.originalIndex);
+          const isEnabled = enabledWordIndexes !== null && enabledWordIndexes.includes(item.originalIndex);
+          const tr = document.createElement('tr');
+          tr.innerHTML = `
+            <td style="text-align: center;"><input type="checkbox" class="adm-box-cb" ${isChecked ? 'checked' : ''} onchange="toggleSelectWord(${item.originalIndex}, this.checked)"></td>
+            <td style="font-size:26px">${item.emoji}</td>
+            <td style="font-weight:700; color:#ffffff;">${item.word} ${isEnabled ? '<span style="font-size:11px;color:#4CAF50;background:rgba(76,175,80,0.15);padding:2px 6px;border-radius:8px;margin-left:4px;">✅ 遊戲中</span>' : ''}</td>
+            <td><span style="color:#FFD700; font-weight:700">${item.points}</span></td>
+            <td style="text-align: center">
+              <button class="abtn abtn-edit" onclick="startEditWord(${item.originalIndex})">修改</button>
+              <button class="abtn abtn-danger" onclick="deleteWord(${item.originalIndex})">刪除</button>
+            </td>
+          `;
+          tbody.appendChild(tr);
+        });
+        containerList.appendChild(card);
+      });
+      applyOverviewState();
+      updateBatchToolbar();
+      updateEnabledStatus();
+    }
+
+    function toggleSelectWord(idx, isChecked) {
+      if (isChecked) selectedWordIndexes.add(idx); else selectedWordIndexes.delete(idx);
+      updateBatchToolbar();
+    }
+    function toggleSelectGroup(catName, isChecked) {
+      ALL_WORDS.forEach((w, idx) => {
+        if (w.category === catName) { if (isChecked) selectedWordIndexes.add(idx); else selectedWordIndexes.delete(idx); }
+      });
+      renderAdminTable();
+    }
+    function updateBatchToolbar() {
+      const toolbar = $('batch-toolbar');
+      if (selectedWordIndexes.size > 0) { $('batch-count').textContent = selectedWordIndexes.size; toolbar.style.display = 'flex'; }
+      else toolbar.style.display = 'none';
+    }
+    function batchMoveCategory() {
+      const targetCat = $('batch-move-cat').value;
+      if (!targetCat) return;
+      if (confirm(`確定要將選取的 ${selectedWordIndexes.size} 個詞彙一鍵搬移至「${targetCat}」嗎？`)) {
+        ALL_WORDS.forEach((w, idx) => { if (selectedWordIndexes.has(idx)) w.category = targetCat; });
+        selectedWordIndexes.clear(); saveToLocalStorage(); renderAdminTable();
+      }
+    }
+    function batchDeleteWords() {
+      if (selectedWordIndexes.size >= ALL_WORDS.length) { alert('系統保護：不可刪除全部單字！'); return; }
+      if (confirm(`⚠️ 確認要永久刪除 ${selectedWordIndexes.size} 個單字嗎？`)) {
+        Array.from(selectedWordIndexes).sort((a,b)=>b-a).forEach(idx => ALL_WORDS.splice(idx, 1));
+        selectedWordIndexes.clear(); resetAdminForm(); saveToLocalStorage(); renderAdminTable();
+      }
+    }
+
+    function applySelectedToGame() {
+      if (selectedWordIndexes.size === 0) {
+        alert('請先勾選至少一個詞彙！');
+        return;
+      }
+      enabledWordIndexes = Array.from(selectedWordIndexes);
+      saveToLocalStorage();
+      updateEnabledStatus();
+      renderAdminTable();
+      updateEnabledVocabCount();
+      closeAdminPage();
+
+      if ($('start-screen').classList.contains('hidden')) {
+        startGame();
+      }
+      alert(`✅ 完成！已將勾選的 ${enabledWordIndexes.length} 個詞彙套用進入遊戲。`);
+    }
+
+    function clearEnabledWords() {
+      enabledWordIndexes = null;
+      saveToLocalStorage(); updateEnabledStatus(); renderAdminTable();
+    }
+    function updateEnabledStatus() {
+      const el = $('enabled-status-bar');
+      if (!el) return;
+      if (enabledWordIndexes !== null && enabledWordIndexes.length > 0) {
+        const validWords = enabledWordIndexes.filter(idx => idx < ALL_WORDS.length).map(idx => ALL_WORDS[idx]);
+        el.style.display = 'flex';
+        el.innerHTML = `<span style="color:#4CAF50;font-weight:900;">✅ 遊戲模式：已指定 <b style="font-size:18px;">${validWords.length}</b> 個詞彙進入遊戲</span>
+          <span style="color:#aaa;font-size:13px;margin-left:8px;">${validWords.map(w=>w.emoji+w.word).join('、')}</span>
+          <button class="abtn abtn-danger" onclick="clearEnabledWords()" style="margin-left:16px;padding:4px 12px;flex-shrink:0;">🔄 清除，恢復類別模式</button>`;
+      } else {
+        el.style.display = 'flex';
+        el.innerHTML = `<span style="color:#888;">📂 遊戲模式：使用全部詞彙庫（預設）</span>`;
+      }
+    }
+    function saveWord() {
+      const word = $('adm-word').value.trim();
+      const emoji = $('adm-emoji').value.trim() || '🎈';
+      const points = parseInt($('adm-points').value) || 10;
+      const category = $('adm-cat').value;
+      const editIdx = parseInt($('edit-idx').value);
+      if(!word) { alert('請填寫詞彙名稱！'); return; }
+      if(editIdx === -1) ALL_WORDS.push({ word, emoji, category, points });
+      else ALL_WORDS[editIdx] = { word, emoji, category, points };
+      selectedWordIndexes.clear(); resetAdminForm(); saveToLocalStorage(); renderAdminTable();
+    }
+    function startEditWord(idx) {
+      const item = ALL_WORDS[idx];
+      $('adm-word').value = item.word; $('adm-emoji').value = item.emoji;
+      $('adm-points').value = item.points; $('adm-cat').value = item.category;
+      $('edit-idx').value = idx; $('form-title').textContent = '📝 正在修改詞彙';
+      $('cancel-btn').style.display = 'inline-block'; $('save-btn').textContent = '更新資料';
+    }
+    function deleteWord(idx) {
+      if(ALL_WORDS.length <= 1) { alert('詞彙庫至少需要保留一個詞彙！'); return; }
+      if(confirm(`確認要刪除「${ALL_WORDS[idx].word}」嗎？`)) {
+        ALL_WORDS.splice(idx, 1); selectedWordIndexes.clear(); resetAdminForm(); saveToLocalStorage(); renderAdminTable();
+      }
+    }
+    function resetAdminForm() {
+      $('adm-word').value = ''; $('adm-emoji').value = ''; $('adm-points').value = '5';
+      $('edit-idx').value = '-1'; $('form-title').textContent = '➕ 新增 / 修改詞彙';
+      $('cancel-btn').style.display = 'none'; $('save-btn').textContent = '儲存變更';
+    }
+
+    function getActiveGameWords() {
+      if (enabledWordIndexes !== null && enabledWordIndexes.length > 0) {
+        return enabledWordIndexes.filter(idx => idx < ALL_WORDS.length).map(idx => ALL_WORDS[idx]);
+      }
+      return ALL_WORDS;
+    }
+    function updateEnabledVocabCount() {
+      const el = $('enabled-vocab-count');
+      if (el) el.textContent = getActiveGameWords().length;
+    }
+
+    /* ==================== 2. 大富翁音效與遊戲邏輯 ==================== */
+    let soundEnabled = true, audioCtx = null;
+    function getAudioCtx() {
+      if (!audioCtx) { const AC = window.AudioContext || window.webkitAudioContext; if (AC) audioCtx = new AC(); }
+      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+      return audioCtx;
+    }
+    function playTone(freq, dur = 0.12, type = 'sine', vol = 0.12, delay = 0) {
+      if (!soundEnabled) return;
+      const ctx = getAudioCtx(); if (!ctx) return;
+      const osc = ctx.createOscillator(), gain = ctx.createGain();
+      osc.type = type; osc.frequency.setValueAtTime(freq, ctx.currentTime + delay);
+      gain.gain.setValueAtTime(vol, ctx.currentTime + delay);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + delay + dur);
+      osc.connect(gain); gain.connect(ctx.destination);
+      osc.start(ctx.currentTime + delay); osc.stop(ctx.currentTime + delay + dur);
+    }
+    const SFX = {
+      roll: () => { for (let i = 0; i < 4; i++) playTone(260 + Math.random() * 140, 0.06, 'triangle', 0.09, i * 0.08); },
+      step: () => playTone(440, 0.06, 'sine', 0.08),
+      correct: () => { playTone(523.25, 0.12, 'triangle', 0.14, 0); playTone(659.25, 0.14, 'triangle', 0.14, 0.1); playTone(783.99, 0.22, 'triangle', 0.15, 0.2); },
+      wrong: () => { playTone(220, 0.16, 'sawtooth', 0.1, 0); playTone(174.61, 0.24, 'sawtooth', 0.1, 0.14); },
+      buy: () => { playTone(587.33, 0.1, 'sine', 0.13, 0); playTone(880, 0.2, 'sine', 0.15, 0.09); },
+      money: () => playTone(740, 0.15, 'sine', 0.12),
+      win: () => [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => playTone(f, 0.28, 'triangle', 0.15, i * 0.12))
+    };
+    function toggleSound() { soundEnabled = !soundEnabled; $('sound-toggle-btn').textContent = soundEnabled ? '🔊' : '🔇'; }
+
+    const CAT_COLORS = ['#f28482','#f4a261','#4ea8de','#84a98c','#9b5de5','#d4a373','#6b9080'];
+    function getCategoryColor(cat) {
+      let hash = 0; for (let i = 0; i < (cat||'').length; i++) hash = cat.charCodeAt(i) + ((hash << 5) - hash);
+      return CAT_COLORS[Math.abs(hash) % CAT_COLORS.length];
+    }
+
+    const AVATAR_PRESETS = [
+      { emoji: '🐕', label: '柴犬', color: '#e05a58', bg: '#fff5f5', border: '#f28482' },
+      { emoji: '🐱', label: '貓咪', color: '#3a86ff', bg: '#f2f8ff', border: '#4ea8de' },
+      { emoji: '🐼', label: '熊貓', color: '#52796f', bg: '#f2f9f5', border: '#84a98c' },
+      { emoji: '🐰', label: '兔兔', color: '#d97706', bg: '#fffbeb', border: '#fbbf24' }
+    ];
+    const CHANCE_CARDS = [
+      { text: '你在捷運上用手語幫聽障朋友指路，獲得熱心獎勵！', money: 300 },
+      { text: '參加社區台灣手語體驗課，表現優異獲得獎學金！', money: 250 },
+      { text: '忘記「謝謝」的手勢，支付複習學費再練習一次。', money: -100 },
+      { text: '與聽障好友一起喝珍珠奶茶聊天，請客花了一點錢。', money: -120 },
+      { text: '在學校推廣「我愛你 🤟」手勢獲得好評！', money: 200 }
+    ];
+    const BONUS_QUIZZES = [
+      { q: '手語中「臉部表情」與「肢體語言」扮演什麼角色？', options: ['非常重要，能傳達語氣與情緒', '完全不重要，只要看手指就好', '只在生氣時才需要表情'], answer: 0 },
+      { q: '與聽障朋友面對面溝通時，哪個做法最友善？', options: ['看著對方的臉，放慢速度清晰表達', '背對著對方大聲說話', '遮住嘴巴小聲嘀咕'], answer: 0 },
+      { q: '「台灣手語」和世界各國的手語都一樣嗎？', options: ['不一樣，各國有自己發展的手語系統', '全世界只有一種完全相同的手語', '台灣手語就是把中文寫在空中'], answer: 0 },
+      { q: '想引起聽障朋友的注意，禮貌的方式是？', options: ['在對方視線內輕輕揮手或輕拍肩膀', '從背後大聲叫他的名字', '用力拍打桌子嚇他'], answer: 0 }
+    ];
+
+    let selectedPlayerCount = 2, vocabTargetCount = 12, maxRounds = 15;
+    let playerConfigs = [
+      { name: '玩家 1', isAI: false, avatarIdx: 0 },
+      { name: '電腦 AI', isAI: true, avatarIdx: 1 },
+      { name: '玩家 3', isAI: true, avatarIdx: 2 },
+      { name: '玩家 4', isAI: true, avatarIdx: 3 }
+    ];
+
+    function setPlayerCount(n) {
+      selectedPlayerCount = n;
+      [1,2,3,4].forEach(i => {
+        $(`pc-btn-${i}`).className = (i === n)
+          ? 'pc-btn btn-3d px-3.5 py-1.5 rounded-xl text-sm font-bold border-2 border-[#e05a58] bg-[#fff5f5] text-[#c94a48] shadow-[0_3px_0_#e05a58] cursor-pointer'
+          : 'pc-btn btn-3d px-3.5 py-1.5 rounded-xl text-sm font-bold border-2 border-[#e3d5ca] bg-white text-[#7c6a58] cursor-pointer';
+      });
+      $('one-player-hint').classList.toggle('hidden', n !== 1);
+      renderPlayerConfigList();
+    }
+    function renderPlayerConfigList() {
+      const displayCount = selectedPlayerCount === 1 ? 2 : selectedPlayerCount;
+      $('player-config-list').innerHTML = Array.from({ length: displayCount }, (_, i) => {
+        const cfg = playerConfigs[i], av = AVATAR_PRESETS[cfg.avatarIdx], isAutoAI = (selectedPlayerCount === 1 && i === 1);
+        return `
+          <div class="p-3 rounded-2xl border-2 flex items-center gap-2.5" style="border-color:${av.border}; background:${av.bg}">
+            <button onclick="cycleAvatar(${i})" class="w-12 h-12 rounded-full text-2xl border-2 border-white shadow flex items-center justify-center shrink-0 cursor-pointer" style="background:${av.color}">${av.emoji}</button>
+            <div class="flex-1 min-w-0">
+              <input type="text" value="${isAutoAI ? '電腦 AI' : cfg.name}" onchange="playerConfigs[${i}].name = this.value"
+                class="w-full bg-white/80 rounded-lg px-2.5 py-1 text-sm font-black text-[#4a3f35] border border-[#e3d5ca] focus:outline-none mb-1.5" />
+              <div class="flex items-center justify-between text-xs">
+                <span class="font-bold text-[#7c6a58]">${av.label}</span>
+                <button onclick="togglePlayerAI(${i})" ${isAutoAI ? 'disabled' : ''}
+                  class="px-2.5 py-0.5 rounded-full font-bold cursor-pointer ${(isAutoAI || cfg.isAI) ? 'bg-[#3a86ff] text-white' : 'bg-[#84a98c] text-white'}">
+                  ${(isAutoAI || cfg.isAI) ? '🤖 AI' : '🧑 真人'}
+                </button>
+              </div>
+            </div>
+          </div>`;
+      }).join('');
+    }
+    function cycleAvatar(idx) { playerConfigs[idx].avatarIdx = (playerConfigs[idx].avatarIdx + 1) % AVATAR_PRESETS.length; renderPlayerConfigList(); }
+    function togglePlayerAI(idx) { playerConfigs[idx].isAI = !playerConfigs[idx].isAI; renderPlayerConfigList(); }
+    function setVocabTarget(n) {
+      vocabTargetCount = n;
+      [8, 12, 16, 20, 24].forEach(i => {
+        const btn = $(`vt-btn-${i}`);
+        if (!btn) return;
+        btn.className = (i === n)
+          ? 'vt-btn btn-3d py-2.5 px-1 rounded-xl text-xs font-bold border-2 border-[#52796f] bg-[#e6f2ea] text-[#354f52] shadow-[0_3px_0_#52796f] cursor-pointer text-center'
+          : 'vt-btn btn-3d py-2.5 px-1 rounded-xl text-xs font-bold border-2 border-[#e3d5ca] bg-white text-[#7c6a58] cursor-pointer text-center';
+      });
+    }
+    function setMaxRounds(r) {
+      maxRounds = r;
+      [10,15,20].forEach(i => {
+        $(`mr-btn-${i}`).className = (i === r)
+          ? 'mr-btn btn-3d py-3 rounded-xl text-sm font-bold border-2 border-[#f4a261] bg-[#fff7ed] text-[#c2410c] shadow-[0_3px_0_#e76f51] cursor-pointer'
+          : 'mr-btn btn-3d py-3 rounded-xl text-sm font-bold border-2 border-[#e3d5ca] bg-white text-[#7c6a58] cursor-pointer';
+      });
+    }
+
+    let TILES = [], BOARD_COORDS = [], players = [], ownership = {};
+    let currentRound = 1, currentPlayerIdx = 0, isBusy = false, gameEnded = false;
+
+    function buildBoardCoordinates(side) {
+      const coords = [];
+      for (let c = 1; c <= side; c++) coords.push([1, c]);
+      for (let r = 2; r <= side - 1; r++) coords.push([r, side]);
+      for (let c = side; c >= 1; c--) coords.push([side, c]);
+      for (let r = side - 1; r >= 2; r--) coords.push([r, 1]);
+      return coords;
+    }
+
+    function startGame() {
+      const pool = getActiveGameWords();
+      if (!pool.length) { alert('目前沒有可用詞彙，請先開啟後端管理系統新增或勾選！'); return; }
+      const sideMap = { 8: 4, 12: 5, 16: 6, 20: 7, 24: 8 };
+      const side = sideMap[vocabTargetCount] || 5;
+      const totalTiles = (side - 1) * 4;
+      BOARD_COORDS = buildBoardCoordinates(side);
+      const shuffled = [...pool].sort(() => Math.random() - 0.5);
+
+      TILES = [];
+      let vIdx = 0;
+      for (let i = 0; i < totalTiles; i++) {
+        if (i === 0) TILES.push({ id: i, type: 'start', name: '出發', icon: '🏁' });
+        else if (i === side - 1) TILES.push({ id: i, type: 'jail', name: '監獄', icon: '🔒' });
+        else if (i === (side - 1) * 2) TILES.push({ id: i, type: 'rest', name: '休息站', icon: '☕' });
+        else if (i === (side - 1) * 3) TILES.push({ id: i, type: 'quiz', name: '挑戰站', icon: '🎯' });
+        else if (i % 5 === 3 && side >= 5) TILES.push({ id: i, type: 'chance', name: '機會', icon: '❓' });
+        else {
+          const w = shuffled[vIdx++ % shuffled.length];
+          const price = 200 + (Math.floor(i / 2) * 30);
+          TILES.push({
+            id: i, type: 'prop', category: w.category || '未分類',
+            color: getCategoryColor(w.category), name: w.word, icon: w.emoji || '🤟',
+            points: w.points || 10, price, rent: Math.floor(price / 2)
+          });
+        }
+      }
+
+      const board = $('board');
+      board.style.gridTemplateColumns = `repeat(${side}, 1fr)`;
+      board.style.gridTemplateRows = `repeat(${side}, 1fr)`;
+      $('board-center').style.gridColumn = `2 / ${side}`;
+      $('board-center').style.gridRow = `2 / ${side}`;
+      $('board-size-badge').textContent = `${totalTiles}格`;
+
+      const actualCount = selectedPlayerCount === 1 ? 2 : selectedPlayerCount;
+      players = Array.from({ length: actualCount }, (_, i) => {
+        const cfg = playerConfigs[i], av = AVATAR_PRESETS[cfg.avatarIdx];
+        return {
+          id: i, name: (selectedPlayerCount === 1 && i === 1) ? '電腦 AI' : cfg.name,
+          isAI: (selectedPlayerCount === 1 && i === 1) ? true : cfg.isAI,
+          money: 1500, pos: 0, jailTurns: 0, avatar: av.emoji, color: av.color, bg: av.bg, border: av.border
+        };
+      });
+
+      ownership = {}; currentRound = 1; currentPlayerIdx = 0; isBusy = false; gameEnded = false;
+      $('tokens-layer').innerHTML = players.map(p => `<div id="token-p${p.id}" class="token" style="background:${p.color}">${p.avatar}</div>`).join('');
+      $('start-screen').classList.add('hidden');
+      renderBoard(); updateUI(); updateTokens(false);
+      addLog(`🎮 遊戲開始！共 ${players.length} 位玩家、${totalTiles} 格棋盤`);
+      SFX.correct();
+      if (players[0].isAI) setTimeout(rollDiceAndMove, 900);
+    }
+
+    function renderBoard() {
+      const board = $('board');
+      board.querySelectorAll('.tile').forEach(el => el.remove());
+      TILES.forEach((tile, idx) => {
+        const [r, c] = BOARD_COORDS[idx];
+        const el = document.createElement('div');
+        el.id = `tile-${idx}`; el.className = 'tile';
+        el.style.gridRow = r; el.style.gridColumn = c;
+        let colorBar = '', subText = '', ownerBadge = '';
+        if (tile.type === 'prop') {
+          colorBar = `<div class="tile-color-bar" style="background:${tile.color}"></div>`;
+          subText = `<div class="text-[11px] sm:text-sm font-bold text-[#7c6a58] leading-none">$${tile.price}</div>`;
+          const ownerIdx = ownership[tile.id];
+          if (ownerIdx !== undefined) {
+            const owner = players[ownerIdx];
+            el.style.borderColor = owner.border; el.style.background = owner.bg;
+            ownerBadge = `<div class="owner-dot" style="background:${owner.color}">${owner.avatar}</div>`;
+          }
+          el.style.cursor = 'pointer'; el.onclick = () => showTilePreview(tile);
+        } else if (tile.type === 'start') subText = `<div class="text-[11px] sm:text-xs font-bold text-[#52796f]">+$300</div>`;
+        else if (tile.type === 'rest') subText = `<div class="text-[11px] sm:text-xs font-bold text-[#84a98c]">+$100</div>`;
+        el.innerHTML = `${colorBar}${ownerBadge}<div class="mt-2 sm:mt-3 text-xl sm:text-3xl leading-none">${tile.icon}</div><div class="text-xs sm:text-base font-black text-[#4a3f35] leading-tight px-0.5 truncate w-full">${tile.name}</div><div class="mb-0.5">${subText}</div>`;
+        board.appendChild(el);
+      });
+    }
+
+    function updateTokens(animate = true) {
+      const boardEl = $('board'); if (!boardEl) return;
+      const boardRect = boardEl.getBoundingClientRect();
+      const offsets = [[-12,-10],[12,-10],[-12,10],[12,10]];
+      players.forEach((p, idx) => {
+        const token = $(`token-p${p.id}`), tileEl = $(`tile-${p.pos}`);
+        if (!token || !tileEl) return;
+        const tileRect = tileEl.getBoundingClientRect();
+        token.style.left = `${tileRect.left - boardRect.left + tileRect.width / 2 - token.offsetWidth / 2 + offsets[idx % 4][0]}px`;
+        token.style.top = `${tileRect.top - boardRect.top + tileRect.height / 2 - token.offsetHeight / 2 + offsets[idx % 4][1]}px`;
+        if (animate) { token.classList.remove('token-hop'); void token.offsetWidth; token.classList.add('token-hop'); }
+      });
+    }
+    window.addEventListener('resize', () => updateTokens(false));
+
+    function updateUI() {
+      $('round-display').textContent = Math.min(currentRound, maxRounds);
+      $('max-rounds-display').textContent = maxRounds;
+      $('players-hud').innerHTML = players.map((p, i) => {
+        const propCount = Object.values(ownership).filter(v => v === i).length;
+        const isTurn = (i === currentPlayerIdx && !gameEnded);
+        return `
+          <div class="rounded-xl border-2 p-2 sm:p-2.5 transition-all ${isTurn ? 'shadow-md' : 'opacity-75'}" style="border-color:${isTurn ? p.border : '#e3d5ca'}; background:${isTurn ? p.bg : '#ffffff'}">
+            <div class="flex items-center justify-between gap-1">
+              <div class="flex items-center gap-1.5 min-w-0">
+                <span class="w-6 h-6 sm:w-7 sm:h-7 rounded-full text-sm sm:text-base flex items-center justify-center shrink-0" style="background:${p.color}">${p.avatar}</span>
+                <span class="font-bold text-xs sm:text-base truncate text-[#4a3f35]">${p.name}</span>
+              </div>
+              <span class="font-black text-sm sm:text-lg" style="color:${p.color}">$${p.money}</span>
+            </div>
+            <div class="flex items-center justify-between text-[11px] sm:text-xs text-[#8c7a6b] mt-1">
+              <span>地產 <strong>${propCount}</strong></span>
+              <span>${p.jailTurns > 0 ? '🔒 監獄' : (isTurn ? '🎯 回合' : (p.isAI ? 'AI' : '真人'))}</span>
+            </div>
+          </div>`;
+      }).join('');
+
+      const activeP = players[currentPlayerIdx], promptEl = $('turn-prompt'), rollBtn = $('roll-btn');
+      if (gameEnded) { promptEl.textContent = '遊戲已結束'; rollBtn.disabled = true; }
+      else if (activeP.isAI) { promptEl.textContent = `${activeP.avatar} ${activeP.name} 思考中...`; rollBtn.disabled = true; }
+      else {
+        promptEl.textContent = activeP.jailTurns > 0 ? `${activeP.avatar} ${activeP.name}（監獄中）` : `輪到 ${activeP.avatar} ${activeP.name} 擲骰`;
+        rollBtn.disabled = isBusy;
+      }
+    }
+
+    function addLog(msg) { const log = $('game-log'); if (!log) return; const div = document.createElement('div'); div.innerHTML = msg; log.prepend(div); }
+    function showFloatMoney(playerIdx, amount) {
+      const token = $(`token-p${playerIdx}`); if (!token) return;
+      const rect = token.getBoundingClientRect(), el = document.createElement('div');
+      el.className = 'float-text'; el.style.left = `${rect.left + rect.width / 2}px`; el.style.top = `${rect.top}px`;
+      el.style.color = amount >= 0 ? '#2f855a' : '#c53030'; el.textContent = amount >= 0 ? `+$${amount}` : `-$${Math.abs(amount)}`;
+      document.body.appendChild(el); setTimeout(() => el.remove(), 1300);
+    }
+    function changeMoney(playerIdx, amount) { players[playerIdx].money += amount; showFloatMoney(playerIdx, amount); updateUI(); }
+
+    function handleRollClick() {
+      if (isBusy || gameEnded) return;
+      const p = players[currentPlayerIdx]; if (p.isAI) return;
+      if (p.jailTurns > 0) { showJailModal(p); return; }
+      rollDiceAndMove();
+    }
+    function rollDiceAndMove() {
+      isBusy = true; updateUI(); SFX.roll();
+      const diceEl = $('dice-el'), faces = ['⚀','⚁','⚂','⚃','⚄','⚅'];
+      diceEl.classList.add('dice-rolling');
+      let ticks = 0;
+      const iv = setInterval(() => {
+        diceEl.textContent = faces[Math.floor(Math.random() * 6)];
+        if (++ticks >= 8) {
+          clearInterval(iv); diceEl.classList.remove('dice-rolling');
+          const steps = Math.floor(Math.random() * 6) + 1;
+          diceEl.textContent = faces[steps - 1];
+          const p = players[currentPlayerIdx];
+          addLog(`🎲 ${p.avatar} <strong>${p.name}</strong> 擲出 <strong>${steps}</strong> 點`);
+          movePlayerSteps(p, steps);
+        }
+      }, 65);
+    }
+    function movePlayerSteps(player, steps) {
+      let rem = steps;
+      const t = setInterval(() => {
+        player.pos = (player.pos + 1) % TILES.length; SFX.step(); updateTokens(true);
+        if (player.pos === 0) { changeMoney(player.id, 300); SFX.money(); addLog(`🏁 ${player.avatar} <strong>${player.name}</strong> 經過起點 +$300`); }
+        if (--rem <= 0) { clearInterval(t); setTimeout(() => handleLanding(player, TILES[player.pos]), 260); }
+      }, 240);
+    }
+
+    function handleLanding(player, tile) {
+      if (tile.type === 'start') { endTurn(); return; }
+      if (tile.type === 'rest') {
+        changeMoney(player.id, 100); SFX.money();
+        if (player.isAI) setTimeout(endTurn, 650);
+        else showSimpleModal('免費休息站 ☕', '獲得生活補貼 <strong>$100</strong>！', '太棒了', () => endTurn());
+        return;
+      }
+      if (tile.type === 'jail') {
+        player.jailTurns = 1; SFX.wrong(); updateUI();
+        if (player.isAI) setTimeout(endTurn, 650);
+        else showSimpleModal('比手畫腳監獄 🔒', '下回合可挑戰脫逃題，答對即可出發！', '知道了', () => endTurn());
+        return;
+      }
+      if (tile.type === 'chance') {
+        const card = CHANCE_CARDS[Math.floor(Math.random() * CHANCE_CARDS.length)];
+        changeMoney(player.id, card.money);
+        if (card.money >= 0) SFX.correct(); else SFX.wrong();
+        const s = card.money >= 0 ? `+$${card.money}` : `-$${Math.abs(card.money)}`;
+        if (player.isAI) setTimeout(endTurn, 750);
+        else showSimpleModal('❓ 機會卡', `<p class="mb-3">${card.text}</p><div class="text-3xl font-black ${card.money >= 0 ? 'text-[#2f855a]' : 'text-[#c53030]'}">${s}</div>`, '確認', () => endTurn());
+        return;
+      }
+      if (tile.type === 'quiz') {
+        const q = BONUS_QUIZZES[Math.floor(Math.random() * BONUS_QUIZZES.length)];
+        if (player.isAI) { if (Math.random() < 0.65) changeMoney(player.id, 250); setTimeout(endTurn, 750); }
+        else showQuizModal('🎯 手語挑戰站', '答對獲得 <strong>$250</strong>！', q, ok => {
+          if (ok) { changeMoney(player.id, 250); SFX.correct(); showSimpleModal('答對了！🎉', '獲得獎金 <strong>$250</strong>！', '收下', () => endTurn()); }
+          else { SFX.wrong(); showSimpleModal('差一點！', `正確答案：<strong>${q.options[q.answer]}</strong>`, '繼續', () => endTurn()); }
+        });
+        return;
+      }
+      if (tile.type === 'prop') {
+        const ownerIdx = ownership[tile.id];
+        if (ownerIdx === undefined) {
+          if (player.isAI) {
+            if (Math.random() < 0.7 && player.money >= tile.price) { changeMoney(player.id, -tile.price); ownership[tile.id] = player.id; renderBoard(); SFX.buy(); }
+            setTimeout(endTurn, 750);
+          } else showJudgeBuyModal(player, tile);
+        } else if (ownerIdx === player.id) endTurn();
+        else {
+          if (player.isAI) {
+            const fee = Math.random() < 0.55 ? Math.floor(tile.rent / 2) : tile.rent;
+            changeMoney(player.id, -fee); changeMoney(ownerIdx, fee); SFX.money(); setTimeout(endTurn, 750);
+          } else showJudgeRentModal(player, tile, ownerIdx);
+        }
+      }
+    }
+
+    function openModal(html) { $('action-modal-card').innerHTML = html; $('action-modal').classList.replace('hidden', 'flex'); }
+    function closeModal() { $('action-modal').classList.replace('flex', 'hidden'); }
+
+    function showSimpleModal(title, bodyHtml, btnText, onClose) {
+      openModal(`<h3 class="text-2xl sm:text-3xl font-black text-[#4a3f35] mb-3 text-center">${title}</h3><div class="text-base sm:text-lg text-[#6b5b4d] text-center mb-6 leading-relaxed">${bodyHtml}</div><button id="modal-ok-btn" class="btn-3d w-full py-3.5 rounded-2xl bg-[#84a98c] text-white font-black text-lg shadow-[0_4px_0_#52796f] cursor-pointer">${btnText}</button>`);
+      $('modal-ok-btn').onclick = () => { closeModal(); if (onClose) onClose(); };
+    }
+
+    function showQuizModal(title, subtitle, quiz, onResult) {
+      const opts = quiz.options.map((text, idx) => ({ text, idx })).sort(() => Math.random() - 0.5);
+      openModal(`<div class="text-center mb-4"><div class="inline-block px-4 py-1 rounded-full bg-[#fef3c7] text-[#b45309] text-sm font-bold mb-2">${title}</div><p class="text-base text-[#7c6a58]">${subtitle}</p></div><div class="bg-[#f5ebe0]/70 rounded-2xl p-4 mb-4 font-bold text-[#4a3f35] text-lg sm:text-xl">${quiz.q}</div><div class="space-y-2.5">${opts.map(o => `<button onclick="window._quizCb(${o.idx === quiz.answer})" class="btn-3d w-full text-left p-3.5 rounded-2xl bg-white border-2 border-[#e3d5ca] hover:border-[#84a98c] text-base sm:text-lg font-bold text-[#4a3f35] shadow-[0_3px_0_#d5c3b3] cursor-pointer">${o.text}</button>`).join('')}</div>`);
+      window._quizCb = (ok) => { closeModal(); onResult(ok); };
+    }
+
+    function showJudgeBuyModal(player, tile) {
+      openModal(`
+        <div class="flex items-center justify-between mb-3"><span class="px-3 py-1 rounded-full text-white text-sm font-bold" style="background:${tile.color}">${tile.category}</span><span class="font-black text-[#4a3f35] text-sm sm:text-base">地價 $${tile.price} / 過路 $${tile.rent}</span></div>
+        <div class="text-center bg-[#f5ebe0]/60 rounded-2xl p-6 mb-5 border border-[#e3d5ca]">
+          <div class="text-sm sm:text-base font-bold text-[#b45309] mb-2">✨ 請打出這個手語 ✨</div>
+          <div class="text-7xl my-3">${tile.icon}</div>
+          <div class="text-4xl sm:text-5xl font-black text-[#4a3f35]">${tile.name}</div>
+        </div>
+        <div class="grid grid-cols-2 gap-3.5 mb-2">
+          <button onclick="window._buyCb(true)" class="btn-3d py-4 rounded-2xl bg-[#2E9E5B] text-white font-black text-lg sm:text-xl shadow-[0_4px_0_#1e703f] cursor-pointer">✔ 打對買地</button>
+          <button onclick="window._buyCb(false)" class="btn-3d py-4 rounded-2xl bg-[#D9534F] text-white font-black text-lg sm:text-xl shadow-[0_4px_0_#a53835] cursor-pointer">✘ 打錯放棄</button>
+        </div>
+      `);
+      window._buyCb = (ok) => {
+        closeModal();
+        if (ok) {
+          stats.hits++;
+          if (player.money >= tile.price) {
+            changeMoney(player.id, -tile.price); ownership[tile.id] = player.id; renderBoard(); SFX.buy();
+            addLog(`🏠 ${player.avatar} <strong>${player.name}</strong> 打對並買下「${tile.name}」`);
+          } else SFX.correct();
+        } else { stats.esc++; SFX.wrong(); }
+        saveToLocalStorage();
+        endTurn();
+      };
+    }
+
+    function showJudgeRentModal(player, tile, ownerIdx) {
+      const ownerName = players[ownerIdx].name;
+      openModal(`
+        <div class="text-center mb-4"><div class="inline-block px-4 py-1 rounded-full bg-[#fee2e2] text-[#b91c1c] text-sm font-bold mb-1.5">🏠 ${ownerName} 的地產</div><p class="text-sm sm:text-base text-[#7c6a58]">打對手語享<strong>半價 ($${Math.floor(tile.rent / 2)})</strong>，打錯付全額 $${tile.rent}</p></div>
+        <div class="text-center bg-[#f5ebe0]/60 rounded-2xl p-6 mb-5 border border-[#e3d5ca]">
+          <div class="text-7xl my-2">${tile.icon}</div>
+          <div class="text-4xl sm:text-5xl font-black text-[#4a3f35]">${tile.name}</div>
+        </div>
+        <div class="grid grid-cols-2 gap-3.5">
+          <button onclick="window._rentCb(true)" class="btn-3d py-4 rounded-2xl bg-[#2E9E5B] text-white font-black text-lg sm:text-xl shadow-[0_4px_0_#1e703f] cursor-pointer">✔ 打對半價</button>
+          <button onclick="window._rentCb(false)" class="btn-3d py-4 rounded-2xl bg-[#D9534F] text-white font-black text-lg sm:text-xl shadow-[0_4px_0_#a53835] cursor-pointer">✘ 打錯全額</button>
+        </div>
+      `);
+      window._rentCb = (ok) => {
+        closeModal();
+        const fee = ok ? Math.floor(tile.rent / 2) : tile.rent;
+        changeMoney(player.id, -fee); changeMoney(ownerIdx, fee);
+        if (ok) { stats.hits++; SFX.correct(); } else { stats.esc++; SFX.wrong(); }
+        saveToLocalStorage();
+        addLog(`💸 ${player.avatar} <strong>${player.name}</strong> 付給 ${ownerName} $${fee}${ok ? ' (半價)' : ''}`);
+        endTurn();
+      };
+    }
+
+    function showJailModal(player) {
+      const q = BONUS_QUIZZES[Math.floor(Math.random() * BONUS_QUIZZES.length)];
+      showQuizModal('🔒 比手畫腳監獄', '答對立即脫逃並前進！', q, ok => {
+        player.jailTurns = 0;
+        if (ok) { SFX.correct(); updateUI(); rollDiceAndMove(); }
+        else { SFX.wrong(); showSimpleModal('脫逃失敗', '本回合先休息一下！', '好的', () => endTurn()); }
+      });
+    }
+
+    function showTilePreview(tile) {
+      openModal(`<div class="text-center mb-5"><span class="px-3.5 py-1 rounded-full text-white text-sm font-bold" style="background:${tile.color}">${tile.category}</span><div class="text-7xl my-4">${tile.icon}</div><h3 class="text-4xl font-black text-[#4a3f35]">${tile.name}</h3><p class="text-sm sm:text-base text-[#8c7a6b] mt-3">分數：${tile.points} / 地價：$${tile.price}</p></div><button onclick="closeModal()" class="btn-3d w-full py-3.5 rounded-2xl bg-[#84a98c] text-white font-black text-lg shadow-[0_3px_0_#52796f] cursor-pointer">關閉</button>`);
+    }
+
+    function openGlossary() {
+      $('glossary-content').innerHTML = TILES.filter(t => t.type === 'prop').map(t => `
+        <div class="bg-[#f5ebe0]/50 border border-[#e3d5ca] rounded-2xl p-3.5 flex items-center justify-between">
+          <div class="flex items-center gap-3"><span class="text-4xl">${t.icon}</span><div class="font-black text-xl text-[#4a3f35]">${t.name}</div></div>
+          <span class="text-xs font-bold text-white px-2.5 py-1 rounded-full" style="background:${t.color}">${t.category}</span>
+        </div>`).join('');
+      $('glossary-modal').classList.replace('hidden', 'flex');
+    }
+    function closeGlossary() { $('glossary-modal').classList.replace('flex', 'hidden'); }
+
+    function endTurn() {
+      if (players.some(p => p.money < 0)) { finishGame('有玩家破產了！'); return; }
+      currentPlayerIdx = (currentPlayerIdx + 1) % players.length;
+      if (currentPlayerIdx === 0 && ++currentRound > maxRounds) { finishGame(`已完成全部 ${maxRounds} 回合！`); return; }
+      isBusy = false; updateUI();
+      const nextP = players[currentPlayerIdx];
+      if (nextP.isAI && !gameEnded) {
+        setTimeout(() => { if (nextP.jailTurns > 0) { nextP.jailTurns = 0; endTurn(); } else rollDiceAndMove(); }, 800);
+      }
+    }
+
+    function finishGame(reason) {
+      gameEnded = true; stats.games++; saveToLocalStorage(); SFX.win();
+      const ranked = players.map((p, idx) => {
+        let propVal = 0;
+        for (const [tid, owner] of Object.entries(ownership)) if (owner === idx) { const tile = TILES.find(t => t.id === Number(tid)); if (tile) propVal += tile.price; }
+        return { p, cash: p.money, propVal, total: p.money + propVal };
+      }).sort((a, b) => b.total - a.total);
+      $('winner-title').textContent = `${ranked[0].p.avatar} ${ranked[0].p.name} 獲勝！`;
+      $('winner-subtitle').textContent = reason;
+      $('scoreboard').innerHTML = ranked.map((item, idx) => `
+        <div class="p-3.5 rounded-2xl border-2 flex items-center justify-between" style="border-color:${item.p.border}; background:${item.p.bg}">
+          <div class="flex items-center gap-3"><span class="font-black text-xl text-[#4a3f35]">#${idx + 1}</span><span class="text-2xl">${item.p.avatar}</span><div><div class="font-black text-base text-[#4a3f35]">${item.p.name}</div><div class="text-xs sm:text-sm text-[#7c6a58]">現金 $${item.cash} ＋ 地產 $${item.propVal}</div></div></div>
+          <div class="text-xl font-black" style="color:${item.p.color}">$${item.total}</div>
+        </div>`).join('');
+      $('gameover-modal').classList.replace('hidden', 'flex');
+    }
+
+    applyBoardSize();
+    updateEnabledVocabCount();
+    setPlayerCount(2); setVocabTarget(12); setMaxRounds(15);
+  </script>
+</body>
+</html>
