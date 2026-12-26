@@ -216,6 +216,26 @@
     #game-header::-webkit-scrollbar{display:none}
     #game-header button,#game-header a{white-space:nowrap!important;flex-shrink:0}
     .admin-header .abtn{white-space:nowrap}
+
+    /* 開局清爽版面 */
+    #start-screen{padding:max(10px,env(safe-area-inset-top)) 10px max(10px,env(safe-area-inset-bottom))}
+    .start-card{width:100%;max-width:640px;padding:20px 16px 16px}
+    .start-title{text-wrap:balance;line-height:1.18;font-size:clamp(27px,7.4vw,38px)}
+    .start-sub{text-wrap:balance}
+    .start-section{margin-bottom:12px}
+    .pc-btn,.vt-btn,.mr-btn{white-space:nowrap;min-height:42px}
+    .vt-btn{line-height:1.25}
+    .start-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+    .start-actions a,.start-actions button{min-height:46px;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;text-decoration:none}
+    @media(max-width:760px){
+      .start-card{border-width:3px;border-radius:24px}
+      #player-config-list{gap:10px}
+      .admin-title{font-size:20px;line-height:1.3}
+      .admin-header{gap:10px}
+      #teacher-bar{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+      #teacher-bar::-webkit-scrollbar{display:none}
+      #teacher-bar>*{flex-shrink:0;white-space:nowrap}
+    }
   </style>
 </head>
 <body class="flex flex-col min-h-screen">
@@ -227,16 +247,16 @@
 
   <!-- ==================== 開局設定畫面 ==================== -->
   <div id="start-screen" class="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-[#fdf6ec]/96 backdrop-blur-sm overflow-y-auto">
-    <div class="bg-[#fffdf9] border-4 border-[#e3d5ca] rounded-3xl shadow-2xl max-w-2xl w-full p-6 sm:p-8 my-auto max-h-[94vh] overflow-y-auto">
-      <div class="text-center mb-6">
+    <div class="start-card bg-[#fffdf9] border-4 border-[#e3d5ca] rounded-3xl shadow-2xl my-auto max-h-[96dvh] overflow-y-auto">
+      <div class="text-center mb-4">
         <div class="inline-flex items-center gap-1.5 bg-[#fef3c7] text-[#b45309] px-4 py-1.5 rounded-full text-sm font-bold mb-2">
           <span>🤟</span> 台灣手語 × 雲端共用詞彙庫
         </div>
-        <h1 class="text-3xl sm:text-4xl font-black text-[#4a3f35] tracking-tight">台灣手語互動式大富翁</h1>
-        <p class="text-sm sm:text-base text-[#7c6a58] mt-1.5">與「手語翻牌遊戲」完全共用同一個 Firebase 後端詞彙資料庫！</p>
+        <h1 class="start-title font-black text-[#4a3f35] tracking-tight">台灣手語<br class="sm:hidden">互動式大富翁</h1>
+        <p class="start-sub text-sm sm:text-base text-[#7c6a58] mt-2">與手語翻牌共用雲端詞彙庫</p>
       </div>
 
-      <div class="bg-[#f5ebe0]/60 rounded-2xl p-4 sm:p-5 border border-[#e3d5ca] mb-4">
+      <div class="start-section bg-[#f5ebe0]/60 rounded-2xl p-4 border border-[#e3d5ca]">
         <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
           <div class="font-black text-base text-[#4a3f35] flex items-center gap-1.5"><span>👥</span> 比賽人數與角色</div>
           <div class="flex gap-2">
@@ -252,21 +272,17 @@
         <div id="player-config-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
       </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
         <div class="bg-[#f5ebe0]/60 rounded-2xl p-4 border border-[#e3d5ca]">
           <div class="font-black text-base text-[#4a3f35] mb-2">📚 詞彙數量 (棋盤格數)</div>
-          <div class="grid grid-cols-3 sm:grid-cols-5 gap-2">
+          <div class="grid grid-cols-5 gap-1.5 sm:gap-2">
             <button onclick="setVocabTarget(8)" id="vt-btn-8" class="vt-btn btn-3d py-2.5 px-1 rounded-xl text-xs font-bold border-2 cursor-pointer text-center">8詞<br><span class="text-[10px] font-normal">12格快玩</span></button>
             <button onclick="setVocabTarget(12)" id="vt-btn-12" class="vt-btn btn-3d py-2.5 px-1 rounded-xl text-xs font-bold border-2 cursor-pointer text-center">12詞<br><span class="text-[10px] font-normal">16格標準</span></button>
             <button onclick="setVocabTarget(16)" id="vt-btn-16" class="vt-btn btn-3d py-2.5 px-1 rounded-xl text-xs font-bold border-2 cursor-pointer text-center">16詞<br><span class="text-[10px] font-normal">20格完整</span></button>
             <button onclick="setVocabTarget(20)" id="vt-btn-20" class="vt-btn btn-3d py-2.5 px-1 rounded-xl text-xs font-bold border-2 cursor-pointer text-center">20詞<br><span class="text-[10px] font-normal">24格進階</span></button>
             <button onclick="setVocabTarget(24)" id="vt-btn-24" class="vt-btn btn-3d py-2.5 px-1 rounded-xl text-xs font-bold border-2 cursor-pointer text-center">24詞<br><span class="text-[10px] font-normal">28格挑戰</span></button>
           </div>
-          <div class="mt-3 flex items-center justify-between text-xs sm:text-sm text-[#7c6a58]">
-            <span>可用詞彙：<strong id="enabled-vocab-count" class="text-[#52796f] text-base">0</strong> 個</span>
-            <a href="./teacher.html" class="btn-3d teacher-btn px-3 py-2 rounded-xl font-black text-xs sm:text-sm shadow cursor-pointer" style="text-decoration:none">👩‍🏫 老師工具</a>
-      <button onclick="openAdminPage()" class="text-[#e05a58] font-bold underline cursor-pointer hover:text-[#c94a48]">⚙️ 開啟管理後台</button>
-          </div>
+          <div class="mt-3 text-center text-sm text-[#7c6a58]">可用詞彙：<strong id="enabled-vocab-count" class="text-[#52796f] text-base">0</strong> 個</div>
         </div>
 
         <div class="bg-[#f5ebe0]/60 rounded-2xl p-4 border border-[#e3d5ca]">
@@ -280,16 +296,11 @@
         </div>
       </div>
 
-      <div class="flex flex-col sm:flex-row gap-3">
-        <button onclick="openAdminPage()"
-          class="btn-3d sm:w-auto px-5 py-4 rounded-2xl bg-[#1a1640] border-2 border-[#FFD700] text-[#FFD700] font-black text-base shadow-[0_4px_0_#0a0828] cursor-pointer">
-          ⚙️ 詞彙資料庫管理後台
-        </button>
-        <button onclick="startGame()"
-          class="btn-3d flex-1 py-4 rounded-2xl bg-gradient-to-r from-[#84a98c] to-[#52796f] text-white font-black text-xl shadow-[0_5px_0_#354f52] hover:brightness-105 cursor-pointer">
-          開始遊戲 🚀
-        </button>
+      <div class="start-actions">
+        <a href="./teacher.html" class="btn-3d teacher-btn px-3 rounded-2xl font-black text-sm sm:text-base shadow cursor-pointer">👩‍🏫 老師工具</a>
+        <button onclick="openAdminPage()" class="btn-3d px-3 rounded-2xl bg-[#1a1640] border-2 border-[#FFD700] text-[#FFD700] font-black text-sm sm:text-base shadow-[0_4px_0_#0a0828] cursor-pointer">⚙️ 詞彙後台</button>
       </div>
+      <button onclick="startGame()" class="btn-3d w-full mt-3 py-3.5 rounded-2xl bg-gradient-to-r from-[#84a98c] to-[#52796f] text-white font-black text-xl shadow-[0_5px_0_#354f52] hover:brightness-105 cursor-pointer">開始遊戲 🚀</button>
     </div>
   </div>
 
