@@ -254,11 +254,103 @@
       #teacher-bar>*{flex-shrink:0;white-space:nowrap}
     }
   </style>
+<style>/*pastel-tidy-20261226*/
+/* ===== 清爽浪漫粉嫩整理 pastel-tidy-20261226（覆蓋層；玩法/邏輯未動） ===== */
+:root{--ink:#5b4a68;--muted:#8a7a96;--pink:#c94f7c;--line:#f0d9e8;--line2:#f6e3ee}
+body{background:linear-gradient(150deg,#fff5f8 0%,#f3efff 52%,#eaf7f0 100%);color:var(--ink)}
+::selection{background:#f9cfe0;color:#7a2f52}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #f0a8c8;outline-offset:2px}
+/* 棋盤（格子色條/棋子/頭像色保留辨識） */
+.board-center{background:rgba(255,255,255,.97);border:3px solid var(--line);box-shadow:inset 0 4px 16px rgba(240,201,221,.25),0 10px 26px rgba(180,140,190,.18)}
+.tile{background:linear-gradient(170deg,#fff,#fdf6fa);border:2px solid var(--line);box-shadow:0 3px 0 #ecd3e6}
+.tile:hover{box-shadow:0 5px 0 #f0c6dc}
+.dice-box{border:3px solid #f0c6dc;box-shadow:0 5px 0 #ecd3e6,0 8px 18px rgba(180,140,190,.16);color:var(--ink)}
+.token{box-shadow:0 3px 8px rgba(122,90,130,.35)}
+#roll-btn{background:linear-gradient(135deg,#e5638f,#9b7ede)!important;color:#fff!important;border:none;box-shadow:0 4px 0 #c9a0c0!important}
+.teacher-btn{background:linear-gradient(135deg,#f9b8d0,#d9c6f5)!important;color:#6b3a5b!important;border:2px solid #f0a8c8!important}
+#teacher-bar select{border:2px solid #ecd3e6;border-radius:999px;background:#fff;color:var(--ink)}
+.start-card{box-shadow:0 18px 44px rgba(180,140,190,.28)}
+/* Tailwind 任意色值 → 粉嫩（!important 蓋過 CDN 產生順序） */
+[class*="text-[#4a3f35]"]{color:#5b4a68!important}
+[class*="text-[#6b5b4d]"]{color:#7d6a8c!important}
+[class*="text-[#7c6a58]"]{color:#8a7a96!important}
+[class*="text-[#8c7a6b]"]{color:#9a86a8!important}
+[class*="text-[#52796f]"]{color:#2f8f72!important}
+[class*="text-[#84a98c]"]{color:#4da37e!important}
+[class*="text-[#e05a58]"]{color:#d95d72!important}
+[class*="text-[#b45309]"]{color:#c47b2a!important}
+[class*="text-[#92400e]"]{color:#a86a2a!important}
+[class*="text-[#FFD700]"]{color:#8c3a63!important}
+[class*="bg-[#f5ebe0]"]{background-color:rgba(253,238,245,.78)!important}
+[class*="bg-[#fffdf9]"]{background-color:rgba(255,255,255,.97)!important}
+[class*="bg-[#fdf6ec]"]{background-color:rgba(255,245,248,.96)!important}
+[class*="bg-[#fef3c7]"]{background-color:#fff3d6!important}
+[class*="bg-[#4a3f35]"]{background-color:rgba(122,90,130,.38)!important}
+[class*="bg-[#1a1640]"]{background-image:linear-gradient(135deg,#f9b8d0,#d9c6f5)!important;background-color:#f3d3e4!important}
+[class*="bg-[#84a98c]"]{background-image:linear-gradient(135deg,#7fc9a3,#3d9b74)!important;background-color:#57b98a!important}
+[class*="bg-[#D9534F]"]{background-image:linear-gradient(135deg,#f09aab,#d95d72)!important;background-color:#e77a8b!important}
+[class*="bg-[#2E9E5B]"]{background-image:linear-gradient(135deg,#6fc79b,#2f8f62)!important;background-color:#4cb183!important}
+[class*="from-[#84a98c]"]{background-image:linear-gradient(135deg,#7fc9a3,#3d9b74)!important}
+[class*="border-[#e3d5ca]"]{border-color:#f0d9e8!important}
+[class*="border-[#fcd34d]"]{border-color:#f3d98b!important}
+[class*="border-[#FFD700]"]{border-color:#f0a8c8!important}
+[class*="hover:bg-[#f5ebe0]"]:hover{background-color:#fdeef5!important}
+[class*="hover:bg-[#e3d5ca]"]:hover{background-color:#fbdce9!important}
+[class*="hover:border-[#84a98c]"]:hover{border-color:#7fc9a3!important}
+[class*="shadow-[0_3px_0_#d5c3b3]"]{box-shadow:0 3px 0 #ecd3e6!important}
+[class*="shadow-[0_4px_0_#52796f]"]{box-shadow:0 4px 0 #9fd4ba!important}
+[class*="shadow-[0_3px_0_#52796f]"]{box-shadow:0 3px 0 #9fd4ba!important}
+[class*="shadow-[0_4px_0_#354f52]"]{box-shadow:0 4px 0 #7fc9a3!important}
+[class*="shadow-[0_5px_0_#354f52]"]{box-shadow:0 5px 0 #7fc9a3!important}
+[class*="shadow-[0_4px_0_#a53835]"]{box-shadow:0 4px 0 #e8a8b8!important}
+[class*="shadow-[0_4px_0_#1e703f]"]{box-shadow:0 4px 0 #9fd4ba!important}
+[class*="shadow-[0_3px_0_#f59e0b]"]{box-shadow:0 3px 0 #f3d98b!important}
+[class*="shadow-[0_3px_0_#0a0828]"],[class*="shadow-[0_4px_0_#0a0828]"]{box-shadow:0 3px 0 #e3c8dc!important}
+/* 後端管理（與其他遊戲同一套粉嫩） */
+#admin-page{background:linear-gradient(160deg,#fff5f8,#f3efff 55%,#eaf7f0);color:var(--ink)}
+.admin-header{border-bottom:2px solid #f0c6dc} .admin-title{color:var(--pink)}
+.admin-box{background:rgba(255,255,255,.92);border:1px solid var(--line);border-radius:16px;box-shadow:0 6px 18px rgba(180,140,190,.13)}
+.admin-box h3{color:#9c4470;border-bottom:1px dashed #f0c6dc}
+.form-group label{color:var(--muted)}
+select,input[type=text],input[type=number],.adm-select-input,.form-group input[type=text],.form-group input[type=number]{background:#fff;color:var(--ink);border:1px solid #e6d2ea;border-radius:10px}
+input::placeholder,textarea::placeholder{color:#b8a6c2!important}
+.abtn{border-radius:999px}
+.abtn-primary{background:linear-gradient(135deg,#f9b8d0,#d9c6f5);color:#5b3350}
+.abtn-primary:hover{background:linear-gradient(135deg,#f7a8c4,#c9b8ec)}
+.abtn-danger{background:linear-gradient(135deg,#f6c3cd,#f09aab);color:#7a2436}
+.abtn-danger:hover{background:linear-gradient(135deg,#f2aebc,#e77a8b)}
+.abtn-edit{background:linear-gradient(135deg,#bfe0f7,#bfe8d2);color:#2f5d6b}
+.abtn-edit:hover{background:linear-gradient(135deg,#a8d4f0,#a8dcc3)}
+.abtn-close{background:#fff;color:#6d4fa1;border:1px solid #ddc8f2}
+.abtn-close:hover{background:#f6eefb}
+.admin-cat-tag{background:#f6eefb;border:1px solid #ddc8f2;color:#6d4fa1;border-radius:999px}
+.admin-cat-del-btn{color:#d95d72}
+.category-card-box{background:rgba(255,255,255,.94);border:1px solid var(--line);border-radius:16px;box-shadow:0 6px 16px rgba(180,140,190,.12)}
+.category-card-header{border-bottom-color:var(--line2)}
+.category-card-title{color:#9c4470}
+.category-card-header:hover .category-card-title{color:var(--pink)}
+.category-card-badge{background:#fdeef5;color:#9c6a86}
+.cat-arrow{color:#e77aa8}
+.word-table th{color:var(--muted);border-bottom-color:var(--line)}
+.word-table td{color:var(--ink);border-bottom-color:#f9ecf3}
+#batch-toolbar{background:rgba(255,255,255,.97);border:2px solid #f0b8d2;border-radius:18px;box-shadow:0 12px 30px rgba(180,140,190,.3)}
+.batch-info{color:var(--ink)} .batch-info span{color:var(--pink)}
+input[type=checkbox].adm-box-cb{accent-color:#e77aa8}
+#admin-page [style*="color:#ffffff"]:not([style*="background"]),
+#admin-page [style*="color: #ffffff"]:not([style*="background"]),
+#admin-page [style*="color:#dddddd"],#admin-page [style*="color: #dddddd"]{color:var(--ink)!important}
+#admin-page [style*="color:#FFD700"],#admin-page [style*="color: #FFD700"]{color:var(--pink)!important}
+#admin-page [style*="color:#aaa"],#admin-page [style*="color: #aaa"],
+#admin-page [style*="color:#888"]{color:var(--muted)!important}
+#admin-page [style*="background:rgba(255,255,255"]{background:rgba(255,255,255,.85)!important;border-color:var(--line)!important}
+
+#admin-page [style*="color:#fff"]:not([style*="#4CAF50"]){color:#6d4fa1!important}
+</style>
 </head>
 <body class="flex flex-col min-h-screen">
 
   <!-- 雲端同步狀態指示器 -->
-  <div id="sync-indicator" style="position:fixed;bottom:10px;left:10px;z-index:9999;font-size:13px;font-family:Nunito,sans-serif;font-weight:700;padding:5px 12px;border-radius:20px;transition:all .3s;pointer-events:none;background:rgba(91,159,255,0.2);color:#5B9FFF;border:1px solid rgba(91,159,255,0.4);">
+  <div id="sync-indicator" style="position:fixed;bottom:10px;left:10px;z-index:9999;font-size:13px;font-family:Nunito,sans-serif;font-weight:700;padding:5px 12px;border-radius:20px;transition:all .3s;pointer-events:none;background:rgba(91,159,255,0.2);color:#3a7bd5;border:1px solid rgba(91,159,255,0.4);">
     ☁️ 連線中...
   </div>
 
@@ -555,17 +647,17 @@
       if (!el) return;
       if (status === 'saving') {
         el.textContent = '☁️ 同步中...';
-        el.style.background = 'rgba(255,215,0,0.15)'; el.style.color = '#FFD700'; el.style.border = '1px solid rgba(255,215,0,0.3)';
+        el.style.background = 'rgba(255,215,0,0.15)'; el.style.color = '#c98a1b'; el.style.border = '1px solid rgba(255,215,0,0.3)';
       } else if (status === 'saved') {
         el.textContent = '✅ 雲端已同步';
-        el.style.background = 'rgba(76,175,80,0.15)'; el.style.color = '#4CAF50'; el.style.border = '1px solid rgba(76,175,80,0.3)';
+        el.style.background = 'rgba(76,175,80,0.15)'; el.style.color = '#2f8f62'; el.style.border = '1px solid rgba(76,175,80,0.3)';
         setTimeout(() => setSyncStatus('idle'), 2500);
       } else if (status === 'error') {
         el.textContent = '⚠️ 雲端同步失敗（已存本地）';
-        el.style.background = 'rgba(255,107,107,0.15)'; el.style.color = '#FF6B6B'; el.style.border = '1px solid rgba(255,107,107,0.3)';
+        el.style.background = 'rgba(255,107,107,0.15)'; el.style.color = '#d95d72'; el.style.border = '1px solid rgba(255,107,107,0.3)';
       } else {
         el.textContent = '☁️ 雲端已連線';
-        el.style.background = 'rgba(76,175,80,0.08)'; el.style.color = '#4CAF50'; el.style.border = '1px solid rgba(76,175,80,0.2)';
+        el.style.background = 'rgba(76,175,80,0.08)'; el.style.color = '#2f8f62'; el.style.border = '1px solid rgba(76,175,80,0.2)';
       }
     }
 
@@ -916,7 +1008,7 @@
     };
     function toggleSound() { soundEnabled = !soundEnabled; $('sound-toggle-btn').textContent = soundEnabled ? '🔊' : '🔇'; }
 
-    const CAT_COLORS = ['#f28482','#f4a261','#4ea8de','#84a98c','#9b5de5','#d4a373','#6b9080'];
+    const CAT_COLORS = ['#e5638f','#e8935c','#4a90c9','#3d9b74','#8b6fd6','#c99a4a','#3da8a0'];
     function getCategoryColor(cat) {
       let hash = 0; for (let i = 0; i < (cat||'').length; i++) hash = cat.charCodeAt(i) + ((hash << 5) - hash);
       return CAT_COLORS[Math.abs(hash) % CAT_COLORS.length];
@@ -1349,7 +1441,7 @@
     }
 
 // ═══ 老師工具（與 teacher.html 共用資料）═══
-const TEAM_COLORS=['#FFD700','#5B9FFF','#4BC97A','#FF6B9D','#B388FF','#FF9F45','#4DD0E1','#F06292'];
+const TEAM_COLORS=['#d9a821','#5B9FFF','#4BC97A','#FF6B9D','#B388FF','#FF9F45','#4DD0E1','#F06292'];
 function teamEsc(v){return String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 // ══════════════ 👩‍🏫 老師工具：班級／隨機分組／個人成績 ══════════════
 // TEACHER_PURE_START
