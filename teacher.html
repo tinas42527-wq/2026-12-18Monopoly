@@ -243,6 +243,12 @@ header,#hud{background:linear-gradient(90deg,#fff3d9,#fff0c9 55%,#fbeec0)!import
 .hbtn,.tbtn,.pbtn,.cat-pill,.tpill{background:linear-gradient(135deg,#fff3d9,#fff0c9)!important;color:#333876!important}
 .gbtn,.abtn-primary,.lockbtn,button[class*='bg-blue-600'],button[class*='bg-emerald-600'],button[class*='bg-teal-600'],button[class*='bg-purple-600'],button[class*='bg-indigo-600']{background:linear-gradient(135deg,#fbeec0,#f3d98b)!important;color:#333876!important;border-color:#f3d98b!important}
 </style>
+<style id="img-fill-uniform-20261226">/* 圖片統一 2026-12-26：框填滿、主體不裁切（contain+同色底）、同類同比例；僅 CSS */
+img{object-fit:contain;object-position:center}
+img{max-width:100%;background:#fff}
+.word-table img,.teacher-table img{display:block;width:100%;aspect-ratio:4/3;height:auto}
+
+</style>
 </head><body>
 <div id="lockOverlay" role="dialog" aria-modal="true" aria-labelledby="lockTitle"><div class="lockbox"><div class="lic">🔒</div><h2 id="lockTitle">老師工具已鎖定</h2><p>遊戲可以自由玩；班級名單、分組與成績需要教師密碼才能查看和修改。</p><input id="lockInput" type="password" autocomplete="off" placeholder="請輸入教師密碼"><div id="lockErr">密碼不正確，請再試一次</div><button type="button" id="lockOk">解鎖</button><br><a href="./index.html">🎲 先回遊戲</a></div></div>
 <div class="wrap">
