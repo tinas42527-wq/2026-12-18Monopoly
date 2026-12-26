@@ -34,8 +34,8 @@
     * { box-sizing: border-box; user-select: none; }
     body {
       font-family: 'Noto Sans TC', 'Nunito', sans-serif;
-      background: linear-gradient(135deg, #fdf6ec 0%, #f5ebe0 50%, #e6f2ea 100%);
-      color: #4a3f35;
+      background: linear-gradient(135deg, #fef9df 0%, #eef6e4 50%, #e6f2ea 100%);
+      color: #33424f;
       min-height: 100vh;
       overflow-x: hidden;
       margin: 0;
@@ -49,18 +49,18 @@
     }
     .board-center {
       background: rgba(255, 253, 249, 0.96); border-radius: 24px;
-      border: 3px solid #e3d5ca;
+      border: 3px solid #dcead9;
       box-shadow: inset 0 4px 16px rgba(139, 115, 85, 0.08), 0 8px 24px rgba(139, 115, 85, 0.08);
       overflow: hidden;
     }
     .tile {
-      position: relative; background: #fffdf9; border-radius: 14px;
-      border: 2px solid #e3d5ca; box-shadow: 0 3px 0 #d5c3b3;
+      position: relative; background: #fdfff5; border-radius: 14px;
+      border: 2px solid #dcead9; box-shadow: 0 3px 0 #cfe0ef;
       display: flex; flex-direction: column; align-items: center; justify-content: space-between;
       padding: 5px 3px; text-align: center;
       transition: transform 0.16s ease, box-shadow 0.16s ease; overflow: hidden;
     }
-    .tile:hover { transform: translateY(-2px); box-shadow: 0 5px 0 #d5c3b3; }
+    .tile:hover { transform: translateY(-2px); box-shadow: 0 5px 0 #cfe0ef; }
     .tile-color-bar { width: 100%; height: 9px; position: absolute; top: 0; left: 0; }
     .owner-dot {
       position: absolute; top: 11px; right: 3px; width: 18px; height: 18px;
@@ -83,9 +83,9 @@
     }
     .dice-box {
       width: 68px; height: 68px; background: #ffffff; border-radius: 18px;
-      border: 3px solid #d5c3b3; box-shadow: 0 5px 0 #d5c3b3, 0 8px 18px rgba(0,0,0,0.08);
+      border: 3px solid #cfe0ef; box-shadow: 0 5px 0 #cfe0ef, 0 8px 18px rgba(0,0,0,0.08);
       display: flex; align-items: center; justify-content: center;
-      font-size: 40px; color: #4a3f35;
+      font-size: 40px; color: #33424f;
     }
     .dice-rolling { animation: rollDice 0.55s ease-in-out infinite; }
     @keyframes rollDice {
@@ -195,7 +195,7 @@
     input,select,textarea{user-select:text}
     .board-grid{max-width:min(900px,96vw,calc(100dvh - 118px))}
     #teacher-bar{width:100%;max-width:900px;margin:0 auto;padding:0 12px 6px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-    #teacher-bar select{min-height:40px;border:2px solid #e3d5ca;border-radius:12px;background:#fff;padding:6px 10px;font-weight:700;max-width:60vw}
+    #teacher-bar select{min-height:40px;border:2px solid #dcead9;border-radius:12px;background:#fff;padding:6px 10px;font-weight:700;max-width:60vw}
     .teacher-btn{background:linear-gradient(180deg,#ffd166,#f4a261)!important;color:#5b3a1e!important;border:2px solid #e76f51!important}
     @media(max-width:760px){
       #game-header{padding-left:max(8px,env(safe-area-inset-left));padding-right:max(8px,env(safe-area-inset-right))}
@@ -256,67 +256,67 @@
   </style>
 <style>/*pastel-tidy-20261226*/
 /* ===== 清爽浪漫粉嫩整理 pastel-tidy-20261226（覆蓋層；玩法/邏輯未動） ===== */
-:root{--ink:#5b4a68;--muted:#8a7a96;--pink:#c94f7c;--line:#f0d9e8;--line2:#f6e3ee}
-body{background:linear-gradient(150deg,#fff5f8 0%,#f3efff 52%,#eaf7f0 100%);color:var(--ink)}
-::selection{background:#f9cfe0;color:#7a2f52}
-button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #f0a8c8;outline-offset:2px}
+:root{--ink:#3d4a5e;--muted:#71808f;--pink:#6b4fae;--line:#d7e6dd;--line2:#e3f0fb}
+body{background:linear-gradient(150deg,#f4f9e8 0%,#f3efff 52%,#eaf7f0 100%);color:var(--ink)}
+::selection{background:#cfe8d8;color:#3a4a7a}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #93c5e8;outline-offset:2px}
 /* 棋盤（格子色條/棋子/頭像色保留辨識） */
 .board-center{background:rgba(255,255,255,.97);border:3px solid var(--line);box-shadow:inset 0 4px 16px rgba(240,201,221,.25),0 10px 26px rgba(180,140,190,.18)}
-.tile{background:linear-gradient(170deg,#fff,#fdf6fa);border:2px solid var(--line);box-shadow:0 3px 0 #ecd3e6}
-.tile:hover{box-shadow:0 5px 0 #f0c6dc}
-.dice-box{border:3px solid #f0c6dc;box-shadow:0 5px 0 #ecd3e6,0 8px 18px rgba(180,140,190,.16);color:var(--ink)}
+.tile{background:linear-gradient(170deg,#fff,#f2f8e9);border:2px solid var(--line);box-shadow:0 3px 0 #e2dcf5}
+.tile:hover{box-shadow:0 5px 0 #cfe3f5}
+.dice-box{border:3px solid #cfe3f5;box-shadow:0 5px 0 #e2dcf5,0 8px 18px rgba(180,140,190,.16);color:var(--ink)}
 .token{box-shadow:0 3px 8px rgba(122,90,130,.35)}
-#roll-btn{background:linear-gradient(135deg,#e5638f,#9b7ede)!important;color:#fff!important;border:none;box-shadow:0 4px 0 #c9a0c0!important}
-.teacher-btn{background:linear-gradient(135deg,#f9b8d0,#d9c6f5)!important;color:#6b3a5b!important;border:2px solid #f0a8c8!important}
-#teacher-bar select{border:2px solid #ecd3e6;border-radius:999px;background:#fff;color:var(--ink)}
+#roll-btn{background:linear-gradient(135deg,#2e9e6b,#9b7ede)!important;color:#fff!important;border:none;box-shadow:0 4px 0 #a8b8d8!important}
+.teacher-btn{background:linear-gradient(135deg,#a7dcb8,#d9c6f5)!important;color:#3d4a6e!important;border:2px solid #93c5e8!important}
+#teacher-bar select{border:2px solid #e2dcf5;border-radius:999px;background:#fff;color:var(--ink)}
 .start-card{box-shadow:0 18px 44px rgba(180,140,190,.28)}
 /* Tailwind 任意色值 → 粉嫩（!important 蓋過 CDN 產生順序） */
-[class*="text-[#4a3f35]"]{color:#5b4a68!important}
-[class*="text-[#6b5b4d]"]{color:#7d6a8c!important}
-[class*="text-[#7c6a58]"]{color:#8a7a96!important}
-[class*="text-[#8c7a6b]"]{color:#9a86a8!important}
+[class*="text-[#33424f]"]{color:#3d4a5e!important}
+[class*="text-[#4a5a68]"]{color:#64748b!important}
+[class*="text-[#5a6b7a]"]{color:#71808f!important}
+[class*="text-[#7a8a99]"]{color:#9a86a8!important}
 [class*="text-[#52796f]"]{color:#2f8f72!important}
 [class*="text-[#84a98c]"]{color:#4da37e!important}
 [class*="text-[#e05a58]"]{color:#d95d72!important}
 [class*="text-[#b45309]"]{color:#c47b2a!important}
 [class*="text-[#92400e]"]{color:#a86a2a!important}
-[class*="text-[#FFD700]"]{color:#8c3a63!important}
-[class*="bg-[#f5ebe0]"]{background-color:rgba(253,238,245,.78)!important}
-[class*="bg-[#fffdf9]"]{background-color:rgba(255,255,255,.97)!important}
-[class*="bg-[#fdf6ec]"]{background-color:rgba(255,245,248,.96)!important}
+[class*="text-[#FFD700]"]{color:#5b4a9e!important}
+[class*="bg-[#eef6e4]"]{background-color:rgba(253,238,245,.78)!important}
+[class*="bg-[#fdfff5]"]{background-color:rgba(255,255,255,.97)!important}
+[class*="bg-[#fef9df]"]{background-color:rgba(244,249,232,.96)!important}
 [class*="bg-[#fef3c7]"]{background-color:#fff3d6!important}
-[class*="bg-[#4a3f35]"]{background-color:rgba(122,90,130,.38)!important}
-[class*="bg-[#1a1640]"]{background-image:linear-gradient(135deg,#f9b8d0,#d9c6f5)!important;background-color:#f3d3e4!important}
+[class*="bg-[#33424f]"]{background-color:rgba(122,90,130,.38)!important}
+[class*="bg-[#1a1640]"]{background-image:linear-gradient(135deg,#a7dcb8,#d9c6f5)!important;background-color:#e8f3fb!important}
 [class*="bg-[#84a98c]"]{background-image:linear-gradient(135deg,#7fc9a3,#3d9b74)!important;background-color:#57b98a!important}
 [class*="bg-[#D9534F]"]{background-image:linear-gradient(135deg,#f09aab,#d95d72)!important;background-color:#e77a8b!important}
 [class*="bg-[#2E9E5B]"]{background-image:linear-gradient(135deg,#6fc79b,#2f8f62)!important;background-color:#4cb183!important}
 [class*="from-[#84a98c]"]{background-image:linear-gradient(135deg,#7fc9a3,#3d9b74)!important}
-[class*="border-[#e3d5ca]"]{border-color:#f0d9e8!important}
+[class*="border-[#dcead9]"]{border-color:#d7e6dd!important}
 [class*="border-[#fcd34d]"]{border-color:#f3d98b!important}
-[class*="border-[#FFD700]"]{border-color:#f0a8c8!important}
-[class*="hover:bg-[#f5ebe0]"]:hover{background-color:#fdeef5!important}
-[class*="hover:bg-[#e3d5ca]"]:hover{background-color:#fbdce9!important}
+[class*="border-[#FFD700]"]{border-color:#93c5e8!important}
+[class*="hover:bg-[#eef6e4]"]:hover{background-color:#e8f3fb!important}
+[class*="hover:bg-[#dcead9]"]:hover{background-color:#d9ecf7!important}
 [class*="hover:border-[#84a98c]"]:hover{border-color:#7fc9a3!important}
-[class*="shadow-[0_3px_0_#d5c3b3]"]{box-shadow:0 3px 0 #ecd3e6!important}
+[class*="shadow-[0_3px_0_#cfe0ef]"]{box-shadow:0 3px 0 #e2dcf5!important}
 [class*="shadow-[0_4px_0_#52796f]"]{box-shadow:0 4px 0 #9fd4ba!important}
 [class*="shadow-[0_3px_0_#52796f]"]{box-shadow:0 3px 0 #9fd4ba!important}
 [class*="shadow-[0_4px_0_#354f52]"]{box-shadow:0 4px 0 #7fc9a3!important}
 [class*="shadow-[0_5px_0_#354f52]"]{box-shadow:0 5px 0 #7fc9a3!important}
-[class*="shadow-[0_4px_0_#a53835]"]{box-shadow:0 4px 0 #e8a8b8!important}
+[class*="shadow-[0_4px_0_#a53835]"]{box-shadow:0 4px 0 #a8d8c8!important}
 [class*="shadow-[0_4px_0_#1e703f]"]{box-shadow:0 4px 0 #9fd4ba!important}
 [class*="shadow-[0_3px_0_#f59e0b]"]{box-shadow:0 3px 0 #f3d98b!important}
 [class*="shadow-[0_3px_0_#0a0828]"],[class*="shadow-[0_4px_0_#0a0828]"]{box-shadow:0 3px 0 #e3c8dc!important}
 /* 後端管理（與其他遊戲同一套粉嫩） */
-#admin-page{background:linear-gradient(160deg,#fff5f8,#f3efff 55%,#eaf7f0);color:var(--ink)}
-.admin-header{border-bottom:2px solid #f0c6dc} .admin-title{color:var(--pink)}
+#admin-page{background:linear-gradient(160deg,#f4f9e8,#f3efff 55%,#eaf7f0);color:var(--ink)}
+.admin-header{border-bottom:2px solid #cfe3f5} .admin-title{color:var(--pink)}
 .admin-box{background:rgba(255,255,255,.92);border:1px solid var(--line);border-radius:16px;box-shadow:0 6px 18px rgba(180,140,190,.13)}
-.admin-box h3{color:#9c4470;border-bottom:1px dashed #f0c6dc}
+.admin-box h3{color:#2b6ea8;border-bottom:1px dashed #cfe3f5}
 .form-group label{color:var(--muted)}
 select,input[type=text],input[type=number],.adm-select-input,.form-group input[type=text],.form-group input[type=number]{background:#fff;color:var(--ink);border:1px solid #e6d2ea;border-radius:10px}
 input::placeholder,textarea::placeholder{color:#b8a6c2!important}
 .abtn{border-radius:999px}
-.abtn-primary{background:linear-gradient(135deg,#f9b8d0,#d9c6f5);color:#5b3350}
-.abtn-primary:hover{background:linear-gradient(135deg,#f7a8c4,#c9b8ec)}
+.abtn-primary{background:linear-gradient(135deg,#a7dcb8,#d9c6f5);color:#1f4d3a}
+.abtn-primary:hover{background:linear-gradient(135deg,#8fd0b2,#c9b8ec)}
 .abtn-danger{background:linear-gradient(135deg,#f6c3cd,#f09aab);color:#7a2436}
 .abtn-danger:hover{background:linear-gradient(135deg,#f2aebc,#e77a8b)}
 .abtn-edit{background:linear-gradient(135deg,#bfe0f7,#bfe8d2);color:#2f5d6b}
@@ -327,15 +327,15 @@ input::placeholder,textarea::placeholder{color:#b8a6c2!important}
 .admin-cat-del-btn{color:#d95d72}
 .category-card-box{background:rgba(255,255,255,.94);border:1px solid var(--line);border-radius:16px;box-shadow:0 6px 16px rgba(180,140,190,.12)}
 .category-card-header{border-bottom-color:var(--line2)}
-.category-card-title{color:#9c4470}
+.category-card-title{color:#2b6ea8}
 .category-card-header:hover .category-card-title{color:var(--pink)}
-.category-card-badge{background:#fdeef5;color:#9c6a86}
-.cat-arrow{color:#e77aa8}
+.category-card-badge{background:#e8f3fb;color:#71808f}
+.cat-arrow{color:#7fb8e6}
 .word-table th{color:var(--muted);border-bottom-color:var(--line)}
-.word-table td{color:var(--ink);border-bottom-color:#f9ecf3}
-#batch-toolbar{background:rgba(255,255,255,.97);border:2px solid #f0b8d2;border-radius:18px;box-shadow:0 12px 30px rgba(180,140,190,.3)}
+.word-table td{color:var(--ink);border-bottom-color:#eef6e9}
+#batch-toolbar{background:rgba(255,255,255,.97);border:2px solid #a7dcb8;border-radius:18px;box-shadow:0 12px 30px rgba(180,140,190,.3)}
 .batch-info{color:var(--ink)} .batch-info span{color:var(--pink)}
-input[type=checkbox].adm-box-cb{accent-color:#e77aa8}
+input[type=checkbox].adm-box-cb{accent-color:#7fb8e6}
 #admin-page [style*="color:#ffffff"]:not([style*="background"]),
 #admin-page [style*="color: #ffffff"]:not([style*="background"]),
 #admin-page [style*="color:#dddddd"],#admin-page [style*="color: #dddddd"]{color:var(--ink)!important}
@@ -346,7 +346,16 @@ input[type=checkbox].adm-box-cb{accent-color:#e77aa8}
 
 #admin-page [style*="color:#fff"]:not([style*="#4CAF50"]){color:#6d4fa1!important}
 </style>
-</head>
+<style id="fresh-palette-20261226">/* 清新黃綠藍紫為主、粉只作小點綴（危險/答錯/小徽章） */
+body{background:linear-gradient(160deg,#fef9df 0%,#e9f6e9 34%,#e3f0fb 68%,#efeafd 100%)!important;color:#35424f}
+a[href*="portal.html"]{border-color:#bcd8c8!important;background:rgba(255,255,255,.9)!important;color:#2e7d5b!important}
+::selection{background:#cdeac0}
+.quiz-progress>div,#stuProgressBar{background:linear-gradient(90deg,#57b98a,#5b9fd4,#9b7ede)!important}
+thead th{background:#e8f3fb!important}
+.bg-rose-50,.bg-pink-50{background-color:#eef6e9!important}
+.bg-rose-100,.bg-pink-100{background-color:#dcefe0!important}
+.border-rose-200,.border-pink-200{border-color:#c4dfd0!important}
+</style></head>
 <body class="flex flex-col min-h-screen">
 
   <!-- 雲端同步狀態指示器 -->
@@ -355,19 +364,19 @@ input[type=checkbox].adm-box-cb{accent-color:#e77aa8}
   </div>
 
   <!-- ==================== 開局設定畫面 ==================== -->
-  <div id="start-screen" class="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-[#fdf6ec]/96 backdrop-blur-sm overflow-y-auto">
-    <div class="start-card bg-[#fffdf9] border-4 border-[#e3d5ca] rounded-3xl shadow-2xl my-auto max-h-[96dvh] overflow-y-auto">
+  <div id="start-screen" class="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-[#fef9df]/96 backdrop-blur-sm overflow-y-auto">
+    <div class="start-card bg-[#fdfff5] border-4 border-[#dcead9] rounded-3xl shadow-2xl my-auto max-h-[96dvh] overflow-y-auto">
       <div class="text-center mb-3">
         <div class="inline-flex items-center gap-1.5 bg-[#fef3c7] text-[#b45309] px-3.5 py-1 rounded-full text-sm font-bold mb-1.5">
           <span>🤟</span> 台灣手語 × 雲端共用詞彙庫
         </div>
-        <h1 class="start-title font-black text-[#4a3f35] tracking-tight">台灣手語<br class="sm:hidden">互動式大富翁</h1>
-        <p class="start-sub text-sm sm:text-base text-[#7c6a58] mt-1">與手語翻牌共用雲端詞彙庫</p>
+        <h1 class="start-title font-black text-[#33424f] tracking-tight">台灣手語<br class="sm:hidden">互動式大富翁</h1>
+        <p class="start-sub text-sm sm:text-base text-[#5a6b7a] mt-1">與手語翻牌共用雲端詞彙庫</p>
       </div>
 
-      <div class="start-section bg-[#f5ebe0]/60 rounded-2xl p-2.5 border border-[#e3d5ca]">
+      <div class="start-section bg-[#eef6e4]/60 rounded-2xl p-2.5 border border-[#dcead9]">
         <div class="mb-2">
-          <div class="option-title font-black text-base text-[#4a3f35] flex items-center gap-1.5"><span>👥</span> 比賽人數與角色</div>
+          <div class="option-title font-black text-base text-[#33424f] flex items-center gap-1.5"><span>👥</span> 比賽人數與角色</div>
           <div class="option-grid pc-grid">
             <button onclick="setPlayerCount(1)" id="pc-btn-1" class="pc-btn btn-3d px-3.5 py-1.5 rounded-xl text-sm font-bold border-2 cursor-pointer">1人</button>
             <button onclick="setPlayerCount(2)" id="pc-btn-2" class="pc-btn btn-3d px-3.5 py-1.5 rounded-xl text-sm font-bold border-2 cursor-pointer">2人</button>
@@ -382,8 +391,8 @@ input[type=checkbox].adm-box-cb{accent-color:#e77aa8}
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-        <div class="bg-[#f5ebe0]/60 rounded-2xl p-2.5 border border-[#e3d5ca]">
-          <div class="option-title font-black text-base text-[#4a3f35]">📚 詞彙數量 (棋盤格數)</div>
+        <div class="bg-[#eef6e4]/60 rounded-2xl p-2.5 border border-[#dcead9]">
+          <div class="option-title font-black text-base text-[#33424f]">📚 詞彙數量 (棋盤格數)</div>
           <div class="option-grid vt-grid">
             <button onclick="setVocabTarget(8)" id="vt-btn-8" class="vt-btn btn-3d py-2.5 px-1 rounded-xl text-xs font-bold border-2 cursor-pointer text-center">8詞<br><span class="text-[10px] font-normal">12格快玩</span></button>
             <button onclick="setVocabTarget(12)" id="vt-btn-12" class="vt-btn btn-3d py-2.5 px-1 rounded-xl text-xs font-bold border-2 cursor-pointer text-center">12詞<br><span class="text-[10px] font-normal">16格標準</span></button>
@@ -391,17 +400,17 @@ input[type=checkbox].adm-box-cb{accent-color:#e77aa8}
             <button onclick="setVocabTarget(20)" id="vt-btn-20" class="vt-btn btn-3d py-2.5 px-1 rounded-xl text-xs font-bold border-2 cursor-pointer text-center">20詞<br><span class="text-[10px] font-normal">24格進階</span></button>
             <button onclick="setVocabTarget(24)" id="vt-btn-24" class="vt-btn btn-3d py-2.5 px-1 rounded-xl text-xs font-bold border-2 cursor-pointer text-center">24詞<br><span class="text-[10px] font-normal">28格挑戰</span></button>
           </div>
-          <div class="mt-2 text-center text-sm text-[#7c6a58]">可用詞彙：<strong id="enabled-vocab-count" class="text-[#52796f] text-base">0</strong> 個</div>
+          <div class="mt-2 text-center text-sm text-[#5a6b7a]">可用詞彙：<strong id="enabled-vocab-count" class="text-[#52796f] text-base">0</strong> 個</div>
         </div>
 
-        <div class="bg-[#f5ebe0]/60 rounded-2xl p-2.5 border border-[#e3d5ca]">
-          <div class="option-title font-black text-base text-[#4a3f35]">⏱ 比賽回合數</div>
+        <div class="bg-[#eef6e4]/60 rounded-2xl p-2.5 border border-[#dcead9]">
+          <div class="option-title font-black text-base text-[#33424f]">⏱ 比賽回合數</div>
           <div class="option-grid mr-grid">
             <button onclick="setMaxRounds(10)" id="mr-btn-10" class="mr-btn btn-3d py-3 rounded-xl text-sm font-bold border-2 cursor-pointer">10 回合</button>
             <button onclick="setMaxRounds(15)" id="mr-btn-15" class="mr-btn btn-3d py-3 rounded-xl text-sm font-bold border-2 cursor-pointer">15 回合</button>
             <button onclick="setMaxRounds(20)" id="mr-btn-20" class="mr-btn btn-3d py-3 rounded-xl text-sm font-bold border-2 cursor-pointer">20 回合</button>
           </div>
-          <div class="mt-2 text-xs sm:text-sm text-[#7c6a58]">達指定回合或有人破產即結算總資產。</div>
+          <div class="mt-2 text-xs sm:text-sm text-[#5a6b7a]">達指定回合或有人破產即結算總資產。</div>
         </div>
       </div>
 
@@ -418,8 +427,8 @@ input[type=checkbox].adm-box-cb{accent-color:#e77aa8}
     <div class="flex items-center gap-2.5">
       <div class="w-10 h-10 rounded-xl bg-[#84a98c] text-white flex items-center justify-center text-2xl shadow-sm">🤟</div>
       <div>
-        <h1 class="text-base sm:text-lg font-black text-[#4a3f35] leading-tight">手語大富翁</h1>
-        <div class="text-xs sm:text-sm font-bold text-[#8c7a6b]">
+        <h1 class="text-base sm:text-lg font-black text-[#33424f] leading-tight">手語大富翁</h1>
+        <div class="text-xs sm:text-sm font-bold text-[#7a8a99]">
           第 <span id="round-display" class="text-[#e05a58]">1</span> / <span id="max-rounds-display">15</span> 回合
           <span class="mx-1">·</span>
           <span id="board-size-badge" class="text-[#52796f]">16格</span>
@@ -429,27 +438,27 @@ input[type=checkbox].adm-box-cb{accent-color:#e77aa8}
 
     <div class="flex flex-wrap items-center gap-2">
       <!-- 棋盤顯示大小即時縮放控制 -->
-      <div class="flex items-center bg-white border-2 border-[#e3d5ca] rounded-xl shadow-[0_3px_0_#d5c3b3] overflow-hidden" title="調整棋盤大小">
-        <button onclick="changeBoardSize(-80)" class="px-2.5 py-1.5 text-sm font-black text-[#6b5b4d] hover:bg-[#f5ebe0] cursor-pointer" title="縮小棋盤">−</button>
-        <button onclick="resetBoardSize()" id="board-size-label" class="px-2 py-1.5 text-xs font-black text-[#52796f] hover:bg-[#f5ebe0] cursor-pointer min-w-[54px] text-center" title="重設為預設大小">900px</button>
-        <button onclick="changeBoardSize(80)" class="px-2.5 py-1.5 text-sm font-black text-[#6b5b4d] hover:bg-[#f5ebe0] cursor-pointer" title="放大棋盤">＋</button>
+      <div class="flex items-center bg-white border-2 border-[#dcead9] rounded-xl shadow-[0_3px_0_#cfe0ef] overflow-hidden" title="調整棋盤大小">
+        <button onclick="changeBoardSize(-80)" class="px-2.5 py-1.5 text-sm font-black text-[#4a5a68] hover:bg-[#eef6e4] cursor-pointer" title="縮小棋盤">−</button>
+        <button onclick="resetBoardSize()" id="board-size-label" class="px-2 py-1.5 text-xs font-black text-[#52796f] hover:bg-[#eef6e4] cursor-pointer min-w-[54px] text-center" title="重設為預設大小">900px</button>
+        <button onclick="changeBoardSize(80)" class="px-2.5 py-1.5 text-sm font-black text-[#4a5a68] hover:bg-[#eef6e4] cursor-pointer" title="放大棋盤">＋</button>
       </div>
 
       <button onclick="openAdminPage()" class="btn-3d px-3 py-2 rounded-xl bg-[#1a1640] border-2 border-[#FFD700] text-[#FFD700] font-bold text-xs sm:text-sm shadow-[0_3px_0_#0a0828] cursor-pointer">⚙️ 後端詞彙庫</button>
       <button onclick="openGlossary()" class="btn-3d px-3 py-2 rounded-xl bg-[#fef3c7] border-2 border-[#fcd34d] text-[#92400e] font-bold text-xs sm:text-sm shadow-[0_3px_0_#f59e0b] cursor-pointer">📖 圖鑑</button>
-      <button id="sound-toggle-btn" onclick="toggleSound()" class="btn-3d px-3 py-2 rounded-xl bg-white border-2 border-[#e3d5ca] text-[#6b5b4d] font-bold text-sm shadow-[0_3px_0_#d5c3b3] cursor-pointer">🔊</button>
-      <button onclick="location.reload()" class="btn-3d px-3 py-2 rounded-xl bg-white border-2 border-[#e3d5ca] text-[#6b5b4d] font-bold text-sm shadow-[0_3px_0_#d5c3b3] cursor-pointer">🔄</button>
+      <button id="sound-toggle-btn" onclick="toggleSound()" class="btn-3d px-3 py-2 rounded-xl bg-white border-2 border-[#dcead9] text-[#4a5a68] font-bold text-sm shadow-[0_3px_0_#cfe0ef] cursor-pointer">🔊</button>
+      <button onclick="location.reload()" class="btn-3d px-3 py-2 rounded-xl bg-white border-2 border-[#dcead9] text-[#4a5a68] font-bold text-sm shadow-[0_3px_0_#cfe0ef] cursor-pointer">🔄</button>
     </div>
   </header>
 
-  <div id="teacher-bar"><span class="text-sm font-black text-[#6b5b4d]">👤 目前上場學生</span><select id="teacher-current-player" onchange="teacherSetCurrentPlayer(this.value)"><option value="">未指定學生</option></select><button class="btn-3d px-3 py-2 rounded-xl bg-white border-2 border-[#e3d5ca] font-bold text-sm cursor-pointer" onclick="teacherManualRecord()">把目前成績加給這位學生</button><span id="teacher-sync-note" class="text-xs font-bold text-[#8c7a6b]"></span></div>
+  <div id="teacher-bar"><span class="text-sm font-black text-[#4a5a68]">👤 目前上場學生</span><select id="teacher-current-player" onchange="teacherSetCurrentPlayer(this.value)"><option value="">未指定學生</option></select><button class="btn-3d px-3 py-2 rounded-xl bg-white border-2 border-[#dcead9] font-bold text-sm cursor-pointer" onclick="teacherManualRecord()">把目前成績加給這位學生</button><span id="teacher-sync-note" class="text-xs font-bold text-[#7a8a99]"></span></div>
   <!-- ==================== 遊戲主區域 ==================== -->
   <main class="flex-1 flex flex-col items-center justify-center p-2 sm:p-3">
     <div id="board" class="board-grid">
       <div id="board-center" class="board-center flex flex-col justify-between p-2.5 sm:p-4">
         <div id="players-hud" class="grid grid-cols-2 gap-2"></div>
         <div class="flex flex-col items-center justify-center my-1.5 gap-2">
-          <div id="turn-prompt" class="text-xs sm:text-base font-black text-[#6b5b4d] bg-[#f5ebe0] px-4 py-1.5 rounded-full">準備開始</div>
+          <div id="turn-prompt" class="text-xs sm:text-base font-black text-[#4a5a68] bg-[#eef6e4] px-4 py-1.5 rounded-full">準備開始</div>
           <div class="flex items-center gap-3 sm:gap-5">
             <div id="dice-el" class="dice-box">🎲</div>
             <button id="roll-btn" onclick="handleRollClick()"
@@ -458,9 +467,9 @@ input[type=checkbox].adm-box-cb{accent-color:#e77aa8}
             </button>
           </div>
         </div>
-        <div class="bg-[#f5ebe0]/70 rounded-xl p-2 sm:p-2.5 border border-[#e3d5ca] flex flex-col max-h-[84px] sm:max-h-[115px] overflow-hidden">
-          <div class="text-xs font-bold text-[#8c7a6b] mb-0.5">📋 遊戲動態</div>
-          <div id="game-log" class="text-xs sm:text-sm text-[#4a3f35] overflow-y-auto space-y-1 pr-1 leading-snug">
+        <div class="bg-[#eef6e4]/70 rounded-xl p-2 sm:p-2.5 border border-[#dcead9] flex flex-col max-h-[84px] sm:max-h-[115px] overflow-hidden">
+          <div class="text-xs font-bold text-[#7a8a99] mb-0.5">📋 遊戲動態</div>
+          <div id="game-log" class="text-xs sm:text-sm text-[#33424f] overflow-y-auto space-y-1 pr-1 leading-snug">
             <div>歡迎來到台灣手語大富翁！</div>
           </div>
         </div>
@@ -470,33 +479,33 @@ input[type=checkbox].adm-box-cb{accent-color:#e77aa8}
   </main>
 
   <!-- ==================== 通用互動 Modal ==================== -->
-  <div id="action-modal" class="fixed inset-0 z-40 hidden items-center justify-center p-4 bg-[#4a3f35]/50 backdrop-blur-xs">
-    <div id="action-modal-card" class="bg-[#fffdf9] border-4 border-[#e3d5ca] rounded-3xl shadow-2xl max-w-lg w-full p-6 sm:p-7 max-h-[90vh] overflow-y-auto"></div>
+  <div id="action-modal" class="fixed inset-0 z-40 hidden items-center justify-center p-4 bg-[#33424f]/50 backdrop-blur-xs">
+    <div id="action-modal-card" class="bg-[#fdfff5] border-4 border-[#dcead9] rounded-3xl shadow-2xl max-w-lg w-full p-6 sm:p-7 max-h-[90vh] overflow-y-auto"></div>
   </div>
 
   <!-- ==================== 手語圖鑑 Modal ==================== -->
-  <div id="glossary-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-[#4a3f35]/55 backdrop-blur-xs">
-    <div class="bg-[#fffdf9] border-4 border-[#e3d5ca] rounded-3xl shadow-2xl max-w-2xl w-full p-6 max-h-[88vh] flex flex-col">
-      <div class="flex items-center justify-between border-b-2 border-[#f5ebe0] pb-3 mb-4">
+  <div id="glossary-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-[#33424f]/55 backdrop-blur-xs">
+    <div class="bg-[#fdfff5] border-4 border-[#dcead9] rounded-3xl shadow-2xl max-w-2xl w-full p-6 max-h-[88vh] flex flex-col">
+      <div class="flex items-center justify-between border-b-2 border-[#eef6e4] pb-3 mb-4">
         <div class="flex items-center gap-2.5">
           <span class="text-3xl">📖</span>
           <div>
-            <h2 class="text-xl sm:text-2xl font-black text-[#4a3f35]">本局手語圖鑑</h2>
-            <p class="text-sm text-[#8c7a6b]">點擊棋盤地產格也可快速預覽</p>
+            <h2 class="text-xl sm:text-2xl font-black text-[#33424f]">本局手語圖鑑</h2>
+            <p class="text-sm text-[#7a8a99]">點擊棋盤地產格也可快速預覽</p>
           </div>
         </div>
-        <button onclick="closeGlossary()" class="w-10 h-10 rounded-full bg-[#f5ebe0] hover:bg-[#e3d5ca] text-[#4a3f35] font-black text-lg cursor-pointer">✕</button>
+        <button onclick="closeGlossary()" class="w-10 h-10 rounded-full bg-[#eef6e4] hover:bg-[#dcead9] text-[#33424f] font-black text-lg cursor-pointer">✕</button>
       </div>
       <div id="glossary-content" class="grid grid-cols-1 sm:grid-cols-2 gap-3 overflow-y-auto pr-1"></div>
     </div>
   </div>
 
   <!-- ==================== 結算排行榜 Modal ==================== -->
-  <div id="gameover-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-[#4a3f35]/60 backdrop-blur-sm">
-    <div class="bg-[#fffdf9] border-4 border-[#fcd34d] rounded-3xl shadow-2xl max-w-lg w-full p-6 sm:p-8 text-center">
+  <div id="gameover-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-[#33424f]/60 backdrop-blur-sm">
+    <div class="bg-[#fdfff5] border-4 border-[#fcd34d] rounded-3xl shadow-2xl max-w-lg w-full p-6 sm:p-8 text-center">
       <div class="text-6xl mb-2">🏆</div>
-      <h2 id="winner-title" class="text-3xl sm:text-4xl font-black text-[#4a3f35] mb-1">遊戲結束！</h2>
-      <p id="winner-subtitle" class="text-base text-[#7c6a58] mb-5"></p>
+      <h2 id="winner-title" class="text-3xl sm:text-4xl font-black text-[#33424f] mb-1">遊戲結束！</h2>
+      <p id="winner-subtitle" class="text-base text-[#5a6b7a] mb-5"></p>
       <div id="scoreboard" class="space-y-2.5 mb-3 text-left"></div><p id="teacher-record-note" class="text-sm font-bold text-[#52796f] mb-4"></p>
       <button onclick="location.reload()" class="btn-3d w-full py-4 rounded-2xl bg-gradient-to-r from-[#84a98c] to-[#52796f] text-white font-black text-xl shadow-[0_4px_0_#354f52] cursor-pointer">再玩一次 🔄</button>
     </div>
@@ -1008,14 +1017,14 @@ input[type=checkbox].adm-box-cb{accent-color:#e77aa8}
     };
     function toggleSound() { soundEnabled = !soundEnabled; $('sound-toggle-btn').textContent = soundEnabled ? '🔊' : '🔇'; }
 
-    const CAT_COLORS = ['#e5638f','#e8935c','#4a90c9','#3d9b74','#8b6fd6','#c99a4a','#3da8a0'];
+    const CAT_COLORS = ['#2e9e6b','#e8935c','#4a90c9','#3d9b74','#8b6fd6','#c99a4a','#3da8a0'];
     function getCategoryColor(cat) {
       let hash = 0; for (let i = 0; i < (cat||'').length; i++) hash = cat.charCodeAt(i) + ((hash << 5) - hash);
       return CAT_COLORS[Math.abs(hash) % CAT_COLORS.length];
     }
 
     const AVATAR_PRESETS = [
-      { emoji: '🐕', label: '柴犬', color: '#e05a58', bg: '#fff5f5', border: '#f28482' },
+      { emoji: '🐕', label: '柴犬', color: '#e05a58', bg: '#fef9df', border: '#f28482' },
       { emoji: '🐱', label: '貓咪', color: '#3a86ff', bg: '#f2f8ff', border: '#4ea8de' },
       { emoji: '🐼', label: '熊貓', color: '#52796f', bg: '#f2f9f5', border: '#84a98c' },
       { emoji: '🐰', label: '兔兔', color: '#d97706', bg: '#fffbeb', border: '#fbbf24' }
@@ -1046,8 +1055,8 @@ input[type=checkbox].adm-box-cb{accent-color:#e77aa8}
       selectedPlayerCount = n;
       [1,2,3,4].forEach(i => {
         $(`pc-btn-${i}`).className = (i === n)
-          ? 'pc-btn btn-3d px-3.5 py-1.5 rounded-xl text-sm font-bold border-2 border-[#e05a58] bg-[#fff5f5] text-[#c94a48] shadow-[0_3px_0_#e05a58] cursor-pointer'
-          : 'pc-btn btn-3d px-3.5 py-1.5 rounded-xl text-sm font-bold border-2 border-[#e3d5ca] bg-white text-[#7c6a58] cursor-pointer';
+          ? 'pc-btn btn-3d px-3.5 py-1.5 rounded-xl text-sm font-bold border-2 border-[#e05a58] bg-[#fef9df] text-[#c94a48] shadow-[0_3px_0_#e05a58] cursor-pointer'
+          : 'pc-btn btn-3d px-3.5 py-1.5 rounded-xl text-sm font-bold border-2 border-[#dcead9] bg-white text-[#5a6b7a] cursor-pointer';
       });
       $('one-player-hint').classList.toggle('hidden', n !== 1);
       renderPlayerConfigList();
@@ -1061,9 +1070,9 @@ input[type=checkbox].adm-box-cb{accent-color:#e77aa8}
             <button onclick="cycleAvatar(${i})" class="w-9 h-9 rounded-full text-lg border-2 border-white shadow flex items-center justify-center shrink-0 cursor-pointer" style="background:${av.color}">${av.emoji}</button>
             <div class="flex-1 min-w-0">
               <input type="text" value="${isAutoAI ? '電腦 AI' : cfg.name}" onchange="playerConfigs[${i}].name = this.value"
-                class="w-full bg-white/80 rounded-lg px-2 py-0 text-sm font-black text-[#4a3f35] border border-[#e3d5ca] focus:outline-none mb-0.5" />
+                class="w-full bg-white/80 rounded-lg px-2 py-0 text-sm font-black text-[#33424f] border border-[#dcead9] focus:outline-none mb-0.5" />
               <div class="flex items-center justify-between text-xs">
-                <span class="font-bold text-[#7c6a58]">${av.label}</span>
+                <span class="font-bold text-[#5a6b7a]">${av.label}</span>
                 <button onclick="togglePlayerAI(${i})" ${isAutoAI ? 'disabled' : ''}
                   class="px-2.5 py-0.5 rounded-full font-bold cursor-pointer ${(isAutoAI || cfg.isAI) ? 'bg-[#3a86ff] text-white' : 'bg-[#84a98c] text-white'}">
                   ${(isAutoAI || cfg.isAI) ? '🤖 AI' : '🧑 真人'}
@@ -1082,7 +1091,7 @@ input[type=checkbox].adm-box-cb{accent-color:#e77aa8}
         if (!btn) return;
         btn.className = (i === n)
           ? 'vt-btn btn-3d py-2.5 px-1 rounded-xl text-xs font-bold border-2 border-[#52796f] bg-[#e6f2ea] text-[#354f52] shadow-[0_3px_0_#52796f] cursor-pointer text-center'
-          : 'vt-btn btn-3d py-2.5 px-1 rounded-xl text-xs font-bold border-2 border-[#e3d5ca] bg-white text-[#7c6a58] cursor-pointer text-center';
+          : 'vt-btn btn-3d py-2.5 px-1 rounded-xl text-xs font-bold border-2 border-[#dcead9] bg-white text-[#5a6b7a] cursor-pointer text-center';
       });
     }
     function setMaxRounds(r) {
@@ -1090,7 +1099,7 @@ input[type=checkbox].adm-box-cb{accent-color:#e77aa8}
       [10,15,20].forEach(i => {
         $(`mr-btn-${i}`).className = (i === r)
           ? 'mr-btn btn-3d py-3 rounded-xl text-sm font-bold border-2 border-[#f4a261] bg-[#fff7ed] text-[#c2410c] shadow-[0_3px_0_#e76f51] cursor-pointer'
-          : 'mr-btn btn-3d py-3 rounded-xl text-sm font-bold border-2 border-[#e3d5ca] bg-white text-[#7c6a58] cursor-pointer';
+          : 'mr-btn btn-3d py-3 rounded-xl text-sm font-bold border-2 border-[#dcead9] bg-white text-[#5a6b7a] cursor-pointer';
       });
     }
 
@@ -1171,7 +1180,7 @@ input[type=checkbox].adm-box-cb{accent-color:#e77aa8}
         let colorBar = '', subText = '', ownerBadge = '';
         if (tile.type === 'prop') {
           colorBar = `<div class="tile-color-bar" style="background:${tile.color}"></div>`;
-          subText = `<div class="text-[11px] sm:text-sm font-bold text-[#7c6a58] leading-none">$${tile.price}</div>`;
+          subText = `<div class="text-[11px] sm:text-sm font-bold text-[#5a6b7a] leading-none">$${tile.price}</div>`;
           const ownerIdx = ownership[tile.id];
           if (ownerIdx !== undefined) {
             const owner = players[ownerIdx];
@@ -1181,7 +1190,7 @@ input[type=checkbox].adm-box-cb{accent-color:#e77aa8}
           el.style.cursor = 'pointer'; el.onclick = () => showTilePreview(tile);
         } else if (tile.type === 'start') subText = `<div class="text-[11px] sm:text-xs font-bold text-[#52796f]">+$300</div>`;
         else if (tile.type === 'rest') subText = `<div class="text-[11px] sm:text-xs font-bold text-[#84a98c]">+$100</div>`;
-        el.innerHTML = `${colorBar}${ownerBadge}<div class="mt-2 sm:mt-3 text-xl sm:text-3xl leading-none">${tile.icon}</div><div class="text-xs sm:text-base font-black text-[#4a3f35] leading-tight px-0.5 truncate w-full">${tile.name}</div><div class="mb-0.5">${subText}</div>`;
+        el.innerHTML = `${colorBar}${ownerBadge}<div class="mt-2 sm:mt-3 text-xl sm:text-3xl leading-none">${tile.icon}</div><div class="text-xs sm:text-base font-black text-[#33424f] leading-tight px-0.5 truncate w-full">${tile.name}</div><div class="mb-0.5">${subText}</div>`;
         board.appendChild(el);
       });
     }
@@ -1208,15 +1217,15 @@ input[type=checkbox].adm-box-cb{accent-color:#e77aa8}
         const propCount = Object.values(ownership).filter(v => v === i).length;
         const isTurn = (i === currentPlayerIdx && !gameEnded);
         return `
-          <div class="rounded-xl border-2 p-2 sm:p-2.5 transition-all ${isTurn ? 'shadow-md' : 'opacity-75'}" style="border-color:${isTurn ? p.border : '#e3d5ca'}; background:${isTurn ? p.bg : '#ffffff'}">
+          <div class="rounded-xl border-2 p-2 sm:p-2.5 transition-all ${isTurn ? 'shadow-md' : 'opacity-75'}" style="border-color:${isTurn ? p.border : '#dcead9'}; background:${isTurn ? p.bg : '#ffffff'}">
             <div class="flex items-center justify-between gap-1">
               <div class="flex items-center gap-1.5 min-w-0">
                 <span class="w-6 h-6 sm:w-7 sm:h-7 rounded-full text-sm sm:text-base flex items-center justify-center shrink-0" style="background:${p.color}">${p.avatar}</span>
-                <span class="font-bold text-xs sm:text-base truncate text-[#4a3f35]">${p.name}</span>
+                <span class="font-bold text-xs sm:text-base truncate text-[#33424f]">${p.name}</span>
               </div>
               <span class="font-black text-sm sm:text-lg" style="color:${p.color}">$${p.money}</span>
             </div>
-            <div class="flex items-center justify-between text-[11px] sm:text-xs text-[#8c7a6b] mt-1">
+            <div class="flex items-center justify-between text-[11px] sm:text-xs text-[#7a8a99] mt-1">
               <span>地產 <strong>${propCount}</strong></span>
               <span>${p.jailTurns > 0 ? '🔒 監獄' : (isTurn ? '🎯 回合' : (p.isAI ? 'AI' : '真人'))}</span>
             </div>
@@ -1327,23 +1336,23 @@ input[type=checkbox].adm-box-cb{accent-color:#e77aa8}
     function closeModal() { $('action-modal').classList.replace('flex', 'hidden'); }
 
     function showSimpleModal(title, bodyHtml, btnText, onClose) {
-      openModal(`<h3 class="text-2xl sm:text-3xl font-black text-[#4a3f35] mb-3 text-center">${title}</h3><div class="text-base sm:text-lg text-[#6b5b4d] text-center mb-6 leading-relaxed">${bodyHtml}</div><button id="modal-ok-btn" class="btn-3d w-full py-3.5 rounded-2xl bg-[#84a98c] text-white font-black text-lg shadow-[0_4px_0_#52796f] cursor-pointer">${btnText}</button>`);
+      openModal(`<h3 class="text-2xl sm:text-3xl font-black text-[#33424f] mb-3 text-center">${title}</h3><div class="text-base sm:text-lg text-[#4a5a68] text-center mb-6 leading-relaxed">${bodyHtml}</div><button id="modal-ok-btn" class="btn-3d w-full py-3.5 rounded-2xl bg-[#84a98c] text-white font-black text-lg shadow-[0_4px_0_#52796f] cursor-pointer">${btnText}</button>`);
       $('modal-ok-btn').onclick = () => { closeModal(); if (onClose) onClose(); };
     }
 
     function showQuizModal(title, subtitle, quiz, onResult) {
       const opts = quiz.options.map((text, idx) => ({ text, idx })).sort(() => Math.random() - 0.5);
-      openModal(`<div class="text-center mb-3"><div class="inline-block px-4 py-1 rounded-full bg-[#fef3c7] text-[#b45309] text-sm font-bold mb-2">${title}</div><p class="text-base text-[#7c6a58]">${subtitle}</p></div><div class="bg-[#f5ebe0]/70 rounded-2xl p-4 mb-4 font-bold text-[#4a3f35] text-lg sm:text-xl">${quiz.q}</div><div class="space-y-2.5">${opts.map(o => `<button onclick="window._quizCb(${o.idx === quiz.answer})" class="btn-3d w-full text-left p-3.5 rounded-2xl bg-white border-2 border-[#e3d5ca] hover:border-[#84a98c] text-base sm:text-lg font-bold text-[#4a3f35] shadow-[0_3px_0_#d5c3b3] cursor-pointer">${o.text}</button>`).join('')}</div>`);
+      openModal(`<div class="text-center mb-3"><div class="inline-block px-4 py-1 rounded-full bg-[#fef3c7] text-[#b45309] text-sm font-bold mb-2">${title}</div><p class="text-base text-[#5a6b7a]">${subtitle}</p></div><div class="bg-[#eef6e4]/70 rounded-2xl p-4 mb-4 font-bold text-[#33424f] text-lg sm:text-xl">${quiz.q}</div><div class="space-y-2.5">${opts.map(o => `<button onclick="window._quizCb(${o.idx === quiz.answer})" class="btn-3d w-full text-left p-3.5 rounded-2xl bg-white border-2 border-[#dcead9] hover:border-[#84a98c] text-base sm:text-lg font-bold text-[#33424f] shadow-[0_3px_0_#cfe0ef] cursor-pointer">${o.text}</button>`).join('')}</div>`);
       window._quizCb = (ok) => { closeModal(); onResult(ok); };
     }
 
     function showJudgeBuyModal(player, tile) {
       openModal(`
-        <div class="flex items-center justify-between mb-3"><span class="px-3 py-1 rounded-full text-white text-sm font-bold" style="background:${tile.color}">${tile.category}</span><span class="font-black text-[#4a3f35] text-sm sm:text-base">地價 $${tile.price} / 過路 $${tile.rent}</span></div>
-        <div class="text-center bg-[#f5ebe0]/60 rounded-2xl p-6 mb-5 border border-[#e3d5ca]">
+        <div class="flex items-center justify-between mb-3"><span class="px-3 py-1 rounded-full text-white text-sm font-bold" style="background:${tile.color}">${tile.category}</span><span class="font-black text-[#33424f] text-sm sm:text-base">地價 $${tile.price} / 過路 $${tile.rent}</span></div>
+        <div class="text-center bg-[#eef6e4]/60 rounded-2xl p-6 mb-5 border border-[#dcead9]">
           <div class="text-sm sm:text-base font-bold text-[#b45309] mb-2">✨ 請打出這個手語 ✨</div>
           <div class="text-7xl my-3">${tile.icon}</div>
-          <div class="text-4xl sm:text-5xl font-black text-[#4a3f35]">${tile.name}</div>
+          <div class="text-4xl sm:text-5xl font-black text-[#33424f]">${tile.name}</div>
         </div>
         <div class="grid grid-cols-2 gap-3.5 mb-2">
           <button onclick="window._buyCb(true)" class="btn-3d py-4 rounded-2xl bg-[#2E9E5B] text-white font-black text-lg sm:text-xl shadow-[0_4px_0_#1e703f] cursor-pointer">✔ 打對買地</button>
@@ -1367,10 +1376,10 @@ input[type=checkbox].adm-box-cb{accent-color:#e77aa8}
     function showJudgeRentModal(player, tile, ownerIdx) {
       const ownerName = players[ownerIdx].name;
       openModal(`
-        <div class="text-center mb-3"><div class="inline-block px-4 py-1 rounded-full bg-[#fee2e2] text-[#b91c1c] text-sm font-bold mb-1.5">🏠 ${ownerName} 的地產</div><p class="text-sm sm:text-base text-[#7c6a58]">打對手語享<strong>半價 ($${Math.floor(tile.rent / 2)})</strong>，打錯付全額 $${tile.rent}</p></div>
-        <div class="text-center bg-[#f5ebe0]/60 rounded-2xl p-6 mb-5 border border-[#e3d5ca]">
+        <div class="text-center mb-3"><div class="inline-block px-4 py-1 rounded-full bg-[#fee2e2] text-[#b91c1c] text-sm font-bold mb-1.5">🏠 ${ownerName} 的地產</div><p class="text-sm sm:text-base text-[#5a6b7a]">打對手語享<strong>半價 ($${Math.floor(tile.rent / 2)})</strong>，打錯付全額 $${tile.rent}</p></div>
+        <div class="text-center bg-[#eef6e4]/60 rounded-2xl p-6 mb-5 border border-[#dcead9]">
           <div class="text-7xl my-2">${tile.icon}</div>
-          <div class="text-4xl sm:text-5xl font-black text-[#4a3f35]">${tile.name}</div>
+          <div class="text-4xl sm:text-5xl font-black text-[#33424f]">${tile.name}</div>
         </div>
         <div class="grid grid-cols-2 gap-3.5">
           <button onclick="window._rentCb(true)" class="btn-3d py-4 rounded-2xl bg-[#2E9E5B] text-white font-black text-lg sm:text-xl shadow-[0_4px_0_#1e703f] cursor-pointer">✔ 打對半價</button>
@@ -1398,13 +1407,13 @@ input[type=checkbox].adm-box-cb{accent-color:#e77aa8}
     }
 
     function showTilePreview(tile) {
-      openModal(`<div class="text-center mb-5"><span class="px-3.5 py-1 rounded-full text-white text-sm font-bold" style="background:${tile.color}">${tile.category}</span><div class="text-7xl my-4">${tile.icon}</div><h3 class="text-4xl font-black text-[#4a3f35]">${tile.name}</h3><p class="text-sm sm:text-base text-[#8c7a6b] mt-3">分數：${tile.points} / 地價：$${tile.price}</p></div><button onclick="closeModal()" class="btn-3d w-full py-3.5 rounded-2xl bg-[#84a98c] text-white font-black text-lg shadow-[0_3px_0_#52796f] cursor-pointer">關閉</button>`);
+      openModal(`<div class="text-center mb-5"><span class="px-3.5 py-1 rounded-full text-white text-sm font-bold" style="background:${tile.color}">${tile.category}</span><div class="text-7xl my-4">${tile.icon}</div><h3 class="text-4xl font-black text-[#33424f]">${tile.name}</h3><p class="text-sm sm:text-base text-[#7a8a99] mt-3">分數：${tile.points} / 地價：$${tile.price}</p></div><button onclick="closeModal()" class="btn-3d w-full py-3.5 rounded-2xl bg-[#84a98c] text-white font-black text-lg shadow-[0_3px_0_#52796f] cursor-pointer">關閉</button>`);
     }
 
     function openGlossary() {
       $('glossary-content').innerHTML = TILES.filter(t => t.type === 'prop').map(t => `
-        <div class="bg-[#f5ebe0]/50 border border-[#e3d5ca] rounded-2xl p-3.5 flex items-center justify-between">
-          <div class="flex items-center gap-3"><span class="text-4xl">${t.icon}</span><div class="font-black text-xl text-[#4a3f35]">${t.name}</div></div>
+        <div class="bg-[#eef6e4]/50 border border-[#dcead9] rounded-2xl p-3.5 flex items-center justify-between">
+          <div class="flex items-center gap-3"><span class="text-4xl">${t.icon}</span><div class="font-black text-xl text-[#33424f]">${t.name}</div></div>
           <span class="text-xs font-bold text-white px-2.5 py-1 rounded-full" style="background:${t.color}">${t.category}</span>
         </div>`).join('');
       $('glossary-modal').classList.replace('hidden', 'flex');
@@ -1434,7 +1443,7 @@ input[type=checkbox].adm-box-cb{accent-color:#e77aa8}
       $('winner-subtitle').textContent = reason;
       $('scoreboard').innerHTML = ranked.map((item, idx) => `
         <div class="p-3.5 rounded-2xl border-2 flex items-center justify-between" style="border-color:${item.p.border}; background:${item.p.bg}">
-          <div class="flex items-center gap-3"><span class="font-black text-xl text-[#4a3f35]">#${idx + 1}</span><span class="text-2xl">${item.p.avatar}</span><div><div class="font-black text-base text-[#4a3f35]">${item.p.name}</div><div class="text-xs sm:text-sm text-[#7c6a58]">現金 $${item.cash} ＋ 地產 $${item.propVal}</div></div></div>
+          <div class="flex items-center gap-3"><span class="font-black text-xl text-[#33424f]">#${idx + 1}</span><span class="text-2xl">${item.p.avatar}</span><div><div class="font-black text-base text-[#33424f]">${item.p.name}</div><div class="text-xs sm:text-sm text-[#5a6b7a]">現金 $${item.cash} ＋ 地產 $${item.propVal}</div></div></div>
           <div class="text-xl font-black" style="color:${item.p.color}">$${item.total}</div>
         </div>`).join('');
       $('gameover-modal').classList.replace('hidden', 'flex');

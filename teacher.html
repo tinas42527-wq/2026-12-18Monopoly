@@ -68,35 +68,44 @@ body.locked .wrap{visibility:hidden}
 @media print{body>*{display:none!important}#teacher-print{display:block!important;color:#222;background:#fff;padding:24px;font-family:sans-serif}#teacher-print table{width:100%;border-collapse:collapse}#teacher-print th,#teacher-print td{border:1px solid #bbb;padding:7px;text-align:center}}
 </style><style>/*pastel-tidy-20261226*/
 /* ===== 清爽浪漫粉嫩整理 pastel-tidy-20261226（覆蓋層；密碼/邏輯未動） ===== */
-:root{--ink:#5b4a68;--muted:#8a7a96;--pink:#c94f7c;--line:#f0d9e8}
-body{background:linear-gradient(160deg,#fff5f8 0%,#f3efff 55%,#eaf7f0 100%);color:var(--ink)}
-::selection{background:#f9cfe0;color:#7a2f52}
-button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #f0a8c8;outline-offset:2px}
+:root{--ink:#3d4a5e;--muted:#71808f;--pink:#6b4fae;--line:#d7e6dd}
+body{background:linear-gradient(160deg,#f4f9e8 0%,#f3efff 55%,#eaf7f0 100%);color:var(--ink)}
+::selection{background:#cfe8d8;color:#3a4a7a}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #93c5e8;outline-offset:2px}
 h1{color:var(--ink)} .sub{color:var(--muted)}
-.back{background:linear-gradient(135deg,#f9b8d0,#d9c6f5);color:#6b3a5b;box-shadow:0 4px 12px rgba(240,168,200,.4)}
+.back{background:linear-gradient(135deg,#a7dcb8,#d9c6f5);color:#3d4a6e;box-shadow:0 4px 12px rgba(147,197,232,.4)}
 .card{background:rgba(255,255,255,.93);border:1px solid var(--line);border-radius:20px;box-shadow:0 12px 30px rgba(180,140,190,.18)}
-.pt{color:var(--pink)} .pl{color:#7d6a8c}
+.pt{color:var(--pink)} .pl{color:#64748b}
 select,input[type=text],input[type=number],.teacher-box textarea{background:#fff;color:var(--ink);border:1px solid #e6d2ea;border-radius:12px}
 input::placeholder,textarea::placeholder{color:#b8a6c2}
-.pbtn{background:linear-gradient(135deg,#fdeef5,#efe8fd);border:1px solid #f0c6dc;color:#9c4470;border-radius:999px}
-.pbtn:hover{background:linear-gradient(135deg,#fbdce9,#e4d7fb)}
+.pbtn{background:linear-gradient(135deg,#e8f3fb,#efe8fd);border:1px solid #cfe3f5;color:#2b6ea8;border-radius:999px}
+.pbtn:hover{background:linear-gradient(135deg,#d9ecf7,#e4d7fb)}
 .teacher-note{color:var(--muted)}
-.teacher-group{background:#fdf6fa;border:1px solid var(--line);border-left:5px solid #f0a8c8;color:var(--ink);border-radius:12px}
+.teacher-group{background:#f2f8e9;border:1px solid var(--line);border-left:5px solid #93c5e8;color:var(--ink);border-radius:12px}
 .teacher-table-wrap{border:1px solid var(--line);border-radius:12px}
-.teacher-table{color:#6b5878}
-.teacher-table th{color:#9c4470;background:#fdeef5}
-.teacher-table th,.teacher-table td{border-bottom-color:#f9ecf3}
+.teacher-table{color:#55677a}
+.teacher-table th{color:#2b6ea8;background:#e8f3fb}
+.teacher-table th,.teacher-table td{border-bottom-color:#eef6e9}
 .teacher-table td:first-child{color:var(--ink)}
 .teacher-danger{border-color:#f2b8c2!important;color:#b03a52!important;background:#fdeef0!important}
 .lockbtn{background:#fff;color:#6d4fa1;border:1px solid #ddc8f2;box-shadow:0 2px 8px rgba(180,140,190,.14)}
-#lockOverlay{background:linear-gradient(160deg,#fff5f8,#f3efff 55%,#eaf7f0)}
-.lockbox{background:rgba(255,255,255,.97);border:1px solid #f3b8d2;border-radius:24px;box-shadow:0 16px 40px rgba(180,140,190,.3)}
+#lockOverlay{background:linear-gradient(160deg,#f4f9e8,#f3efff 55%,#eaf7f0)}
+.lockbox{background:rgba(255,255,255,.97);border:1px solid #a8d8c8;border-radius:24px;box-shadow:0 16px 40px rgba(180,140,190,.3)}
 .lockbox h2{color:var(--ink)} .lockbox p{color:var(--muted)}
 .lockbox input{background:#fff;color:var(--ink);border:1px solid #e6d2ea;border-radius:12px}
-.lockbox button{background:linear-gradient(135deg,#f9b8d0,#d9c6f5);color:#5b3350;border-radius:999px;box-shadow:0 6px 16px rgba(240,168,200,.45)}
+.lockbox button{background:linear-gradient(135deg,#a7dcb8,#d9c6f5);color:#1f4d3a;border-radius:999px;box-shadow:0 6px 16px rgba(147,197,232,.45)}
 .lockbox a{color:var(--pink)} #lockErr{color:#c23a52}
 </style>
-</head><body>
+<style id="fresh-palette-20261226">/* 清新黃綠藍紫為主、粉只作小點綴（危險/答錯/小徽章） */
+body{background:linear-gradient(160deg,#fef9df 0%,#e9f6e9 34%,#e3f0fb 68%,#efeafd 100%)!important;color:#35424f}
+a[href*="portal.html"]{border-color:#bcd8c8!important;background:rgba(255,255,255,.9)!important;color:#2e7d5b!important}
+::selection{background:#cdeac0}
+.quiz-progress>div,#stuProgressBar{background:linear-gradient(90deg,#57b98a,#5b9fd4,#9b7ede)!important}
+thead th{background:#e8f3fb!important}
+.bg-rose-50,.bg-pink-50{background-color:#eef6e9!important}
+.bg-rose-100,.bg-pink-100{background-color:#dcefe0!important}
+.border-rose-200,.border-pink-200{border-color:#c4dfd0!important}
+</style></head><body>
 <div id="lockOverlay" role="dialog" aria-modal="true" aria-labelledby="lockTitle"><div class="lockbox"><div class="lic">🔒</div><h2 id="lockTitle">老師工具已鎖定</h2><p>遊戲可以自由玩；班級名單、分組與成績需要教師密碼才能查看和修改。</p><input id="lockInput" type="password" autocomplete="off" placeholder="請輸入教師密碼"><div id="lockErr">密碼不正確，請再試一次</div><button type="button" id="lockOk">解鎖</button><br><a href="./index.html">🎲 先回遊戲</a></div></div>
 <div class="wrap">
 <div class="top"><div><h1>👩‍🏫 老師工具</h1><div class="sub">班級名單・隨機分組・成績彙整（與遊戲共用資料）</div></div><button class="lockbtn" id="lockBtn" type="button" onclick="lockTeacherPage()">🔒 鎖定</button><a class="back" href="./index.html">🎲 回遊戲</a></div>
