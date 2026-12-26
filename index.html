@@ -565,6 +565,17 @@ img{max-width:100%}
 .tile .truncate{white-space:normal;overflow-wrap:anywhere;text-overflow:clip;line-height:1.2}
 
 </style>
+<style id="two-col-cards-20261226">/* 兩欄大卡 2026-12-26：圖片選項/卡片兩欄、圖滿卡寬 contain 不裁切；詳情圖適當上限 */
+
+#glossary-content{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))!important;gap:12px!important}
+#glossary-content>div{padding:14px!important;min-width:0}
+.ll-emoji{font-size:clamp(40px,9vw,64px)!important;line-height:1.15}
+@media(max-width:767px){
+ #glossary-content{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+ #glossary-content>div{padding:10px!important;flex-direction:column;align-items:flex-start!important;gap:6px}
+}
+
+</style>
 </head>
 <body class="flex flex-col min-h-screen">
 
