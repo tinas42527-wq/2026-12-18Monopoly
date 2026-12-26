@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="zh-TW"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>👩‍🏫 老師工具 — 手語大富翁</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+<!-- Firebase SDK -->
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+  import { getDatabase, ref, set, get, onValue } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+  const firebaseConfig = {
+    databaseURL: "https://word-420e5-default-rtdb.asia-southeast1.firebasedatabase.app/"
+  };
+  const app = initializeApp(firebaseConfig);
+  const db = getDatabase(app);
+
+  // 將 Firebase 工具暴露到全域，讓主程式碼可以使用
+  window._fbDb = db;
+  window._fbRef = ref;
+  window._fbSet = set;
+  window._fbGet = get;
+  window._fbOnValue = onValue;
+  window._fbReady = true;
+  // 通知主程式 Firebase 已就緒
+  document.dispatchEvent(new Event('firebaseReady'));
+</script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:linear-gradient(160deg,#17113f,#0f0c29 55%,#123524);font-family:'Nunito',sans-serif;color:#fff;min-height:100dvh;padding:18px 14px calc(28px + env(safe-area-inset-bottom))}
+.wrap{max-width:760px;margin:0 auto}
+.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+h1{font-size:clamp(26px,6vw,38px);line-height:1.15}
+.sub{color:#cfc9ff;font-size:14px;margin-top:4px}
+.back{margin-left:auto;background:#FFD700;color:#241a00;text-decoration:none;font-weight:900;border-radius:999px;padding:11px 18px;min-height:44px;display:inline-flex;align-items:center}
+.card{background:rgba(8,6,30,.88);border:1px solid rgba(255,215,0,.35);border-radius:18px;padding:16px;box-shadow:0 12px 34px rgba(0,0,0,.35)}
+.pt{font-size:20px;font-weight:900;color:#FFD700;margin-bottom:10px}
+.ps{padding:4px 0}
+.pl{font-size:13px;color:#ddd;font-weight:800;margin:12px 0 6px}
+select,input[type=text],input[type=number]{width:100%;background:#1a1640;color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:9px;padding:10px;font-size:16px;min-height:44px}
+.pbtn{background:rgba(255,215,0,.14);border:1px solid rgba(255,215,0,.55);color:#ffe98a;border-radius:10px;padding:10px 12px;font-weight:900;cursor:pointer;min-height:44px;font-family:inherit;font-size:14px}
+.pbtn:hover{background:rgba(255,215,0,.25)}
+.linkbtn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;text-align:center}
+.teacher-box textarea{width:100%;min-height:130px;resize:vertical;background:#1a1640;color:#fff;border:1px solid rgba(255,215,0,.35);border-radius:10px;padding:10px;font-family:inherit;font-size:16px;line-height:1.5}
+.teacher-row{display:flex;gap:8px;align-items:center;margin-top:8px}.teacher-row>*{min-width:0}.teacher-row select,.teacher-row input{flex:1}
+.teacher-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.teacher-note{font-size:12px;color:#bbb;line-height:1.55;margin:7px 0}
+.teacher-groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin-top:10px}
+.teacher-group{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-left:5px solid #FFD700;border-radius:10px;padding:10px;font-size:14px;color:#eee;line-height:1.6}
+.teacher-table-wrap{overflow-x:auto;margin-top:8px;border:1px solid rgba(255,255,255,.1);border-radius:10px}
+table.teacher-table{width:100%;border-collapse:collapse;min-width:560px;font-size:13px;color:#eee}
+.teacher-table th,.teacher-table td{padding:8px;text-align:center;border-bottom:1px solid rgba(255,255,255,.08);white-space:nowrap}
+.teacher-table th{color:#FFD700;background:rgba(255,215,0,.08)}
+.teacher-table td:first-child{text-align:left;font-weight:800;color:#fff}
+.teacher-danger{border-color:rgba(255,107,107,.55)!important;color:#ffaaaa!important;background:rgba(255,107,107,.08)!important}
+#teacher-print{display:none}
+@media(max-width:560px){.teacher-grid{grid-template-columns:1fr 1fr}.back{margin-left:0}}
+.lockbtn{margin-left:auto;background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:10px 16px;min-height:44px;font-weight:900;cursor:pointer;font-family:inherit}
+.top .back{margin-left:0}
+#lockOverlay{position:fixed;inset:0;z-index:99;background:linear-gradient(160deg,#17113f,#0f0c29 55%,#123524);display:flex;align-items:center;justify-content:center;padding:20px}
+#lockOverlay[hidden]{display:none}
+.lockbox{width:min(380px,100%);background:rgba(8,6,30,.92);border:1px solid rgba(255,215,0,.45);border-radius:20px;padding:26px 22px;text-align:center;box-shadow:0 16px 40px rgba(0,0,0,.45)}
+.lockbox .lic{font-size:44px}.lockbox h2{margin:8px 0 6px}.lockbox p{color:#cfc9ff;font-size:14px;line-height:1.6;margin-bottom:14px}
+.lockbox input{width:100%;background:#1a1640;color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:10px;padding:12px;font-size:16px;min-height:48px;text-align:center;margin-bottom:10px}
+.lockbox button{width:100%;background:#FFD700;color:#241a00;border:0;border-radius:10px;padding:12px;font-weight:900;font-size:16px;min-height:48px;cursor:pointer;font-family:inherit}
+.lockbox a{display:inline-block;margin-top:12px;color:#ffe98a;font-weight:800;text-decoration:none}
+#lockErr{display:none;color:#ffaaaa;font-size:13px;margin:-2px 0 10px}
+body.locked .wrap{visibility:hidden}
+@media print{body>*{display:none!important}#teacher-print{display:block!important;color:#222;background:#fff;padding:24px;font-family:sans-serif}#teacher-print table{width:100%;border-collapse:collapse}#teacher-print th,#teacher-print td{border:1px solid #bbb;padding:7px;text-align:center}}
+</style></head><body>
+<div id="lockOverlay" role="dialog" aria-modal="true" aria-labelledby="lockTitle"><div class="lockbox"><div class="lic">🔒</div><h2 id="lockTitle">老師工具已鎖定</h2><p>遊戲可以自由玩；班級名單、分組與成績需要教師密碼才能查看和修改。</p><input id="lockInput" type="password" autocomplete="off" placeholder="請輸入教師密碼"><div id="lockErr">密碼不正確，請再試一次</div><button type="button" id="lockOk">解鎖</button><br><a href="./index.html">🎲 先回遊戲</a></div></div>
+<div class="wrap">
+<div class="top"><div><h1>👩‍🏫 老師工具</h1><div class="sub">班級名單・隨機分組・成績彙整（與遊戲共用資料）</div></div><button class="lockbtn" id="lockBtn" type="button" onclick="lockTeacherPage()">🔒 鎖定</button><a class="back" href="./index.html">🎲 回遊戲</a></div>
+<div class="card">    <div class="pt" style="padding-top:10px">👩‍🏫 老師工具</div>
+    <div class="ps teacher-box">
+      <div class="pl">班級（可建立多個班級，自動保存）</div>
+      <div class="teacher-row">
+        <select id="teacher-class-sel" onchange="teacherSelectClass(this.value)" aria-label="選擇班級"></select>
+      </div>
+      <div class="teacher-row">
+        <input type="text" id="teacher-new-class" placeholder="新班級名稱，例如：三年甲班">
+        <button class="pbtn" style="width:auto;margin-top:0;padding:7px 10px" onclick="teacherAddClass()">＋新增</button>
+      </div>
+      <div class="teacher-grid">
+        <button class="pbtn" onclick="teacherRenameClass()">✏️ 改班級名</button>
+        <button class="pbtn teacher-danger" onclick="teacherDeleteClass()">🗑️ 刪除班級</button>
+      </div>
+      <div class="pl" style="margin-top:8px">雲端同步代碼（不同老師請用不同代碼）</div>
+      <div class="teacher-row">
+        <input type="text" id="teacher-sync-code" placeholder="default" onchange="teacherSetSyncCode(this.value)">
+        <button class="pbtn" style="width:auto;margin-top:0;padding:7px 10px" onclick="teacherLoadCloud(true)">☁️ 同步</button>
+      </div>
+      <p class="teacher-note" id="teacher-sync-note">名單與成績會先存在這台裝置；雲端可用時也會同步。請勿使用容易猜到的代碼。</p>
+
+      <div class="pl" style="margin-top:8px">貼上學生姓名（一行一位，或用逗號分隔）</div>
+      <textarea id="teacher-names" placeholder="王小明&#10;陳小華&#10;林小美"></textarea>
+      <div class="teacher-grid">
+        <button class="pbtn" onclick="teacherSaveRoster()">💾 保存名單</button>
+        <button class="pbtn" onclick="teacherClearScores()">↺ 清除成績</button>
+      </div>
+
+      <div class="pl" style="margin-top:10px">隨機分組</div>
+      <div class="teacher-row">
+        <select id="teacher-group-mode" onchange="teacherGroupModeChanged()">
+          <option value="count">依組數分組</option>
+          <option value="size">依每組人數</option>
+        </select>
+        <input type="number" id="teacher-group-value" min="1" max="50" value="4" style="flex:0 0 76px">
+      </div>
+      <div class="teacher-grid">
+        <button class="pbtn" onclick="teacherRandomGroups()">🎲 隨機分組</button>
+        <a class="pbtn linkbtn" href="./index.html">🎲 回遊戲開始大富翁</a>
+      </div>
+      <div id="teacher-groups" class="teacher-groups"></div>
+
+      <div class="pl" style="margin-top:10px">目前上場學生（遊戲結束自動加分）</div>
+      <select id="teacher-current-player" onchange="teacherSetCurrentPlayer(this.value)"></select>
+      <p class="teacher-note">選好上場學生後回遊戲，結束會自動加分。</p>
+      <p class="teacher-note">每局只會記錄一次；若老師提早結束，也可在遊戲面板補登目前分數。</p>
+
+      <div class="pl" style="margin-top:10px">成績彙整</div>
+      <div id="teacher-summary"></div>
+      <div class="teacher-grid" style="margin-top:6px">
+        <button class="pbtn" onclick="teacherExportCsv()">⬇️ 匯出 CSV</button>
+        <button class="pbtn" onclick="teacherPrintSummary()">🖨️ 列印／PDF</button>
+      </div>
+    </div>
+</div>
+</div>
+<script>
+const TEAM_COLORS=['#FFD700','#5B9FFF','#4BC97A','#FF6B9D','#B388FF','#FF9F45','#4DD0E1','#F06292'];
+function teamEsc(v){return String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function addLog(){}
+const game={score:0,running:false,over:false};
+function teamLocked(){return false;}
+// ══════════════ 👩‍🏫 老師工具：班級／隨機分組／個人成績 ══════════════
+// TEACHER_PURE_START
+function teacherParseNames(text) {
+  const seen = new Set(), out = [];
+  String(text || '').split(/[\n\r,，、;；\t]+/).forEach(raw => {
+    let name = raw.trim().replace(/^\d+\s*[.、)）:：-]\s*/, '').trim();
+    if (!name || /^\d+$/.test(name) || seen.has(name)) return;
+    seen.add(name); out.push(name);
+  });
+  return out.slice(0, 200);
+}
+function teacherMakeGroups(names, mode, value, randomFn) {
+  const list = Array.isArray(names) ? names.slice() : [];
+  if (!list.length) return [];
+  const rand = typeof randomFn === 'function' ? randomFn : Math.random;
+  for (let i = list.length - 1; i > 0; i--) {
+    const j = Math.floor(rand() * (i + 1));
+    [list[i], list[j]] = [list[j], list[i]];
+  }
+  let count = mode === 'size'
+    ? Math.ceil(list.length / Math.max(1, parseInt(value) || 1))
+    : Math.max(1, parseInt(value) || 1);
+  count = Math.min(list.length, Math.max(1, count));
+  const groups = Array.from({ length: count }, () => []);
+  list.forEach((name, i) => groups[i % count].push(name)); // 輪流分配，各組人數最多差 1
+  return groups;
+}
+function teacherCsvCell(v) {
+  const s = String(v == null ? '' : v);
+  return /[",\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+}
+function teacherBuildCsv(rows) {
+  return rows.map(r => r.map(teacherCsvCell).join(',')).join('\r\n');
+}
+// TEACHER_PURE_END
+
+const TEACHER_KEY = 'sf_teacher_classes_v1';
+let teacherRecorded = false;
+let teacherLastNote = '';
+let teacherSaveTimer = null;
+let teacherState = teacherLoadLocal();
+
+function teacherNewClass(name) {
+  return { id:'c' + Date.now().toString(36) + Math.random().toString(36).slice(2,7),
+    name:name || '我的班級', students:[], groups:[], scores:{}, current:'', groupMode:'count', groupValue:4 };
+}
+function teacherLoadLocal() {
+  try {
+    const d = JSON.parse(localStorage.getItem(TEACHER_KEY) || 'null');
+    if (d && Array.isArray(d.classes) && d.classes.length) {
+      d.syncCode = d.syncCode || 'default'; d.updatedAt = d.updatedAt || 0;
+      if (!d.classes.some(c => c.id === d.activeId)) d.activeId = d.classes[0].id;
+      return d;
+    }
+  } catch(e) {}
+  const c = teacherNewClass('我的班級');
+  return { classes:[c], activeId:c.id, syncCode:'default', updatedAt:0 };
+}
+function teacherClass() {
+  return teacherState.classes.find(c => c.id === teacherState.activeId) || teacherState.classes[0];
+}
+function teacherSyncKey() {
+  return String(teacherState.syncCode || 'default').trim().replace(/[.#$\[\]\/]/g, '_') || 'default';
+}
+function teacherSave(syncCloud) {
+  teacherState.updatedAt = Date.now();
+  try { localStorage.setItem(TEACHER_KEY, JSON.stringify(teacherState)); } catch(e) {}
+  if (syncCloud !== false) {
+    clearTimeout(teacherSaveTimer);
+    teacherSaveTimer = setTimeout(teacherSaveCloud, 500);
+  }
+}
+function teacherCloudPayload() {
+  return {
+    activeId: teacherState.activeId, updatedAt: teacherState.updatedAt,
+    classes: teacherState.classes.map(c => ({
+      id:c.id, name:c.name, students:c.students || [], groups:c.groups || [],
+      current:c.current || '', groupMode:c.groupMode || 'count', groupValue:c.groupValue || 4,
+      scores:Object.keys(c.scores || {}).map(name => Object.assign({ name }, c.scores[name]))
+    }))
+  };
+}
+function teacherFromCloud(d) {
+  if (!d || !Array.isArray(d.classes) || !d.classes.length) return null;
+  const classes = d.classes.map(c => {
+    const scores = {};
+    (Array.isArray(c.scores) ? c.scores : []).forEach(x => {
+      if (x && x.name) scores[x.name] = { games:x.games||0, total:x.total||0, best:x.best||0, last:x.last||0, history:Array.isArray(x.history)?x.history:[] };
+    });
+    return { id:c.id || teacherNewClass().id, name:c.name || '我的班級',
+      students:Array.isArray(c.students)?c.students:Object.values(c.students||{}), groups:(Array.isArray(c.groups)?c.groups:Object.values(c.groups||{})).map(g=>Array.isArray(g)?g:Object.values(g||{})),
+      scores, current:c.current || '', groupMode:c.groupMode || 'count', groupValue:c.groupValue || 4 };
+  });
+  return { classes, activeId:classes.some(c=>c.id===d.activeId)?d.activeId:classes[0].id,
+    syncCode:teacherState.syncCode, updatedAt:d.updatedAt || 0 };
+}
+async function teacherSaveCloud() {
+  const note = document.getElementById('teacher-sync-note');
+  if (!window._fbReady || !window._fbSet) {
+    if (note) note.textContent = '目前只存在這台裝置；雲端連線後再按「同步」。';
+    return;
+  }
+  try {
+    await window._fbSet(window._fbRef(window._fbDb, 'teacherClasses/' + teacherSyncKey()), teacherCloudPayload());
+    if (note) note.textContent = '✅ 班級、名單、分組與成績已同步到雲端（代碼：' + teacherSyncKey() + '）。';
+  } catch(e) {
+    console.warn('老師工具雲端同步失敗：', e);
+    if (note) note.textContent = '⚠️ 雲端同步失敗，資料仍保存在這台裝置。';
+  }
+}
+async function teacherLoadCloud(manual) {
+  const note = document.getElementById('teacher-sync-note');
+  if (!window._fbReady || !window._fbGet) {
+    if (manual && note) note.textContent = '⚠️ 雲端尚未連線，暫時使用這台裝置的資料。';
+    return;
+  }
+  try {
+    const snap = await window._fbGet(window._fbRef(window._fbDb, 'teacherClasses/' + teacherSyncKey()));
+    if (!snap.exists()) { await teacherSaveCloud(); return; }
+    const cloud = teacherFromCloud(snap.val());
+    if (cloud && cloud.updatedAt > (teacherState.updatedAt || 0)) {
+      teacherState = cloud;
+      try { localStorage.setItem(TEACHER_KEY, JSON.stringify(teacherState)); } catch(e) {}
+      teacherRender();
+      if (note) note.textContent = '✅ 已載入雲端班級資料（代碼：' + teacherSyncKey() + '）。';
+    } else {
+      await teacherSaveCloud();
+    }
+  } catch(e) {
+    console.warn('老師工具雲端載入失敗：', e);
+    if (note) note.textContent = '⚠️ 雲端載入失敗，繼續使用這台裝置的資料。';
+  }
+}
+function teacherSetSyncCode(v) {
+  teacherState.syncCode = String(v || 'default').trim() || 'default';
+  teacherState.updatedAt = 0; // 切換代碼時優先讀取該代碼的雲端資料
+  try { localStorage.setItem(TEACHER_KEY, JSON.stringify(teacherState)); } catch(e) {}
+  teacherLoadCloud(true);
+}
+function teacherGroupOf(c, name) {
+  const i = (c.groups || []).findIndex(g => Array.isArray(g) && g.includes(name));
+  return i >= 0 ? '第' + (i + 1) + '組' : '未分組';
+}
+function teacherSummaryRows(c) {
+  return (c.students || []).map(name => {
+    const x = (c.scores || {})[name] || { games:0,total:0,best:0,last:0 };
+    return { name, group:teacherGroupOf(c,name), games:x.games||0, total:x.total||0,
+      avg:x.games ? Math.round((x.total/x.games)*10)/10 : 0, best:x.best||0, last:x.last||0 };
+  }).sort((a,b) => b.total-a.total || b.best-a.best || a.name.localeCompare(b.name,'zh-Hant'));
+}
+function teacherRender() {
+  const c = teacherClass(); if (!c) return;
+  const sel = document.getElementById('teacher-class-sel');
+  if (!sel) return;
+  sel.innerHTML = teacherState.classes.map(x =>
+    `<option value="${teamEsc(x.id)}" ${x.id===c.id?'selected':''}>${teamEsc(x.name)}（${(x.students||[]).length} 人）</option>`).join('');
+  const syncInp=document.getElementById('teacher-sync-code'); if(document.activeElement!==syncInp) syncInp.value = teacherState.syncCode || 'default';
+  const namesInp=document.getElementById('teacher-names'); if(document.activeElement!==namesInp) namesInp.value = (c.students || []).join('\n');
+  document.getElementById('teacher-group-mode').value = c.groupMode || 'count';
+  document.getElementById('teacher-group-value').value = c.groupValue || 4;
+  const groupsEl = document.getElementById('teacher-groups');
+  groupsEl.innerHTML = (c.groups && c.groups.length)
+    ? c.groups.map((g,i)=>`<div class="teacher-group" style="border-left-color:${TEAM_COLORS[i%8]}"><b>第${i+1}組（${g.length} 人）</b><br>${g.map(teamEsc).join('、')}</div>`).join('')
+    : '<p class="teacher-note">尚未分組。保存名單後按「隨機分組」。</p>';
+  const player = document.getElementById('teacher-current-player');
+  player.innerHTML = '<option value="">未指定學生</option>' + (c.students || []).map(name =>
+    `<option value="${teamEsc(name)}" ${name===c.current?'selected':''}>${teamEsc(name)}（${teacherGroupOf(c,name)}）</option>`).join('');
+  const rows = teacherSummaryRows(c);
+  document.getElementById('teacher-summary').innerHTML = rows.length
+    ? `<div class="teacher-table-wrap"><table class="teacher-table"><tr><th>學生</th><th>組別</th><th>局數</th><th>總分</th><th>平均</th><th>最高</th><th>最近</th></tr>${
+        rows.map(r=>`<tr><td>${teamEsc(r.name)}</td><td>${r.group}</td><td>${r.games}</td><td><b>${r.total}</b></td><td>${r.avg}</td><td>${r.best}</td><td>${r.last}</td></tr>`).join('')
+      }</table></div>`
+    : '<p class="teacher-note">尚無學生名單。</p>';
+}
+function teacherSelectClass(id) { teacherState.activeId = id; teacherSave(); teacherRender(); }
+function teacherAddClass() {
+  const inp = document.getElementById('teacher-new-class');
+  const name = inp.value.trim() || ('班級 ' + (teacherState.classes.length + 1));
+  const c = teacherNewClass(name);
+  teacherState.classes.push(c); teacherState.activeId = c.id; inp.value = '';
+  teacherSave(); teacherRender(); addLog('sys', '👩‍🏫 已新增班級：' + name);
+}
+function teacherRenameClass() {
+  const c = teacherClass(), inp = document.getElementById('teacher-new-class');
+  const name = inp.value.trim();
+  if (!name) { alert('請先在上方輸入新的班級名稱。'); inp.focus(); return; }
+  c.name = name; inp.value = ''; teacherSave(); teacherRender();
+}
+function teacherDeleteClass() {
+  const c = teacherClass();
+  if (!confirm('確定刪除「' + c.name + '」的名單、分組與成績嗎？')) return;
+  teacherState.classes = teacherState.classes.filter(x => x.id !== c.id);
+  if (!teacherState.classes.length) teacherState.classes = [teacherNewClass('我的班級')];
+  teacherState.activeId = teacherState.classes[0].id;
+  teacherSave(); teacherRender();
+}
+function teacherSaveRoster() {
+  const c = teacherClass();
+  const names = teacherParseNames(document.getElementById('teacher-names').value);
+  c.students = names;
+  c.groups = (c.groups || []).map(g => g.filter(n => names.includes(n))).filter(g => g.length);
+  Object.keys(c.scores || {}).forEach(n => { if (!names.includes(n)) delete c.scores[n]; });
+  if (!names.includes(c.current)) c.current = '';
+  teacherSave(); teacherRender();
+  addLog('sys', `👩‍🏫 ${c.name} 已保存 ${names.length} 位學生`);
+}
+function teacherGroupModeChanged() {
+  const c = teacherClass();
+  c.groupMode = document.getElementById('teacher-group-mode').value;
+  c.groupValue = Math.max(1, parseInt(document.getElementById('teacher-group-value').value) || 1);
+  teacherSave();
+}
+function teacherRandomGroups() {
+  const c = teacherClass();
+  // 若老師剛貼上但還沒按保存，先用文字框內容，避免漏掉
+  const typed = teacherParseNames(document.getElementById('teacher-names').value);
+  if (typed.join('\n') !== (c.students || []).join('\n')) { c.students = typed; }
+  if (!c.students.length) { alert('請先貼上學生姓名。'); return; }
+  teacherGroupModeChanged();
+  c.groups = teacherMakeGroups(c.students, c.groupMode, c.groupValue);
+  teacherSave(); teacherRender();
+  addLog('sys', `🎲 ${c.name} 已隨機分成 ${c.groups.length} 組`);
+}
+function teacherSetCurrentPlayer(name) {
+  teacherClass().current = name || ''; teacherSave();
+  if (name) addLog('sys', '👤 目前上場學生：' + name);
+}
+function recordTeacherScore(manual) {
+  if (teacherRecorded) { if (manual) alert('這一局已經記錄過了，不會重複加分。'); return false; }
+  const c = teacherClass();
+  if (!c || !c.current || !(c.students || []).includes(c.current)) {
+    if (manual) alert('請先選擇目前上場學生。');
+    return false;
+  }
+  const score = Math.max(0, game.score || 0);
+  const x = c.scores[c.current] || { games:0,total:0,best:0,last:0,history:[] };
+  x.games++; x.total += score; x.best = Math.max(x.best || 0, score); x.last = score;
+  x.history = Array.isArray(x.history) ? x.history : [];
+  x.history.push({ score, at:Date.now() });
+  if (x.history.length > 50) x.history = x.history.slice(-50);
+  c.scores[c.current] = x;
+  teacherRecorded = true;
+  teacherLastNote = `👤 已把本局 ${score} 分記錄給 ${teamEsc(c.current)}（累計 ${x.total} 分）`;
+  teacherSave(); teacherRender();
+  addLog('end', `👤 ${c.current} 本局 ${score} 分，累計 ${x.total} 分`);
+  return true;
+}
+function teacherManualRecord() {
+  if (!game.running && !game.over && !(game.score>0)) { alert('遊戲尚未開始，還沒有分數可記錄。'); return; }
+  recordTeacherScore(true);
+}
+function teacherClearScores() {
+  const c = teacherClass();
+  if (!confirm('確定清除「' + c.name + '」所有學生成績嗎？名單與分組會保留。')) return;
+  c.scores = {}; teacherSave(); teacherRender();
+}
+function teacherExportCsv() {
+  const c = teacherClass(), rows = teacherSummaryRows(c);
+  if (!rows.length) { alert('尚無學生名單可匯出。'); return; }
+  const data = [['班級','組別','學生姓名','局數','總分','平均分','最高分','最近一局']]
+    .concat(rows.map(r => [c.name,r.group,r.name,r.games,r.total,r.avg,r.best,r.last]));
+  const blob = new Blob(['\ufeff' + teacherBuildCsv(data)], { type:'text/csv;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = c.name.replace(/[\\/:*?"<>|]/g,'_') + '_手語大富翁成績.csv';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+function teacherPrintSummary() {
+  const c = teacherClass(), rows = teacherSummaryRows(c);
+  if (!rows.length) { alert('尚無學生名單可列印。'); return; }
+  let el = document.getElementById('teacher-print');
+  if (!el) { el = document.createElement('div'); el.id = 'teacher-print'; document.body.appendChild(el); }
+  el.innerHTML = `<h1>🎲 手語大富翁成績彙整</h1><p>${teamEsc(c.name)}・${new Date().toLocaleString('zh-TW')}</p>
+    <table><tr><th>組別</th><th>學生姓名</th><th>局數</th><th>總分</th><th>平均分</th><th>最高分</th><th>最近一局</th></tr>
+    ${rows.map(r=>`<tr><td>${r.group}</td><td>${teamEsc(r.name)}</td><td>${r.games}</td><td>${r.total}</td><td>${r.avg}</td><td>${r.best}</td><td>${r.last}</td></tr>`).join('')}
+    </table>`;
+  window.print(); // 列印視窗可另存為 PDF
+}
+function initTeacherTools() {
+  teacherRender();
+  if (window._fbReady) teacherLoadCloud(false);
+  else document.addEventListener('firebaseReady', () => teacherLoadCloud(false), { once:true });
+}
+
+initTeacherTools();
+window.addEventListener('pageshow',()=>{teacherState=teacherLoadLocal();teacherRender();});
+</script><script>
+(function(){
+ var KEY="tsl-teacher-mode";
+ function hash(str){var h=2166136261,t="tsl-teacher:"+str;for(var i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,16777619)>>>0}return h}
+ function unlocked(){try{return sessionStorage.getItem(KEY)==="1"}catch(e){return false}}
+ function apply(){var u=unlocked();document.body.classList.toggle("locked",!u);document.getElementById("lockOverlay").hidden=u;if(!u)setTimeout(function(){document.getElementById("lockInput").focus()},60)}
+ function submit(){var v=document.getElementById("lockInput").value.trim();
+  if(hash(v)===1318609527){try{sessionStorage.setItem(KEY,"1")}catch(e){}document.getElementById("lockErr").style.display="none";document.getElementById("lockInput").value="";apply()}
+  else{document.getElementById("lockErr").style.display="block";document.getElementById("lockInput").value="";document.getElementById("lockInput").focus()}}
+ window.lockTeacherPage=function(){try{sessionStorage.removeItem(KEY)}catch(e){}apply()};
+ document.getElementById("lockOk").addEventListener("click",submit);
+ document.getElementById("lockInput").addEventListener("keydown",function(e){if(e.key==="Enter")submit()});
+ apply();
+})();
+</script>
+</body></html>
