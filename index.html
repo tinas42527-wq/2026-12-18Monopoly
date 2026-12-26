@@ -219,12 +219,29 @@
 
     /* 開局清爽版面 */
     #start-screen{padding:max(10px,env(safe-area-inset-top)) 10px max(10px,env(safe-area-inset-bottom))}
-    .start-card{width:100%;max-width:640px;padding:20px 16px 16px}
+    .start-card{width:100%;max-width:760px;padding:20px 16px 16px}
     .start-title{text-wrap:balance;line-height:1.18;font-size:clamp(27px,7.4vw,38px)}
     .start-sub{text-wrap:balance}
     .start-section{margin-bottom:12px}
-    .pc-btn,.vt-btn,.mr-btn{white-space:nowrap;min-height:42px}
-    .vt-btn{line-height:1.25}
+    /* 選項群組：等寬等高置中 */
+    .option-grid{display:grid;width:100%;align-items:stretch}
+    .pc-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+    .vt-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+    .mr-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+    .start-card .pc-btn,.start-card .vt-btn,.start-card .mr-btn{
+      width:100%;min-width:0;margin:0;padding:0 2px;white-space:nowrap;
+      display:flex;flex-direction:column;align-items:center;justify-content:center;
+      text-align:center;line-height:1.25;border-radius:12px}
+    .start-card .pc-btn,.start-card .mr-btn{height:44px;min-height:44px;font-size:14px}
+    .start-card .vt-btn{height:56px;min-height:56px;font-size:13px;gap:1px}
+    .start-card .vt-btn span{font-size:10px;line-height:1.2;white-space:nowrap}
+    .option-title{margin-bottom:10px}
+    @media(max-width:760px){
+      .start-card{padding:18px 10px 14px}
+      .pc-grid,.mr-grid{gap:7px}
+      .vt-grid{gap:5px}
+      .start-card .vt-btn span{font-size:clamp(9px,2.55vw,10px)}
+    }
     .start-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
     .start-actions a,.start-actions button{min-height:46px;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;text-decoration:none}
     @media(max-width:760px){
@@ -257,9 +274,9 @@
       </div>
 
       <div class="start-section bg-[#f5ebe0]/60 rounded-2xl p-4 border border-[#e3d5ca]">
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-          <div class="font-black text-base text-[#4a3f35] flex items-center gap-1.5"><span>👥</span> 比賽人數與角色</div>
-          <div class="flex gap-2">
+        <div class="mb-3">
+          <div class="option-title font-black text-base text-[#4a3f35] flex items-center gap-1.5"><span>👥</span> 比賽人數與角色</div>
+          <div class="option-grid pc-grid">
             <button onclick="setPlayerCount(1)" id="pc-btn-1" class="pc-btn btn-3d px-3.5 py-1.5 rounded-xl text-sm font-bold border-2 cursor-pointer">1人</button>
             <button onclick="setPlayerCount(2)" id="pc-btn-2" class="pc-btn btn-3d px-3.5 py-1.5 rounded-xl text-sm font-bold border-2 cursor-pointer">2人</button>
             <button onclick="setPlayerCount(3)" id="pc-btn-3" class="pc-btn btn-3d px-3.5 py-1.5 rounded-xl text-sm font-bold border-2 cursor-pointer">3人</button>
@@ -274,8 +291,8 @@
 
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
         <div class="bg-[#f5ebe0]/60 rounded-2xl p-4 border border-[#e3d5ca]">
-          <div class="font-black text-base text-[#4a3f35] mb-2">📚 詞彙數量 (棋盤格數)</div>
-          <div class="grid grid-cols-5 gap-1.5 sm:gap-2">
+          <div class="option-title font-black text-base text-[#4a3f35]">📚 詞彙數量 (棋盤格數)</div>
+          <div class="option-grid vt-grid">
             <button onclick="setVocabTarget(8)" id="vt-btn-8" class="vt-btn btn-3d py-2.5 px-1 rounded-xl text-xs font-bold border-2 cursor-pointer text-center">8詞<br><span class="text-[10px] font-normal">12格快玩</span></button>
             <button onclick="setVocabTarget(12)" id="vt-btn-12" class="vt-btn btn-3d py-2.5 px-1 rounded-xl text-xs font-bold border-2 cursor-pointer text-center">12詞<br><span class="text-[10px] font-normal">16格標準</span></button>
             <button onclick="setVocabTarget(16)" id="vt-btn-16" class="vt-btn btn-3d py-2.5 px-1 rounded-xl text-xs font-bold border-2 cursor-pointer text-center">16詞<br><span class="text-[10px] font-normal">20格完整</span></button>
@@ -286,8 +303,8 @@
         </div>
 
         <div class="bg-[#f5ebe0]/60 rounded-2xl p-4 border border-[#e3d5ca]">
-          <div class="font-black text-base text-[#4a3f35] mb-2">⏱ 比賽回合數</div>
-          <div class="grid grid-cols-3 gap-2">
+          <div class="option-title font-black text-base text-[#4a3f35]">⏱ 比賽回合數</div>
+          <div class="option-grid mr-grid">
             <button onclick="setMaxRounds(10)" id="mr-btn-10" class="mr-btn btn-3d py-3 rounded-xl text-sm font-bold border-2 cursor-pointer">10 回合</button>
             <button onclick="setMaxRounds(15)" id="mr-btn-15" class="mr-btn btn-3d py-3 rounded-xl text-sm font-bold border-2 cursor-pointer">15 回合</button>
             <button onclick="setMaxRounds(20)" id="mr-btn-20" class="mr-btn btn-3d py-3 rounded-xl text-sm font-bold border-2 cursor-pointer">20 回合</button>
