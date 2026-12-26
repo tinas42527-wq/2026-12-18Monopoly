@@ -219,10 +219,10 @@
 
     /* 開局清爽版面 */
     #start-screen{padding:max(10px,env(safe-area-inset-top)) 10px max(10px,env(safe-area-inset-bottom))}
-    .start-card{width:100%;max-width:760px;padding:14px 14px 12px}
+    .start-card{width:100%;max-width:760px;padding:10px 12px 9px}
     .start-title{text-wrap:balance;line-height:1.12;font-size:clamp(25px,6.8vw,34px)}
     .start-sub{text-wrap:balance}
-    .start-section{margin-bottom:9px}
+    .start-section{margin-bottom:7px}
     /* 選項群組：等寬等高置中 */
     .option-grid{display:grid;width:100%;align-items:stretch}
     .pc-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
@@ -232,18 +232,18 @@
       width:100%;min-width:0;margin:0;padding:0 2px;white-space:nowrap;
       display:flex;flex-direction:column;align-items:center;justify-content:center;
       text-align:center;line-height:1.25;border-radius:12px}
-    .start-card .pc-btn,.start-card .mr-btn{height:40px;min-height:40px;font-size:14px}
-    .start-card .vt-btn{height:50px;min-height:50px;font-size:13px;gap:0}
+    .start-card .pc-btn,.start-card .mr-btn{height:32px;min-height:32px;font-size:14px}
+    .start-card .vt-btn{height:42px;min-height:42px;font-size:13px;gap:0}
     .start-card .vt-btn span{font-size:10px;line-height:1.2;white-space:nowrap}
-    .option-title{margin-bottom:7px}
+    .option-title{margin-bottom:5px}
     @media(max-width:760px){
-      .start-card{padding:12px 10px 10px}
+      .start-card{padding:9px 9px 8px}
       .pc-grid,.mr-grid{gap:7px}
       .vt-grid{gap:5px}
       .start-card .vt-btn span{font-size:clamp(9px,2.55vw,10px)}
     }
-    .start-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:9px}
-    .start-actions a,.start-actions button{min-height:42px;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;text-decoration:none}
+    .start-actions{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:7px}
+    .start-actions a,.start-actions button{min-height:36px;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;text-decoration:none}
     @media(max-width:760px){
       .start-card{border-width:3px;border-radius:24px}
       #player-config-list{gap:8px}
@@ -273,8 +273,8 @@
         <p class="start-sub text-sm sm:text-base text-[#7c6a58] mt-1">與手語翻牌共用雲端詞彙庫</p>
       </div>
 
-      <div class="start-section bg-[#f5ebe0]/60 rounded-2xl p-3 border border-[#e3d5ca]">
-        <div class="mb-2.5">
+      <div class="start-section bg-[#f5ebe0]/60 rounded-2xl p-2.5 border border-[#e3d5ca]">
+        <div class="mb-2">
           <div class="option-title font-black text-base text-[#4a3f35] flex items-center gap-1.5"><span>👥</span> 比賽人數與角色</div>
           <div class="option-grid pc-grid">
             <button onclick="setPlayerCount(1)" id="pc-btn-1" class="pc-btn btn-3d px-3.5 py-1.5 rounded-xl text-sm font-bold border-2 cursor-pointer">1人</button>
@@ -286,11 +286,11 @@
         <div id="one-player-hint" class="hidden text-xs sm:text-sm bg-[#fef3c7] text-[#92400e] px-3 py-1.5 rounded-xl mb-2.5 font-bold">
           💡 單人模式已自動搭配 1 位電腦 AI 對手，讓比賽更有趣！
         </div>
-        <div id="player-config-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+        <div id="player-config-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-        <div class="bg-[#f5ebe0]/60 rounded-2xl p-3 border border-[#e3d5ca]">
+        <div class="bg-[#f5ebe0]/60 rounded-2xl p-2.5 border border-[#e3d5ca]">
           <div class="option-title font-black text-base text-[#4a3f35]">📚 詞彙數量 (棋盤格數)</div>
           <div class="option-grid vt-grid">
             <button onclick="setVocabTarget(8)" id="vt-btn-8" class="vt-btn btn-3d py-2.5 px-1 rounded-xl text-xs font-bold border-2 cursor-pointer text-center">8詞<br><span class="text-[10px] font-normal">12格快玩</span></button>
@@ -302,7 +302,7 @@
           <div class="mt-2 text-center text-sm text-[#7c6a58]">可用詞彙：<strong id="enabled-vocab-count" class="text-[#52796f] text-base">0</strong> 個</div>
         </div>
 
-        <div class="bg-[#f5ebe0]/60 rounded-2xl p-3 border border-[#e3d5ca]">
+        <div class="bg-[#f5ebe0]/60 rounded-2xl p-2.5 border border-[#e3d5ca]">
           <div class="option-title font-black text-base text-[#4a3f35]">⏱ 比賽回合數</div>
           <div class="option-grid mr-grid">
             <button onclick="setMaxRounds(10)" id="mr-btn-10" class="mr-btn btn-3d py-3 rounded-xl text-sm font-bold border-2 cursor-pointer">10 回合</button>
@@ -317,7 +317,7 @@
         <a href="./teacher.html" class="btn-3d teacher-btn px-3 rounded-2xl font-black text-sm sm:text-base shadow cursor-pointer">👩‍🏫 老師工具</a>
         <button onclick="openAdminPage()" class="btn-3d px-3 rounded-2xl bg-[#1a1640] border-2 border-[#FFD700] text-[#FFD700] font-black text-sm sm:text-base shadow-[0_4px_0_#0a0828] cursor-pointer">⚙️ 詞彙後台</button>
       </div>
-      <button onclick="startGame()" class="btn-3d w-full mt-2.5 py-2.5 rounded-2xl bg-gradient-to-r from-[#84a98c] to-[#52796f] text-white font-black text-lg shadow-[0_5px_0_#354f52] hover:brightness-105 cursor-pointer">開始遊戲 🚀</button>
+      <button onclick="startGame()" class="btn-3d w-full mt-2 py-2 rounded-2xl bg-gradient-to-r from-[#84a98c] to-[#52796f] text-white font-black text-lg shadow-[0_5px_0_#354f52] hover:brightness-105 cursor-pointer">開始遊戲 🚀</button>
     </div>
   </div>
 
@@ -965,11 +965,11 @@
       $('player-config-list').innerHTML = Array.from({ length: displayCount }, (_, i) => {
         const cfg = playerConfigs[i], av = AVATAR_PRESETS[cfg.avatarIdx], isAutoAI = (selectedPlayerCount === 1 && i === 1);
         return `
-          <div class="p-2.5 rounded-2xl border-2 flex items-center gap-2.5" style="border-color:${av.border}; background:${av.bg}">
-            <button onclick="cycleAvatar(${i})" class="w-10 h-10 rounded-full text-xl border-2 border-white shadow flex items-center justify-center shrink-0 cursor-pointer" style="background:${av.color}">${av.emoji}</button>
+          <div class="p-2 rounded-2xl border-2 flex items-center gap-2" style="border-color:${av.border}; background:${av.bg}">
+            <button onclick="cycleAvatar(${i})" class="w-9 h-9 rounded-full text-lg border-2 border-white shadow flex items-center justify-center shrink-0 cursor-pointer" style="background:${av.color}">${av.emoji}</button>
             <div class="flex-1 min-w-0">
               <input type="text" value="${isAutoAI ? '電腦 AI' : cfg.name}" onchange="playerConfigs[${i}].name = this.value"
-                class="w-full bg-white/80 rounded-lg px-2.5 py-0.5 text-sm font-black text-[#4a3f35] border border-[#e3d5ca] focus:outline-none mb-1" />
+                class="w-full bg-white/80 rounded-lg px-2 py-0 text-sm font-black text-[#4a3f35] border border-[#e3d5ca] focus:outline-none mb-0.5" />
               <div class="flex items-center justify-between text-xs">
                 <span class="font-bold text-[#7c6a58]">${av.label}</span>
                 <button onclick="togglePlayerAI(${i})" ${isAutoAI ? 'disabled' : ''}
