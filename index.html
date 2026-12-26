@@ -219,10 +219,10 @@
 
     /* 開局清爽版面 */
     #start-screen{padding:max(10px,env(safe-area-inset-top)) 10px max(10px,env(safe-area-inset-bottom))}
-    .start-card{width:100%;max-width:760px;padding:20px 16px 16px}
-    .start-title{text-wrap:balance;line-height:1.18;font-size:clamp(27px,7.4vw,38px)}
+    .start-card{width:100%;max-width:760px;padding:14px 14px 12px}
+    .start-title{text-wrap:balance;line-height:1.12;font-size:clamp(25px,6.8vw,34px)}
     .start-sub{text-wrap:balance}
-    .start-section{margin-bottom:12px}
+    .start-section{margin-bottom:9px}
     /* 選項群組：等寬等高置中 */
     .option-grid{display:grid;width:100%;align-items:stretch}
     .pc-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
@@ -232,21 +232,21 @@
       width:100%;min-width:0;margin:0;padding:0 2px;white-space:nowrap;
       display:flex;flex-direction:column;align-items:center;justify-content:center;
       text-align:center;line-height:1.25;border-radius:12px}
-    .start-card .pc-btn,.start-card .mr-btn{height:44px;min-height:44px;font-size:14px}
-    .start-card .vt-btn{height:56px;min-height:56px;font-size:13px;gap:1px}
+    .start-card .pc-btn,.start-card .mr-btn{height:40px;min-height:40px;font-size:14px}
+    .start-card .vt-btn{height:50px;min-height:50px;font-size:13px;gap:0}
     .start-card .vt-btn span{font-size:10px;line-height:1.2;white-space:nowrap}
-    .option-title{margin-bottom:10px}
+    .option-title{margin-bottom:7px}
     @media(max-width:760px){
-      .start-card{padding:18px 10px 14px}
+      .start-card{padding:12px 10px 10px}
       .pc-grid,.mr-grid{gap:7px}
       .vt-grid{gap:5px}
       .start-card .vt-btn span{font-size:clamp(9px,2.55vw,10px)}
     }
-    .start-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
-    .start-actions a,.start-actions button{min-height:46px;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;text-decoration:none}
+    .start-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:9px}
+    .start-actions a,.start-actions button{min-height:42px;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;text-decoration:none}
     @media(max-width:760px){
       .start-card{border-width:3px;border-radius:24px}
-      #player-config-list{gap:10px}
+      #player-config-list{gap:8px}
       .admin-title{font-size:20px;line-height:1.3}
       .admin-header{gap:10px}
       #teacher-bar{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
@@ -265,16 +265,16 @@
   <!-- ==================== 開局設定畫面 ==================== -->
   <div id="start-screen" class="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-[#fdf6ec]/96 backdrop-blur-sm overflow-y-auto">
     <div class="start-card bg-[#fffdf9] border-4 border-[#e3d5ca] rounded-3xl shadow-2xl my-auto max-h-[96dvh] overflow-y-auto">
-      <div class="text-center mb-4">
-        <div class="inline-flex items-center gap-1.5 bg-[#fef3c7] text-[#b45309] px-4 py-1.5 rounded-full text-sm font-bold mb-2">
+      <div class="text-center mb-3">
+        <div class="inline-flex items-center gap-1.5 bg-[#fef3c7] text-[#b45309] px-3.5 py-1 rounded-full text-sm font-bold mb-1.5">
           <span>🤟</span> 台灣手語 × 雲端共用詞彙庫
         </div>
         <h1 class="start-title font-black text-[#4a3f35] tracking-tight">台灣手語<br class="sm:hidden">互動式大富翁</h1>
-        <p class="start-sub text-sm sm:text-base text-[#7c6a58] mt-2">與手語翻牌共用雲端詞彙庫</p>
+        <p class="start-sub text-sm sm:text-base text-[#7c6a58] mt-1">與手語翻牌共用雲端詞彙庫</p>
       </div>
 
-      <div class="start-section bg-[#f5ebe0]/60 rounded-2xl p-4 border border-[#e3d5ca]">
-        <div class="mb-3">
+      <div class="start-section bg-[#f5ebe0]/60 rounded-2xl p-3 border border-[#e3d5ca]">
+        <div class="mb-2.5">
           <div class="option-title font-black text-base text-[#4a3f35] flex items-center gap-1.5"><span>👥</span> 比賽人數與角色</div>
           <div class="option-grid pc-grid">
             <button onclick="setPlayerCount(1)" id="pc-btn-1" class="pc-btn btn-3d px-3.5 py-1.5 rounded-xl text-sm font-bold border-2 cursor-pointer">1人</button>
@@ -283,14 +283,14 @@
             <button onclick="setPlayerCount(4)" id="pc-btn-4" class="pc-btn btn-3d px-3.5 py-1.5 rounded-xl text-sm font-bold border-2 cursor-pointer">4人</button>
           </div>
         </div>
-        <div id="one-player-hint" class="hidden text-xs sm:text-sm bg-[#fef3c7] text-[#92400e] px-3 py-2 rounded-xl mb-3 font-bold">
+        <div id="one-player-hint" class="hidden text-xs sm:text-sm bg-[#fef3c7] text-[#92400e] px-3 py-1.5 rounded-xl mb-2.5 font-bold">
           💡 單人模式已自動搭配 1 位電腦 AI 對手，讓比賽更有趣！
         </div>
-        <div id="player-config-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+        <div id="player-config-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
       </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-        <div class="bg-[#f5ebe0]/60 rounded-2xl p-4 border border-[#e3d5ca]">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+        <div class="bg-[#f5ebe0]/60 rounded-2xl p-3 border border-[#e3d5ca]">
           <div class="option-title font-black text-base text-[#4a3f35]">📚 詞彙數量 (棋盤格數)</div>
           <div class="option-grid vt-grid">
             <button onclick="setVocabTarget(8)" id="vt-btn-8" class="vt-btn btn-3d py-2.5 px-1 rounded-xl text-xs font-bold border-2 cursor-pointer text-center">8詞<br><span class="text-[10px] font-normal">12格快玩</span></button>
@@ -299,17 +299,17 @@
             <button onclick="setVocabTarget(20)" id="vt-btn-20" class="vt-btn btn-3d py-2.5 px-1 rounded-xl text-xs font-bold border-2 cursor-pointer text-center">20詞<br><span class="text-[10px] font-normal">24格進階</span></button>
             <button onclick="setVocabTarget(24)" id="vt-btn-24" class="vt-btn btn-3d py-2.5 px-1 rounded-xl text-xs font-bold border-2 cursor-pointer text-center">24詞<br><span class="text-[10px] font-normal">28格挑戰</span></button>
           </div>
-          <div class="mt-3 text-center text-sm text-[#7c6a58]">可用詞彙：<strong id="enabled-vocab-count" class="text-[#52796f] text-base">0</strong> 個</div>
+          <div class="mt-2 text-center text-sm text-[#7c6a58]">可用詞彙：<strong id="enabled-vocab-count" class="text-[#52796f] text-base">0</strong> 個</div>
         </div>
 
-        <div class="bg-[#f5ebe0]/60 rounded-2xl p-4 border border-[#e3d5ca]">
+        <div class="bg-[#f5ebe0]/60 rounded-2xl p-3 border border-[#e3d5ca]">
           <div class="option-title font-black text-base text-[#4a3f35]">⏱ 比賽回合數</div>
           <div class="option-grid mr-grid">
             <button onclick="setMaxRounds(10)" id="mr-btn-10" class="mr-btn btn-3d py-3 rounded-xl text-sm font-bold border-2 cursor-pointer">10 回合</button>
             <button onclick="setMaxRounds(15)" id="mr-btn-15" class="mr-btn btn-3d py-3 rounded-xl text-sm font-bold border-2 cursor-pointer">15 回合</button>
             <button onclick="setMaxRounds(20)" id="mr-btn-20" class="mr-btn btn-3d py-3 rounded-xl text-sm font-bold border-2 cursor-pointer">20 回合</button>
           </div>
-          <div class="mt-3 text-xs sm:text-sm text-[#7c6a58]">達指定回合或有人破產即結算總資產。</div>
+          <div class="mt-2 text-xs sm:text-sm text-[#7c6a58]">達指定回合或有人破產即結算總資產。</div>
         </div>
       </div>
 
@@ -317,7 +317,7 @@
         <a href="./teacher.html" class="btn-3d teacher-btn px-3 rounded-2xl font-black text-sm sm:text-base shadow cursor-pointer">👩‍🏫 老師工具</a>
         <button onclick="openAdminPage()" class="btn-3d px-3 rounded-2xl bg-[#1a1640] border-2 border-[#FFD700] text-[#FFD700] font-black text-sm sm:text-base shadow-[0_4px_0_#0a0828] cursor-pointer">⚙️ 詞彙後台</button>
       </div>
-      <button onclick="startGame()" class="btn-3d w-full mt-3 py-3.5 rounded-2xl bg-gradient-to-r from-[#84a98c] to-[#52796f] text-white font-black text-xl shadow-[0_5px_0_#354f52] hover:brightness-105 cursor-pointer">開始遊戲 🚀</button>
+      <button onclick="startGame()" class="btn-3d w-full mt-2.5 py-2.5 rounded-2xl bg-gradient-to-r from-[#84a98c] to-[#52796f] text-white font-black text-lg shadow-[0_5px_0_#354f52] hover:brightness-105 cursor-pointer">開始遊戲 🚀</button>
     </div>
   </div>
 
@@ -965,11 +965,11 @@
       $('player-config-list').innerHTML = Array.from({ length: displayCount }, (_, i) => {
         const cfg = playerConfigs[i], av = AVATAR_PRESETS[cfg.avatarIdx], isAutoAI = (selectedPlayerCount === 1 && i === 1);
         return `
-          <div class="p-3 rounded-2xl border-2 flex items-center gap-2.5" style="border-color:${av.border}; background:${av.bg}">
-            <button onclick="cycleAvatar(${i})" class="w-12 h-12 rounded-full text-2xl border-2 border-white shadow flex items-center justify-center shrink-0 cursor-pointer" style="background:${av.color}">${av.emoji}</button>
+          <div class="p-2.5 rounded-2xl border-2 flex items-center gap-2.5" style="border-color:${av.border}; background:${av.bg}">
+            <button onclick="cycleAvatar(${i})" class="w-10 h-10 rounded-full text-xl border-2 border-white shadow flex items-center justify-center shrink-0 cursor-pointer" style="background:${av.color}">${av.emoji}</button>
             <div class="flex-1 min-w-0">
               <input type="text" value="${isAutoAI ? '電腦 AI' : cfg.name}" onchange="playerConfigs[${i}].name = this.value"
-                class="w-full bg-white/80 rounded-lg px-2.5 py-1 text-sm font-black text-[#4a3f35] border border-[#e3d5ca] focus:outline-none mb-1.5" />
+                class="w-full bg-white/80 rounded-lg px-2.5 py-0.5 text-sm font-black text-[#4a3f35] border border-[#e3d5ca] focus:outline-none mb-1" />
               <div class="flex items-center justify-between text-xs">
                 <span class="font-bold text-[#7c6a58]">${av.label}</span>
                 <button onclick="togglePlayerAI(${i})" ${isAutoAI ? 'disabled' : ''}
@@ -1241,7 +1241,7 @@
 
     function showQuizModal(title, subtitle, quiz, onResult) {
       const opts = quiz.options.map((text, idx) => ({ text, idx })).sort(() => Math.random() - 0.5);
-      openModal(`<div class="text-center mb-4"><div class="inline-block px-4 py-1 rounded-full bg-[#fef3c7] text-[#b45309] text-sm font-bold mb-2">${title}</div><p class="text-base text-[#7c6a58]">${subtitle}</p></div><div class="bg-[#f5ebe0]/70 rounded-2xl p-4 mb-4 font-bold text-[#4a3f35] text-lg sm:text-xl">${quiz.q}</div><div class="space-y-2.5">${opts.map(o => `<button onclick="window._quizCb(${o.idx === quiz.answer})" class="btn-3d w-full text-left p-3.5 rounded-2xl bg-white border-2 border-[#e3d5ca] hover:border-[#84a98c] text-base sm:text-lg font-bold text-[#4a3f35] shadow-[0_3px_0_#d5c3b3] cursor-pointer">${o.text}</button>`).join('')}</div>`);
+      openModal(`<div class="text-center mb-3"><div class="inline-block px-4 py-1 rounded-full bg-[#fef3c7] text-[#b45309] text-sm font-bold mb-2">${title}</div><p class="text-base text-[#7c6a58]">${subtitle}</p></div><div class="bg-[#f5ebe0]/70 rounded-2xl p-4 mb-4 font-bold text-[#4a3f35] text-lg sm:text-xl">${quiz.q}</div><div class="space-y-2.5">${opts.map(o => `<button onclick="window._quizCb(${o.idx === quiz.answer})" class="btn-3d w-full text-left p-3.5 rounded-2xl bg-white border-2 border-[#e3d5ca] hover:border-[#84a98c] text-base sm:text-lg font-bold text-[#4a3f35] shadow-[0_3px_0_#d5c3b3] cursor-pointer">${o.text}</button>`).join('')}</div>`);
       window._quizCb = (ok) => { closeModal(); onResult(ok); };
     }
 
@@ -1275,7 +1275,7 @@
     function showJudgeRentModal(player, tile, ownerIdx) {
       const ownerName = players[ownerIdx].name;
       openModal(`
-        <div class="text-center mb-4"><div class="inline-block px-4 py-1 rounded-full bg-[#fee2e2] text-[#b91c1c] text-sm font-bold mb-1.5">🏠 ${ownerName} 的地產</div><p class="text-sm sm:text-base text-[#7c6a58]">打對手語享<strong>半價 ($${Math.floor(tile.rent / 2)})</strong>，打錯付全額 $${tile.rent}</p></div>
+        <div class="text-center mb-3"><div class="inline-block px-4 py-1 rounded-full bg-[#fee2e2] text-[#b91c1c] text-sm font-bold mb-1.5">🏠 ${ownerName} 的地產</div><p class="text-sm sm:text-base text-[#7c6a58]">打對手語享<strong>半價 ($${Math.floor(tile.rent / 2)})</strong>，打錯付全額 $${tile.rent}</p></div>
         <div class="text-center bg-[#f5ebe0]/60 rounded-2xl p-6 mb-5 border border-[#e3d5ca]">
           <div class="text-7xl my-2">${tile.icon}</div>
           <div class="text-4xl sm:text-5xl font-black text-[#4a3f35]">${tile.name}</div>
