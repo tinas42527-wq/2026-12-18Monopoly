@@ -250,9 +250,16 @@ img{max-width:100%;background:#fff}
 .word-table img,.teacher-table img{display:block;width:100%;aspect-ratio:4/3;height:auto}
 
 </style>
+<style id="portal-back-20261227">/* ←回總入口（2026-12-27）：左上小膠囊、頁面色系；放在 HUD／棋盤／工具列之外，不遮遊戲與老師工具 */
+.portal-back{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;box-sizing:border-box;min-height:30px;padding:6px 12px;border:1px solid #f3d98b;border-radius:999px;background:linear-gradient(135deg,#fff3d9,#fff0c9);color:#333876;font-family:'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif;font-size:13px;font-weight:800;line-height:1.2;letter-spacing:.02em;text-decoration:none;white-space:nowrap;box-shadow:0 2px 8px rgba(243,217,139,.4)}
+.portal-back:active{transform:translateY(1px)}
+.portal-topbar{display:flex;align-items:center;margin:0 0 10px}
+.portal-back-lock{position:absolute;top:max(10px,env(safe-area-inset-top));left:max(10px,env(safe-area-inset-left));z-index:2}
+</style>
 </head><body>
-<div id="lockOverlay" role="dialog" aria-modal="true" aria-labelledby="lockTitle"><div class="lockbox"><div class="lic">🔒</div><h2 id="lockTitle">老師工具已鎖定</h2><p>遊戲可以自由玩；班級名單、分組與成績需要教師密碼才能查看和修改。</p><input id="lockInput" type="password" autocomplete="off" placeholder="請輸入教師密碼"><div id="lockErr">密碼不正確，請再試一次</div><button type="button" id="lockOk">解鎖</button><br><a href="./index.html">🎲 先回遊戲</a></div></div>
+<div id="lockOverlay" role="dialog" aria-modal="true" aria-labelledby="lockTitle"><a class="portal-back portal-back-lock" href="https://tinas42527-wq.github.io/2026-12-22-festival-sign-language/portal.html">←回總入口</a><div class="lockbox"><div class="lic">🔒</div><h2 id="lockTitle">老師工具已鎖定</h2><p>遊戲可以自由玩；班級名單、分組與成績需要教師密碼才能查看和修改。</p><input id="lockInput" type="password" autocomplete="off" placeholder="請輸入教師密碼"><div id="lockErr">密碼不正確，請再試一次</div><button type="button" id="lockOk">解鎖</button><br><a href="./index.html">🎲 先回遊戲</a></div></div>
 <div class="wrap">
+<div class="portal-topbar"><a class="portal-back" href="https://tinas42527-wq.github.io/2026-12-22-festival-sign-language/portal.html">←回總入口</a></div>
 <div class="top"><div><h1>👩‍🏫 老師工具</h1><div class="sub">班級名單・隨機分組・成績彙整（與遊戲共用資料）</div></div><button class="lockbtn" id="lockBtn" type="button" onclick="lockTeacherPage()">🔒 鎖定</button><a class="back" href="./index.html">🎲 回遊戲</a></div>
 <div class="card">    <div class="pt" style="padding-top:10px">👩‍🏫 老師工具</div>
     <div class="ps teacher-box">

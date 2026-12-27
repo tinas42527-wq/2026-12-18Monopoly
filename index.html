@@ -601,6 +601,11 @@ html[data-gamebgdir="auto"] #game-header,html[data-gamebgdir="auto"] #start-scre
 .start-actions{grid-template-columns:1fr 1fr 1.05fr}
 @media(prefers-reduced-motion:reduce){html[data-gamebgdir="auto"] body::before{animation:none!important}html[data-gamebgdir="auto"] #game-header,html[data-gamebgdir="auto"] #start-screen,html[data-gamebgdir="auto"] #admin-page{animation:none!important}}
 </style>
+<style id="portal-back-20261227">/* ←回總入口（2026-12-27）：左上小膠囊、頁面色系；放在 HUD／棋盤／工具列之外，不遮遊戲與老師工具 */
+.portal-back{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;box-sizing:border-box;min-height:30px;padding:6px 12px;border:1px solid #f3d98b;border-radius:999px;background:linear-gradient(135deg,#fff3d9,#fff0c9);color:#333876;font-family:'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif;font-size:13px;font-weight:800;line-height:1.2;letter-spacing:.02em;text-decoration:none;white-space:nowrap;box-shadow:0 2px 8px rgba(243,217,139,.4)}
+.portal-back:active{transform:translateY(1px)}
+.portal-startrow{display:flex;align-items:center;margin:0 0 8px}
+</style>
 </head>
 <body class="flex flex-col min-h-screen">
 
@@ -612,6 +617,7 @@ html[data-gamebgdir="auto"] #game-header,html[data-gamebgdir="auto"] #start-scre
   <!-- ==================== 開局設定畫面 ==================== -->
   <div id="start-screen" class="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-[#fef9df]/96 backdrop-blur-sm overflow-y-auto">
     <div class="start-card bg-[#fdfff5] border-4 border-[#dcead9] rounded-3xl shadow-2xl my-auto max-h-[96dvh] overflow-y-auto">
+      <div class="portal-startrow"><a class="portal-back" href="https://tinas42527-wq.github.io/2026-12-22-festival-sign-language/portal.html">←回總入口</a></div>
       <div class="text-center mb-3">
         <div class="inline-flex items-center gap-1.5 bg-[#fef3c7] text-[#b45309] px-3.5 py-1 rounded-full text-sm font-bold mb-1.5">
           <span>🤟</span> 台灣手語 × 雲端共用詞彙庫
@@ -672,6 +678,7 @@ html[data-gamebgdir="auto"] #game-header,html[data-gamebgdir="auto"] #start-scre
   <!-- ==================== 頂部導覽列（含棋盤大小縮放控制） ==================== -->
   <header id="game-header" class="w-full max-w-[900px] mx-auto px-3 pt-2.5 pb-1.5 flex flex-wrap items-center justify-between gap-2 transition-all">
     <div class="flex items-center gap-2.5">
+      <a class="portal-back" href="https://tinas42527-wq.github.io/2026-12-22-festival-sign-language/portal.html">←回總入口</a>
       <div class="w-10 h-10 rounded-xl bg-[#84a98c] text-white flex items-center justify-center text-2xl shadow-sm">🤟</div>
       <div>
         <h1 class="text-base sm:text-lg font-black text-[#33424f] leading-tight">手語大富翁</h1>
@@ -762,6 +769,7 @@ html[data-gamebgdir="auto"] #game-header,html[data-gamebgdir="auto"] #start-scre
   <!-- ==================== 獨立後端詞彙資料庫管理系統 ==================== -->
   <div id="admin-page">
     <div class="admin-header">
+      <a class="portal-back" href="https://tinas42527-wq.github.io/2026-12-22-festival-sign-language/portal.html">←回總入口</a>
       <div class="admin-title">⚙️ 獨立後端詞彙資料庫管理系統</div>
       <div style="font-size:18px; color:#dddddd; font-weight:700;">目前詞彙總數：<span id="total-words-count" style="color:#FFD700; font-size:24px;">0</span></div>
       <button class="abtn abtn-close" onclick="closeAdminPage()">❌ 關閉後端並返回遊戲</button>
