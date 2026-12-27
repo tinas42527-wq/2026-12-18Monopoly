@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<script>/* 背景漸層：繪製前先套用這台裝置保存的選擇，避免閃爍 */try{var b=JSON.parse(localStorage.getItem("monopolyBg")||"{}");document.documentElement.dataset.gamebgpalette=["page","rainbow","mint","dream","sunset","ocean"].indexOf(b.palette)>=0?b.palette:"page";document.documentElement.dataset.gamebgdir=["auto","diag","diag2","horiz","vert"].indexOf(b.dir)>=0?b.dir:"diag"}catch(e){document.documentElement.dataset.gamebgpalette="page";document.documentElement.dataset.gamebgdir="diag"}</script>
   <title>台灣手語互動式大富翁 - 雲端共用後台大字體版</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -566,6 +567,40 @@ img{max-width:100%}
 .tile .truncate{white-space:normal;overflow-wrap:anywhere;text-overflow:clip;line-height:1.2}
 
 </style>
+<style id="game-bg-20261227">/* 背景漸層自選（2026-12-27，比照第7冊 UNIT_BG）：🎨背景選顏色＋方向，
+   超淡清爽浪漫、無飄落；預設「本頁色系＋左上→右下」完全保留原背景/場景，
+   選了才把漸層套到頁面背景面（HUD/開始/設定/後台等），遊戲畫布/棋盤/卡牌不動。 */
+body{--gbline:#e8c96a;--gbline2:#fbeec0;--gbicon:#9a7014;--gbg1:#fffaf0;--gbg2:#fff3d9;--gbg3:#fff0c9;--gbg4:#fff6e0;--gbg5:#fbeec0;--gbglow1:rgba(253,224,168,.55);--gbglow2:rgba(255,246,214,.5);--gbglow3:rgba(243,217,139,.45)}
+html[data-gamebgpalette="rainbow"] body{--gbg1:#dff7e8;--gbg2:#e3f0fc;--gbg3:#fde8f1;--gbg4:#fdf3d7;--gbg5:#e9e2fb;--gbglow1:rgba(176,249,194,.55);--gbglow2:rgba(170,225,248,.55);--gbglow3:rgba(251,214,228,.55)}
+html[data-gamebgpalette="mint"] body{--gbg1:#dcf7e8;--gbg2:#fdf6da;--gbg3:#d9f2e4;--gbg4:#d3ecfb;--gbg5:#e6f7ee;--gbglow1:rgba(168,240,198,.6);--gbglow2:rgba(253,240,201,.55);--gbglow3:rgba(170,225,248,.5)}
+html[data-gamebgpalette="dream"] body{--gbg1:#e2ecfd;--gbg2:#e9e2fb;--gbg3:#fde8f1;--gbg4:#ddd6f7;--gbg5:#e3f0fc;--gbglow1:rgba(170,205,248,.55);--gbglow2:rgba(205,182,239,.55);--gbglow3:rgba(251,214,228,.5)}
+html[data-gamebgpalette="sunset"] body{--gbg1:#fdf3d7;--gbg2:#fdeeda;--gbg3:#fdeedd;--gbg4:#f3eafd;--gbg5:#fff6e3;--gbglow1:rgba(253,224,168,.6);--gbglow2:rgba(251,205,190,.5);--gbglow3:rgba(226,212,247,.5)}
+html[data-gamebgpalette="ocean"] body{--gbg1:#dcf7ec;--gbg2:#d9f0fb;--gbg3:#e2ecfd;--gbg4:#d9f2e4;--gbg5:#eef6ff;--gbglow1:rgba(168,240,214,.6);--gbglow2:rgba(150,220,245,.55);--gbglow3:rgba(190,215,250,.5)}
+html[data-gamebgdir="diag"]{--gbdir:135deg}html[data-gamebgdir="diag2"]{--gbdir:225deg}html[data-gamebgdir="horiz"]{--gbdir:90deg}html[data-gamebgdir="vert"]{--gbdir:180deg}html[data-gamebgdir="auto"]{--gbdir:115deg}
+html:not([data-gamebgpalette="page"]) body,html[data-gamebgpalette="page"]:not([data-gamebgdir="diag"]) body{background:transparent!important}
+html:not([data-gamebgpalette="page"]) body::before,html[data-gamebgpalette="page"]:not([data-gamebgdir="diag"]) body::before{content:"";position:fixed;inset:-14%;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 55% 42% at 12% 16%,var(--gbglow1),transparent 72%),radial-gradient(ellipse 55% 46% at 52% 28%,var(--gbglow2),transparent 74%),radial-gradient(ellipse 55% 44% at 88% 84%,var(--gbglow3),transparent 74%),linear-gradient(var(--gbdir,135deg),var(--gbg1) 0%,var(--gbg4) 22%,var(--gbg2) 45%,var(--gbg3) 68%,var(--gbg5) 86%,var(--gbg4) 100%)}
+html[data-gamebgdir="auto"] body::before{animation:gameBgFlow 24s ease-in-out infinite alternate;will-change:transform}
+@keyframes gameBgFlow{0%{transform:translate3d(-2.5%,-1.5%,0)}50%{transform:translate3d(0,0,0)}100%{transform:translate3d(2.5%,1.5%,0)}}
+html:not([data-gamebgpalette="page"]) #game-header,html:not([data-gamebgpalette="page"]) #start-screen,html:not([data-gamebgpalette="page"]) #admin-page,html[data-gamebgpalette="page"]:not([data-gamebgdir="diag"]) #game-header,html[data-gamebgpalette="page"]:not([data-gamebgdir="diag"]) #start-screen,html[data-gamebgpalette="page"]:not([data-gamebgdir="diag"]) #admin-page{background:radial-gradient(ellipse 55% 42% at 12% 16%,var(--gbglow1),transparent 72%),radial-gradient(ellipse 55% 46% at 52% 28%,var(--gbglow2),transparent 74%),radial-gradient(ellipse 55% 44% at 88% 84%,var(--gbglow3),transparent 74%),linear-gradient(var(--gbdir,135deg),var(--gbg1) 0%,var(--gbg4) 22%,var(--gbg2) 45%,var(--gbg3) 68%,var(--gbg5) 86%,var(--gbg4) 100%)!important}
+html[data-gamebgdir="auto"] #game-header,html[data-gamebgdir="auto"] #start-screen,html[data-gamebgdir="auto"] #admin-page{background-size:180% 180%!important;animation:gameBgFlowPos 24s ease-in-out infinite alternate}
+@keyframes gameBgFlowPos{0%{background-position:0% 0%}50%{background-position:50% 50%}100%{background-position:100% 100%}}
+.game-bgbtn{white-space:nowrap}
+.game-bgbtn .caret{font-size:9px;opacity:.65;margin-left:3px}
+.game-bgmenu{position:fixed;z-index:10000;width:min(284px,calc(100vw - 24px));max-height:calc(100dvh - 76px);overflow-y:auto;overscroll-behavior:contain;background:linear-gradient(135deg,rgba(255,255,255,.98),var(--gbg4));border:2px solid var(--gbline);border-radius:20px;box-shadow:0 18px 44px rgba(62,67,119,.24);padding:10px;display:none;box-sizing:border-box;font-family:'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif}
+.game-bgmenu.open{display:block}
+.game-bgmenu .mgh{font-size:12px;font-weight:800;color:var(--gbicon);letter-spacing:.08em;margin:6px 8px 5px}
+.game-bgmenu .mgh:first-child{margin-top:2px}
+.game-bgmenu .mopt{display:flex;align-items:center;gap:8px;width:100%;text-align:left;border:1px solid transparent;background:transparent!important;border-radius:13px;padding:8px 10px;font-family:inherit;font-size:15px;font-weight:700;color:#4b586b!important;cursor:pointer;box-shadow:none!important;box-sizing:border-box;min-height:40px}
+.game-bgmenu .mopt:hover,.game-bgmenu .mopt:focus-visible{background:linear-gradient(135deg,#eef6fe,#d6e9fa)!important;outline:none}
+.game-bgmenu .mopt .chk{flex:0 0 auto;width:22px;height:22px;border-radius:50%;border:2px solid var(--gbline);background:linear-gradient(135deg,#ffffff,var(--gbg4));color:transparent;font-size:13px;font-weight:900;display:flex;align-items:center;justify-content:center;line-height:1}
+.game-bgmenu .mopt.sel{background:linear-gradient(135deg,#eefaf2,#fff3e2)!important;border-color:var(--gbline2);color:#343a85!important}
+.game-bgmenu .mopt.sel .chk{background:linear-gradient(135deg,#dcf7e8,#a9e8c6);border-color:#9fdcc0;color:#333876}
+.game-bgmenu .sw{flex:0 0 auto;width:38px;height:20px;border-radius:999px;border:1px solid rgba(255,255,255,.9);box-shadow:inset 0 0 0 1px rgba(93,110,130,.15)}
+.game-bgmenu .msep{height:1px;background:linear-gradient(90deg,var(--gbline),#d6e9fa,var(--gbline));margin:8px 4px 2px}
+.game-bgmenu .mnote{margin:8px 8px 2px;font-size:12px;color:#93a0af;line-height:1.6}
+.start-actions{grid-template-columns:1fr 1fr 1.05fr}
+@media(prefers-reduced-motion:reduce){html[data-gamebgdir="auto"] body::before{animation:none!important}html[data-gamebgdir="auto"] #game-header,html[data-gamebgdir="auto"] #start-screen,html[data-gamebgdir="auto"] #admin-page{animation:none!important}}
+</style>
 </head>
 <body class="flex flex-col min-h-screen">
 
@@ -628,6 +663,7 @@ img{max-width:100%}
       <div class="start-actions">
         <a href="./teacher.html" class="btn-3d teacher-btn px-3 rounded-2xl font-black text-sm sm:text-base shadow cursor-pointer">👩‍🏫 老師工具</a>
         <button onclick="openAdminPage()" class="btn-3d px-3 rounded-2xl bg-[#1a1640] border-2 border-[#FFD700] text-[#FFD700] font-black text-sm sm:text-base shadow-[0_4px_0_#0a0828] cursor-pointer">⚙️ 詞彙後台</button>
+        <button class="btn-3d game-bgbtn px-3 rounded-2xl bg-white border-2 border-[#dcead9] text-[#4a5a68] font-black text-sm sm:text-base shadow cursor-pointer" type="button" aria-label="背景漸層顏色與方向" title="背景顏色／方向" aria-haspopup="menu" aria-expanded="false">🎨背景<span class="caret">▼</span></button>
       </div>
       <button onclick="startGame()" class="btn-3d w-full mt-2 py-2 rounded-2xl bg-gradient-to-r from-[#84a98c] to-[#52796f] text-white font-black text-lg shadow-[0_5px_0_#354f52] hover:brightness-105 cursor-pointer">開始遊戲 🚀</button>
     </div>
@@ -648,6 +684,7 @@ img{max-width:100%}
     </div>
 
     <div class="flex flex-wrap items-center gap-2">
+      <button class="btn-3d game-bgbtn px-3 py-2 rounded-xl bg-white border-2 border-[#dcead9] text-[#4a5a68] font-bold text-xs sm:text-sm shadow-[0_3px_0_#cfe0ef] cursor-pointer" type="button" aria-label="背景漸層顏色與方向" title="背景顏色／方向" aria-haspopup="menu" aria-expanded="false">🎨背景<span class="caret">▼</span></button>
       <!-- 棋盤顯示大小即時縮放控制 -->
       <div class="flex items-center bg-white border-2 border-[#dcead9] rounded-xl shadow-[0_3px_0_#cfe0ef] overflow-hidden" title="調整棋盤大小">
         <button onclick="changeBoardSize(-80)" class="px-2.5 py-1.5 text-sm font-black text-[#4a5a68] hover:bg-[#eef6e4] cursor-pointer" title="縮小棋盤">−</button>
@@ -1966,5 +2003,35 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden){teacherSt
     updateEnabledVocabCount();
     setPlayerCount(2); setVocabTarget(12); setMaxRounds(15);
   </script>
+<div class="game-bgmenu" id="gameBgMenu" role="menu" aria-label="背景漸層顏色與方向"><div class="mgh">背景顏色</div><button type="button" class="mopt" role="menuitemradio" aria-checked="false" data-kind="palette" data-mode="page"><span class="chk">✓</span><span class="sw" style="background:linear-gradient(90deg,#fffaf0,#fff3d9,#fff0c9)"></span>🎨 本頁色系</button><button type="button" class="mopt" role="menuitemradio" aria-checked="false" data-kind="palette" data-mode="rainbow"><span class="chk">✓</span><span class="sw" style="background:linear-gradient(90deg,#dff7e8,#e3f0fc,#fde8f1,#fdf3d7,#e9e2fb)"></span>🌈 浪漫彩虹</button><button type="button" class="mopt" role="menuitemradio" aria-checked="false" data-kind="palette" data-mode="mint"><span class="chk">✓</span><span class="sw" style="background:linear-gradient(90deg,#dcf7e8,#fdf6da,#d3ecfb)"></span>🌿 薄荷清晨</button><button type="button" class="mopt" role="menuitemradio" aria-checked="false" data-kind="palette" data-mode="dream"><span class="chk">✓</span><span class="sw" style="background:linear-gradient(90deg,#e2ecfd,#e9e2fb,#fde8f1)"></span>💜 藍紫夢境</button><button type="button" class="mopt" role="menuitemradio" aria-checked="false" data-kind="palette" data-mode="sunset"><span class="chk">✓</span><span class="sw" style="background:linear-gradient(90deg,#fdf3d7,#fdeeda,#f3eafd)"></span>🌇 奶油暖陽</button><button type="button" class="mopt" role="menuitemradio" aria-checked="false" data-kind="palette" data-mode="ocean"><span class="chk">✓</span><span class="sw" style="background:linear-gradient(90deg,#dcf7ec,#d9f0fb,#e2ecfd)"></span>🌊 綠藍清新</button><div class="msep"></div><div class="mgh">漸層方向</div><button type="button" class="mopt" role="menuitemradio" aria-checked="false" data-kind="dir" data-mode="auto"><span class="chk">✓</span>🔄 自動流動</button><button type="button" class="mopt" role="menuitemradio" aria-checked="false" data-kind="dir" data-mode="diag"><span class="chk">✓</span>↘ 左上 → 右下</button><button type="button" class="mopt" role="menuitemradio" aria-checked="false" data-kind="dir" data-mode="diag2"><span class="chk">✓</span>↙ 右上 → 左下</button><button type="button" class="mopt" role="menuitemradio" aria-checked="false" data-kind="dir" data-mode="horiz"><span class="chk">✓</span>→ 左 → 右</button><button type="button" class="mopt" role="menuitemradio" aria-checked="false" data-kind="dir" data-mode="vert"><span class="chk">✓</span>↓ 上 → 下</button><p class="mnote">顏色與方向選好會自動保存，下次打開這個遊戲還是這個背景（保存在這台裝置）。</p></div>
+<script>(function(){
+var PAL={page:"🎨本頁色系",rainbow:"🎨浪漫彩虹",mint:"🎨薄荷清晨",dream:"🎨藍紫夢境",sunset:"🎨奶油暖陽",ocean:"🎨綠藍清新"};
+var DIR={auto:"自動流動",diag:"左上→右下",diag2:"右上→左下",horiz:"左→右",vert:"上→下"};
+var btns=[].slice.call(document.querySelectorAll(".game-bgbtn")),menu=document.getElementById("gameBgMenu");
+if(!btns.length||!menu)return;
+var lastBtn=btns[0];
+function sync(){var p=document.documentElement.dataset.gamebgpalette||"page",d=document.documentElement.dataset.gamebgdir||"diag";
+btns.forEach(function(b){b.title="背景："+(PAL[p]||PAL.page)+"・"+(DIR[d]||DIR.diag);});
+menu.querySelectorAll(".mopt").forEach(function(o){var on=o.dataset.kind==="palette"?o.dataset.mode===p:o.dataset.mode===d;
+o.classList.toggle("sel",on);o.setAttribute("aria-checked",on?"true":"false");});}
+function save(){try{localStorage.setItem("monopolyBg",JSON.stringify({palette:document.documentElement.dataset.gamebgpalette,dir:document.documentElement.dataset.gamebgdir}));}catch(e){}}
+function close(){menu.classList.remove("open");btns.forEach(function(b){b.setAttribute("aria-expanded","false");});}
+function open(btn){lastBtn=btn;sync();menu.classList.add("open");btns.forEach(function(b){b.setAttribute("aria-expanded","true");});
+var r=btn.getBoundingClientRect(),w=menu.offsetWidth,h=menu.offsetHeight;
+menu.style.left=Math.max(12,Math.min(r.right-w,window.innerWidth-w-12))+"px";
+menu.style.top=Math.max(12,Math.min(r.bottom+8,window.innerHeight-h-12))+"px";}
+btns.forEach(function(btn){btn.addEventListener("click",function(e){e.stopPropagation();menu.classList.contains("open")?close():open(btn);});});
+menu.querySelectorAll(".mopt").forEach(function(o){o.addEventListener("click",function(){
+if(o.dataset.kind==="palette")document.documentElement.dataset.gamebgpalette=o.dataset.mode;
+else document.documentElement.dataset.gamebgdir=o.dataset.mode;save();sync();});});
+function outside(e){return menu.classList.contains("open")&&!menu.contains(e.target)&&!btns.some(function(b){return b.contains(e.target);});}
+/* 選單開著時，點外面只關選單，不讓這一下誤觸遊戲（射擊/翻牌/擲骰） */
+document.addEventListener("pointerdown",function(e){if(outside(e)){e.stopPropagation();e.preventDefault();close();}},true);
+document.addEventListener("click",function(e){if(outside(e)){e.stopPropagation();e.preventDefault();close();}},true);
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&menu.classList.contains("open")){e.stopPropagation();e.preventDefault();close();lastBtn.focus();}},true);
+window.addEventListener("scroll",function(){if(menu.classList.contains("open"))close();},{passive:true});
+window.addEventListener("resize",function(){if(menu.classList.contains("open"))close();});
+menu.addEventListener("scroll",function(e){e.stopPropagation();},{passive:true});
+sync();})();</script>
 </body>
 </html>
